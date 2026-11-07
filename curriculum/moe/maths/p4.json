@@ -1,52 +1,822 @@
+
 {
   "grade": "Primary 4",
   "subject": "Mathematics",
   "country_standard": "Singapore MOE",
   "topics": {
-    "whole_numbers": {
-      "display_name": "Whole Numbers (Up to 100,000)",
-      "rules": [
-        "Numbers must be strictly within 100,000.",
-        "Include concepts of Factors and Multiples.",
-        "Include Prime and Composite numbers within 100.",
-        "Word problems can involve up to 3 steps."
+    "numbers_to_100000": {
+      "display_name": "Numbers to 100 000",
+      "textbook_chapters": ["Chapter 1: Numbers to 100 000"],
+      "subtopics": [
+        {
+          "id": "counting_numbers_to_100000",
+          "display_name": "Counting, Reading and Writing Numbers"
+        },
+        {
+          "id": "place_value_to_ten_thousands",
+          "display_name": "Place Value: Ten Thousands, Thousands, Hundreds, Tens and Ones"
+        },
+        {
+          "id": "comparing_ordering_numbers_to_100000",
+          "display_name": "Comparing and Ordering Numbers"
+        },
+        {
+          "id": "number_patterns",
+          "display_name": "Number Patterns"
+        },
+        {
+          "id": "rounding_nearest_10",
+          "display_name": "Rounding Numbers to the Nearest 10"
+        },
+        {
+          "id": "rounding_nearest_100",
+          "display_name": "Rounding Numbers to the Nearest 100"
+        },
+        {
+          "id": "rounding_nearest_1000",
+          "display_name": "Rounding Numbers to the Nearest 1000"
+        }
       ],
-      "heuristics": ["Comparison Model", "Find the Pattern", "Supposition / Guess and Check"],
-      "vocabulary": ["factor", "multiple", "common factor", "highest common factor", "lowest common multiple"],
-      "solution_steps": "1. List factors or multiples systematically. 2. Identify common elements. 3. Execute the multi-step calculation."
+      "rules": [
+        "Numbers can be counted forwards or backwards in equal steps.",
+        "A five-digit number has ten thousands, thousands, hundreds, tens and ones places.",
+        "The value of a digit depends on its position in a number.",
+        "Numbers can be written in numerals and in words.",
+        "Compare numbers by examining their digits from the greatest place value to the smallest.",
+        "When two numbers have the same number of digits, compare corresponding digits from left to right.",
+        "Arrange numbers in ascending order from smallest to greatest or descending order from greatest to smallest.",
+        "Number patterns follow a rule such as adding, subtracting, or repeating a sequence of numbers.",
+        "To round to the nearest 10, look at the ones digit. Round down if it is less than 5 and up if it is 5 or more.",
+        "To round to the nearest 100, look at the tens digit. Round down if it is less than 5 and up if it is 5 or more.",
+        "To round to the nearest 1000, look at the hundreds digit. Round down if it is less than 5 and up if it is 5 or more."
+      ],
+      "heuristics": [
+        "Place Value Chart",
+        "Compare Digit by Digit",
+        "Look for Patterns",
+        "Find the Difference Between Consecutive Terms",
+        "Use a Number Line",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "ten thousands",
+        "thousands",
+        "hundreds",
+        "tens",
+        "ones",
+        "place value",
+        "digit",
+        "numeral",
+        "ascending order",
+        "descending order",
+        "greatest",
+        "smallest",
+        "number pattern",
+        "round off",
+        "nearest 10",
+        "nearest 100",
+        "nearest 1000"
+      ],
+      "solution_steps": "1. Identify the number or sequence given. 2. Use a place value chart to understand the value of each digit when needed. 3. Compare corresponding digits from left to right when comparing numbers. 4. Identify the rule when continuing a number pattern. 5. For rounding, identify the required place and examine the digit immediately to its right. 6. Apply the rounding rule and check that the answer is reasonable."
     },
-    "fractions": {
-      "display_name": "Fractions (Advanced)",
-      "rules": [
-        "Denominators MUST be 12 or less.",
-        "Addition and subtraction of UNRELATED fractions is allowed (e.g., 1/3 + 1/4).",
-        "The total sum CAN exceed 1 whole.",
-        "Final answers must convert improper fractions to mixed numbers in their simplest form."
+    "factors_and_multiples": {
+      "display_name": "Factors and Multiples",
+      "textbook_chapters": ["Chapter 2: Factors and Multiples"],
+      "subtopics": [
+        {
+          "id": "factors",
+          "display_name": "Factors"
+        },
+        {
+          "id": "common_factors",
+          "display_name": "Common Factors"
+        },
+        {
+          "id": "multiples",
+          "display_name": "Multiples"
+        },
+        {
+          "id": "common_multiples",
+          "display_name": "Common Multiples"
+        }
       ],
-      "heuristics": ["Remainder Model", "Fraction of a Set Model"],
-      "vocabulary": ["improper fraction", "mixed number", "remainder", "balance", "simplest form"],
-      "solution_steps": "1. Find the Least Common Multiple (LCM) to create a common denominator. 2. Add or subtract the numerators. 3. Convert improper fractions to mixed numbers and simplify."
+      "rules": [
+        "A factor of a number divides the number exactly with no remainder.",
+        "Factors can be found by identifying pairs of whole numbers whose product is the given number.",
+        "Every whole number has 1 and itself as factors.",
+        "A common factor is a factor shared by two or more numbers.",
+        "A multiple of a number is obtained by multiplying it by a whole number.",
+        "Multiples of a number can be found by skip counting or multiplying.",
+        "A common multiple is a number that is a multiple of two or more given numbers.",
+        "Common factors and common multiples can be identified by comparing lists of factors and multiples."
+      ],
+      "heuristics": [
+        "Make an Organised List",
+        "Use Factor Pairs",
+        "Skip Counting",
+        "Look for Common Values",
+        "Use Multiplication Facts",
+        "Check by Division"
+      ],
+      "vocabulary": [
+        "factor",
+        "factor pair",
+        "multiple",
+        "common factor",
+        "common multiple",
+        "divide exactly",
+        "remainder",
+        "product",
+        "skip counting"
+      ],
+      "solution_steps": "1. Identify whether the question asks for factors or multiples. 2. For factors, list pairs of whole numbers that multiply to give the required number. 3. For multiples, multiply the number by consecutive whole numbers or skip count. 4. For common factors or multiples, compare the lists for shared values. 5. Check each answer using multiplication or division."
+    },
+    "four_operations_whole_numbers": {
+      "display_name": "Four Operations of Whole Numbers",
+      "textbook_chapters": ["Chapter 3: Four Operations of Whole Numbers"],
+      "subtopics": [
+        {
+          "id": "multiplication_by_1_digit_number",
+          "display_name": "Multiplication by a 1-Digit Number"
+        },
+        {
+          "id": "multiplication_by_2_digit_number",
+          "display_name": "Multiplication by a 2-Digit Number"
+        },
+        {
+          "id": "division_by_1_digit_number",
+          "display_name": "Division by a 1-Digit Number"
+        },
+        {
+          "id": "whole_number_operations_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "Multiplication can be carried out using place value and the distributive property.",
+        "When multiplying by a 1-digit number, multiply each place value and regroup when necessary.",
+        "When multiplying by a 2-digit number, multiply by the ones digit and tens digit separately, then add the partial products.",
+        "Division can be carried out using long division or an appropriate written method.",
+        "In division, the dividend is divided by the divisor to obtain the quotient and, where applicable, a remainder.",
+        "Check a division answer using: Divisor × Quotient + Remainder = Dividend.",
+        "Choose multiplication when finding a total from equal groups.",
+        "Choose division when sharing equally or finding the number of groups.",
+        "Word problems may require more than one operation.",
+        "The answer must include the correct unit when one is given in the question."
+      ],
+      "heuristics": [
+        "Draw a Model",
+        "Identify Equal Groups",
+        "Use Place Value",
+        "Break Apart Numbers",
+        "Work Backwards",
+        "Choose the Correct Operation",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "multiplication",
+        "division",
+        "product",
+        "dividend",
+        "divisor",
+        "quotient",
+        "remainder",
+        "equal groups",
+        "total",
+        "each",
+        "altogether",
+        "share equally",
+        "how many groups"
+      ],
+      "solution_steps": "1. Read the problem carefully and identify what is given and what must be found. 2. Determine whether multiplication or division is required. 3. Break the numbers into manageable place values when multiplying. 4. Use a suitable written method to calculate accurately. 5. For multi-step problems, solve one step at a time and use the result in the next step. 6. Check the calculation using the inverse operation or estimation. 7. State the answer with the appropriate unit."
+    },
+    "tables_and_line_graphs": {
+      "display_name": "Tables and Line Graphs",
+      "textbook_chapters": ["Chapter 4: Tables and Line Graphs"],
+      "subtopics": [
+        {
+          "id": "reading_interpreting_tables",
+          "display_name": "Tables"
+        },
+        {
+          "id": "reading_interpreting_line_graphs",
+          "display_name": "Line Graphs"
+        }
+      ],
+      "rules": [
+        "A table organises information into rows and columns.",
+        "Read the headings of a table to understand what each row and column represents.",
+        "Use the correct row and column to locate information.",
+        "A line graph displays how values change, often over time.",
+        "A line graph has a horizontal axis and a vertical axis.",
+        "The axes must be labelled clearly and use an appropriate scale.",
+        "Each plotted point represents a pair of values.",
+        "Points on a line graph are joined by straight line segments.",
+        "A rising line indicates an increase, while a falling line indicates a decrease.",
+        "A horizontal line indicates that the value remains unchanged."
+      ],
+      "heuristics": [
+        "Read the Headings First",
+        "Locate the Correct Row and Column",
+        "Read the Axis Labels",
+        "Check the Scale",
+        "Compare Values",
+        "Look for Trends",
+        "Identify Changes Over Time"
+      ],
+      "vocabulary": [
+        "table",
+        "row",
+        "column",
+        "heading",
+        "data",
+        "line graph",
+        "horizontal axis",
+        "vertical axis",
+        "scale",
+        "plotted point",
+        "increase",
+        "decrease",
+        "remain unchanged",
+        "trend"
+      ],
+      "solution_steps": "1. Read the title and headings to understand the information shown. 2. Identify the relevant row, column or axis. 3. Check the scale before reading values from a line graph. 4. Locate and compare the required values. 5. Identify any increases, decreases or unchanged values. 6. Answer the question using the information shown in the table or graph."
+    },
+    "fractions_mixed_numbers_and_comparison": {
+      "display_name": "Fractions (I)",
+      "textbook_chapters": ["Chapter 5: Fractions (I)"],
+      "subtopics": [
+        {
+          "id": "mixed_numbers",
+          "display_name": "Mixed Numbers"
+        },
+        {
+          "id": "improper_fractions",
+          "display_name": "Improper Fractions"
+        },
+        {
+          "id": "converting_mixed_numbers_improper_fractions",
+          "display_name": "Mixed Numbers and Improper Fractions"
+        },
+        {
+          "id": "comparing_ordering_fractions",
+          "display_name": "Comparing and Ordering Fractions"
+        }
+      ],
+      "rules": [
+        "A mixed number consists of a whole number and a proper fraction.",
+        "A proper fraction has a numerator smaller than its denominator.",
+        "An improper fraction has a numerator greater than or equal to its denominator.",
+        "To convert a mixed number into an improper fraction, multiply the whole number by the denominator and add the numerator.",
+        "To convert an improper fraction into a mixed number, divide the numerator by the denominator.",
+        "The quotient becomes the whole number and the remainder becomes the numerator of the fractional part.",
+        "Fractions with the same denominator can be compared by comparing their numerators.",
+        "To compare fractions with different denominators, express them using a common denominator or equivalent fractions.",
+        "When ordering fractions, compare their values before arranging them from smallest to greatest or greatest to smallest.",
+        "Equivalent fractions represent the same value."
+      ],
+      "heuristics": [
+        "Use Fraction Strips",
+        "Draw a Fraction Model",
+        "Find Equivalent Fractions",
+        "Use a Common Denominator",
+        "Convert to Mixed Numbers",
+        "Compare Numerators",
+        "Use Benchmark Fractions"
+      ],
+      "vocabulary": [
+        "fraction",
+        "numerator",
+        "denominator",
+        "proper fraction",
+        "improper fraction",
+        "mixed number",
+        "equivalent fractions",
+        "common denominator",
+        "compare",
+        "ascending order",
+        "descending order",
+        "whole number"
+      ],
+      "solution_steps": "1. Identify whether the given value is a proper fraction, improper fraction or mixed number. 2. For conversion, use multiplication and addition to form an improper fraction, or division to form a mixed number. 3. For comparison, check whether the denominators are the same. 4. If they are different, find equivalent fractions with a common denominator. 5. Compare the numerators and arrange the fractions in the required order. 6. Check that the final representation is correct."
+    },
+    "fractions_operations_and_fraction_of_a_set": {
+      "display_name": "Fractions (II)",
+      "textbook_chapters": ["Chapter 6: Fractions (II)"],
+      "subtopics": [
+        {
+          "id": "addition_subtraction_fractions",
+          "display_name": "Addition and Subtraction of Fractions"
+        },
+        {
+          "id": "fraction_addition_subtraction_word_problems",
+          "display_name": "Word Problems on Addition and Subtraction of Fractions"
+        },
+        {
+          "id": "fraction_of_a_set",
+          "display_name": "Fraction of a Set"
+        },
+        {
+          "id": "fraction_of_a_set_word_problems",
+          "display_name": "Word Problems on Fraction of a Set"
+        }
+      ],
+      "rules": [
+        "Fractions with the same denominator can be added or subtracted by operating on their numerators.",
+        "The denominator remains unchanged when adding or subtracting fractions with the same denominator.",
+        "Fractions with different denominators must be converted into equivalent fractions with a common denominator before addition or subtraction.",
+        "Simplify the answer when possible.",
+        "A fraction of a set represents an equal share or a specified part of a collection.",
+        "To find a unit fraction of a set, divide the total number of objects by the denominator.",
+        "To find a non-unit fraction of a set, divide the total by the denominator and multiply by the numerator.",
+        "The total number of objects must be divided into equal groups.",
+        "Word problems involving fractions may require finding a remaining amount after addition or subtraction."
+      ],
+      "heuristics": [
+        "Draw a Fraction Model",
+        "Use a Bar Model",
+        "Find a Common Denominator",
+        "Divide into Equal Groups",
+        "Find One Unit First",
+        "Multiply by the Numerator",
+        "Find the Remaining Amount"
+      ],
+      "vocabulary": [
+        "addition",
+        "subtraction",
+        "fraction",
+        "common denominator",
+        "equivalent fraction",
+        "fraction of a set",
+        "equal groups",
+        "unit fraction",
+        "numerator",
+        "denominator",
+        "remaining",
+        "altogether",
+        "left"
+      ],
+      "solution_steps": "1. Read the question and identify the quantities involved. 2. For addition or subtraction, check the denominators and find a common denominator if necessary. 3. Calculate using the numerators and simplify the result where possible. 4. For a fraction of a set, divide the total into the number of equal groups indicated by the denominator. 5. Multiply the value of one group by the numerator when required. 6. For word problems, use a bar model or suitable representation to organise the information. 7. Check that the answer makes sense in the context of the question."
+    },
+    "angles": {
+      "display_name": "Angles",
+      "textbook_chapters": ["Chapter 7: Angles"],
+      "subtopics": [
+        {
+          "id": "naming_angles",
+          "display_name": "Naming Angles"
+        },
+        {
+          "id": "measuring_angles",
+          "display_name": "Measuring Angles"
+        },
+        {
+          "id": "drawing_angles",
+          "display_name": "Drawing Angles"
+        }
+      ],
+      "rules": [
+        "An angle is formed when two straight lines or rays meet at a common endpoint.",
+        "The common endpoint is called the vertex.",
+        "The two arms of an angle are the sides of the angle.",
+        "An angle can be named using three letters, with the vertex letter in the middle.",
+        "An angle can also be identified using a single letter at its vertex when there is no ambiguity.",
+        "A protractor is used to measure angles in degrees.",
+        "Place the centre mark of the protractor on the vertex.",
+        "Align one arm of the angle with the zero-degree line.",
+        "Read the scale that starts from zero on the aligned arm.",
+        "To draw an angle, mark the vertex, draw one arm, align the protractor and mark the required degree before drawing the second arm."
+      ],
+      "heuristics": [
+        "Identify the Vertex",
+        "Trace the Two Arms",
+        "Align the Protractor",
+        "Start from Zero",
+        "Check the Correct Scale",
+        "Estimate Before Measuring"
+      ],
+      "vocabulary": [
+        "angle",
+        "vertex",
+        "arm",
+        "degree",
+        "protractor",
+        "measure",
+        "draw",
+        "acute angle",
+        "right angle",
+        "obtuse angle",
+        "straight angle"
+      ],
+      "solution_steps": "1. Identify the vertex and the two arms of the angle. 2. Name the angle correctly, placing the vertex letter in the middle when using three letters. 3. To measure, place the protractor centre at the vertex and align its baseline with one arm. 4. Read the correct scale from zero. 5. To draw, mark the required measurement using the protractor and join the mark to the vertex. 6. Check the angle's size and orientation."
+    },
+    "rectangles_and_squares": {
+      "display_name": "Rectangles and Squares",
+      "textbook_chapters": ["Chapter 8: Rectangles and Squares"],
+      "subtopics": [
+        {
+          "id": "properties_of_rectangles_and_squares",
+          "display_name": "Properties of Rectangles and Squares"
+        },
+        {
+          "id": "drawing_rectangles_and_squares",
+          "display_name": "Drawing Rectangles and Squares"
+        }
+      ],
+      "rules": [
+        "A rectangle has four right angles.",
+        "Opposite sides of a rectangle are equal and parallel.",
+        "A square has four equal sides and four right angles.",
+        "Opposite sides of a square are parallel.",
+        "A square has all the properties of a rectangle, with the additional property that all four sides are equal.",
+        "A rectangle or square can be drawn accurately using a ruler and set square.",
+        "When drawing a rectangle, ensure opposite sides have equal lengths and adjacent sides meet at right angles.",
+        "When drawing a square, ensure all four sides have equal lengths and all angles are right angles."
+      ],
+      "heuristics": [
+        "Identify Equal Sides",
+        "Check Right Angles",
+        "Use a Ruler",
+        "Use a Set Square",
+        "Mark Lengths Carefully",
+        "Check Opposite Sides"
+      ],
+      "vocabulary": [
+        "rectangle",
+        "square",
+        "side",
+        "opposite sides",
+        "parallel",
+        "equal",
+        "right angle",
+        "length",
+        "breadth",
+        "ruler",
+        "set square"
+      ],
+      "solution_steps": "1. Identify the shape and the properties required. 2. Check the number of sides, equal lengths and right angles. 3. For a drawing question, identify the given side lengths. 4. Use a ruler to mark the required lengths accurately. 5. Use a set square or suitable drawing method to construct right angles. 6. Complete the shape and verify that all its properties are satisfied."
     },
     "decimals": {
       "display_name": "Decimals",
-      "rules": [
-        "Up to 3 decimal places (tenths, hundredths, thousandths).",
-        "Include expressing fractions as decimals and vice versa.",
-        "Addition, subtraction, multiplication, and division of decimals (multiplying/dividing by a 1-digit whole number)."
+      "textbook_chapters": ["Chapter 9: Decimals"],
+      "subtopics": [
+        {
+          "id": "tenths",
+          "display_name": "Tenths"
+        },
+        {
+          "id": "hundredths",
+          "display_name": "Hundredths"
+        },
+        {
+          "id": "thousandths",
+          "display_name": "Thousandths"
+        },
+        {
+          "id": "comparing_ordering_decimals",
+          "display_name": "Comparing and Ordering Decimals"
+        },
+        {
+          "id": "decimal_number_patterns",
+          "display_name": "Number Patterns"
+        },
+        {
+          "id": "rounding_decimals",
+          "display_name": "Rounding Decimals"
+        },
+        {
+          "id": "fraction_to_decimal",
+          "display_name": "Expressing a Fraction as a Decimal"
+        },
+        {
+          "id": "decimal_to_fraction",
+          "display_name": "Expressing a Decimal as a Fraction"
+        }
       ],
-      "heuristics": ["Part-Whole Model", "Comparison Model"],
-      "vocabulary": ["decimal point", "tenths", "hundredths", "thousandths", "round off"],
-      "solution_steps": "1. Align decimal points vertically. 2. Add, subtract, multiply, or divide as whole numbers. 3. Place the decimal point strictly in line with the inputs."
+      "rules": [
+        "The first digit after the decimal point represents tenths.",
+        "The second digit after the decimal point represents hundredths.",
+        "The third digit after the decimal point represents thousandths.",
+        "The value of each decimal digit depends on its position.",
+        "A decimal can be represented using a place value chart or a fraction model.",
+        "To compare decimals, compare the whole-number parts first, followed by the tenths, hundredths and thousandths.",
+        "Zeros can be added to the end of a decimal without changing its value.",
+        "Decimal number patterns follow a consistent rule such as adding or subtracting a fixed decimal amount.",
+        "When rounding decimals, identify the required decimal place and examine the digit immediately to its right.",
+        "Fractions with denominators of 10, 100 or 1000 can be expressed as decimals by using place value.",
+        "A decimal can be expressed as a fraction with a denominator of 10, 100 or 1000 according to the number of decimal places.",
+        "Simplify a fraction when appropriate."
+      ],
+      "heuristics": [
+        "Use a Decimal Place Value Chart",
+        "Compare Digit by Digit",
+        "Line Up Decimal Points",
+        "Add Zeros as Placeholders",
+        "Look for Patterns",
+        "Use a Number Line",
+        "Convert to Equivalent Fractions"
+      ],
+      "vocabulary": [
+        "decimal",
+        "decimal point",
+        "tenths",
+        "hundredths",
+        "thousandths",
+        "place value",
+        "equivalent",
+        "compare",
+        "ascending order",
+        "descending order",
+        "rounding",
+        "fraction",
+        "numerator",
+        "denominator"
+      ],
+      "solution_steps": "1. Identify the decimal place values involved. 2. Use a place value chart to interpret the digits. 3. When comparing decimals, compare the digits from left to right and use zeros as placeholders if needed. 4. For patterns, identify the change between consecutive terms. 5. For rounding, examine the digit immediately to the right of the required place. 6. To convert a fraction into a decimal, use an appropriate denominator of 10, 100 or 1000. 7. To convert a decimal into a fraction, use its decimal place value as the denominator. 8. Check that the decimal and fraction represent the same value."
     },
-    "area_perimeter": {
-      "display_name": "Area and Perimeter (Composite Shapes)",
-      "rules": [
-        "Find the area/perimeter of composite shapes made of rectangles and squares.",
-        "Find the unknown side of a rectangle given its area or perimeter."
+    "four_operations_decimals": {
+      "display_name": "Four Operations of Decimals",
+      "textbook_chapters": ["Chapter 10: Four Operations of Decimals"],
+      "subtopics": [
+        {
+          "id": "addition_of_decimals",
+          "display_name": "Addition of Decimals"
+        },
+        {
+          "id": "subtraction_of_decimals",
+          "display_name": "Subtraction of Decimals"
+        },
+        {
+          "id": "decimal_addition_subtraction_word_problems",
+          "display_name": "Word Problems on Addition and Subtraction of Decimals"
+        },
+        {
+          "id": "multiplication_of_decimals_by_1_digit",
+          "display_name": "Multiplication of Decimals by a 1-Digit Number"
+        },
+        {
+          "id": "division_of_decimals_by_1_digit",
+          "display_name": "Division of Decimals by a 1-Digit Number"
+        },
+        {
+          "id": "decimal_multiplication_division_word_problems",
+          "display_name": "Word Problems on Multiplication and Division of Decimals"
+        }
       ],
-      "heuristics": ["Dividing/Splitting Method", "Cut-and-Paste Method"],
-      "vocabulary": ["composite shape", "length", "width", "unknown side", "area", "perimeter"],
-      "solution_steps": "1. Split the composite shape into distinct squares or rectangles. 2. Find the missing side lengths by looking at parallel edges. 3. Calculate individual areas and add them up."
+      "rules": [
+        "When adding decimals, align the decimal points so that digits with the same place value are in the same column.",
+        "Add corresponding place values and regroup when necessary.",
+        "When subtracting decimals, align the decimal points and subtract corresponding place values.",
+        "Add zeros as placeholders when the numbers have different numbers of decimal places.",
+        "When multiplying a decimal by a 1-digit whole number, multiply as with whole numbers and place the decimal point according to the decimal place value.",
+        "When dividing a decimal by a 1-digit whole number, use the written division method and keep the decimal point correctly aligned in the quotient.",
+        "Estimate the answer before calculating to check whether the result is reasonable.",
+        "Word problems may involve more than one operation.",
+        "Use the units and context in the question to decide which operation is required."
+      ],
+      "heuristics": [
+        "Line Up Decimal Points",
+        "Use Place Value",
+        "Add Zeros as Placeholders",
+        "Estimate Before Calculating",
+        "Identify the Correct Operation",
+        "Draw a Bar Model",
+        "Work Step by Step",
+        "Check Using the Inverse Operation"
+      ],
+      "vocabulary": [
+        "addition",
+        "subtraction",
+        "multiplication",
+        "division",
+        "decimal point",
+        "tenths",
+        "hundredths",
+        "thousandths",
+        "sum",
+        "difference",
+        "product",
+        "quotient",
+        "altogether",
+        "remaining",
+        "each"
+      ],
+      "solution_steps": "1. Read the question and identify the required operation. 2. Estimate the answer when appropriate. 3. For addition and subtraction, align the decimal points and use placeholders if necessary. 4. For multiplication and division, use the appropriate written method while maintaining the correct decimal placement. 5. For multi-step word problems, solve each operation in sequence. 6. Check the answer using estimation or an inverse operation. 7. Include the correct unit in the final answer."
+    },
+    "pie_charts": {
+      "display_name": "Pie Charts",
+      "textbook_chapters": ["Chapter 11: Pie Charts"],
+      "subtopics": [
+        {
+          "id": "reading_interpreting_pie_charts",
+          "display_name": "Pie Charts"
+        }
+      ],
+      "rules": [
+        "A pie chart represents data as parts of a whole.",
+        "The entire pie chart represents the total quantity.",
+        "Each sector represents a category or part of the total.",
+        "The size of a sector is proportional to the quantity it represents.",
+        "A larger sector represents a greater quantity than a smaller sector.",
+        "Use the title and labels to understand what the pie chart represents.",
+        "Read the key or values provided to identify the quantity represented by each sector.",
+        "To find the total, combine the quantities represented by all sectors.",
+        "To compare categories, compare the quantities represented by their sectors."
+      ],
+      "heuristics": [
+        "Read the Title and Labels",
+        "Identify the Whole",
+        "Compare Sector Sizes",
+        "Use Given Values",
+        "Find the Missing Quantity",
+        "Check the Total"
+      ],
+      "vocabulary": [
+        "pie chart",
+        "sector",
+        "category",
+        "whole",
+        "total",
+        "part",
+        "quantity",
+        "data",
+        "more than",
+        "less than",
+        "difference"
+      ],
+      "solution_steps": "1. Read the title and labels of the pie chart. 2. Identify the total quantity and the categories shown. 3. Read the values or use the given information to determine the quantity represented by each sector. 4. Compare sectors or calculate totals and differences as required. 5. For a missing value, subtract the known quantities from the total. 6. Check that all category quantities add up to the whole."
+    },
+    "area_and_perimeter": {
+      "display_name": "Area and Perimeter",
+      "textbook_chapters": ["Chapter 12: Area and Perimeter"],
+      "subtopics": [
+        {
+          "id": "finding_length_of_squares",
+          "display_name": "Finding the Length of Squares"
+        },
+        {
+          "id": "finding_unknown_sides_of_rectangles",
+          "display_name": "Finding Unknown Sides of Rectangles"
+        },
+        {
+          "id": "perimeter_of_composite_figures",
+          "display_name": "Perimeter of Composite Figures"
+        },
+        {
+          "id": "area_of_composite_figures",
+          "display_name": "Area of Composite Figures"
+        },
+        {
+          "id": "area_perimeter_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "The perimeter of a figure is the total distance around its boundary.",
+        "The perimeter of a square is four times the length of one side.",
+        "All four sides of a square have equal lengths.",
+        "The perimeter of a rectangle is the sum of its four sides.",
+        "Opposite sides of a rectangle are equal in length.",
+        "An unknown side of a rectangle can be found using its perimeter and the known side lengths.",
+        "The area of a figure is the amount of surface it covers.",
+        "The area of a rectangle is its length multiplied by its breadth.",
+        "The area of a square is its side length multiplied by itself.",
+        "A composite figure can be divided into smaller familiar shapes to calculate its area.",
+        "The perimeter of a composite figure is found by adding only the lengths along its outer boundary.",
+        "Internal dividing lines are not included when calculating the perimeter of a composite figure.",
+        "Use consistent units when calculating area or perimeter."
+      ],
+      "heuristics": [
+        "Draw and Label a Diagram",
+        "Identify Equal Sides",
+        "Use the Perimeter Formula",
+        "Find the Missing Side",
+        "Split into Smaller Shapes",
+        "Add the Areas",
+        "Trace the Outer Boundary",
+        "Work Backwards",
+        "Check Units"
+      ],
+      "vocabulary": [
+        "area",
+        "perimeter",
+        "composite figure",
+        "square",
+        "rectangle",
+        "length",
+        "breadth",
+        "side",
+        "unknown side",
+        "outer boundary",
+        "unit square",
+        "square centimetre",
+        "square metre",
+        "centimetre",
+        "metre"
+      ],
+      "solution_steps": "1. Read the question and identify whether area, perimeter or an unknown side is required. 2. Draw and label the figure if necessary. 3. For a square, use the fact that all four sides are equal. 4. For a rectangle, use the equality of opposite sides and the perimeter relationship to find an unknown side. 5. For a composite figure, divide it into smaller rectangles or squares when finding area. 6. For perimeter, trace the outside boundary and add only the outer side lengths. 7. Check the calculation and include the correct units."
+    },
+    "nets": {
+      "display_name": "Nets",
+      "textbook_chapters": ["Chapter 13: Nets"],
+      "subtopics": [
+        {
+          "id": "geometric_figures",
+          "display_name": "Geometric Figures"
+        },
+        {
+          "id": "drawing_geometric_figures_isometric_grids",
+          "display_name": "Drawing Geometric Figures on Isometric Grids"
+        },
+        {
+          "id": "identifying_nets_geometric_figures",
+          "display_name": "Identifying Nets of Geometric Figures"
+        }
+      ],
+      "rules": [
+        "Three-dimensional geometric figures have length, breadth and height.",
+        "A cube has six equal square faces.",
+        "A cuboid has six rectangular faces, with opposite faces equal in size.",
+        "A prism has two identical parallel end faces and rectangular side faces.",
+        "An isometric grid helps represent three-dimensional shapes on a flat surface.",
+        "Lines on an isometric grid follow the grid's three main directions.",
+        "A net is a two-dimensional arrangement of faces that can be folded to form a three-dimensional figure.",
+        "A valid net must contain all the faces required to form the solid.",
+        "When folded, the faces of a net must meet correctly without overlapping.",
+        "The arrangement of faces determines whether a net can form the intended geometric figure."
+      ],
+      "heuristics": [
+        "Visualise the 3D Shape",
+        "Count the Faces",
+        "Match Face Shapes",
+        "Trace the Folding Edges",
+        "Mentally Fold the Net",
+        "Check for Overlapping Faces",
+        "Use Isometric Grid Directions"
+      ],
+      "vocabulary": [
+        "geometric figure",
+        "three-dimensional",
+        "cube",
+        "cuboid",
+        "prism",
+        "face",
+        "edge",
+        "vertex",
+        "net",
+        "fold",
+        "isometric grid",
+        "parallel",
+        "overlap"
+      ],
+      "solution_steps": "1. Identify the three-dimensional figure or net shown. 2. Count the faces and identify their shapes. 3. For an isometric drawing, follow the three main grid directions and keep the edges consistent. 4. For a net, identify the faces and imagine folding along the edges. 5. Check whether all faces meet correctly to form the required solid. 6. Reject arrangements that cause faces to overlap or fail to close the solid."
+    },
+    "symmetry": {
+      "display_name": "Symmetry",
+      "textbook_chapters": ["Chapter 14: Symmetry"],
+      "subtopics": [
+        {
+          "id": "symmetric_figures_lines_of_symmetry",
+          "display_name": "Symmetric Figures and Lines of Symmetry"
+        },
+        {
+          "id": "completing_symmetric_figures_on_grids",
+          "display_name": "Completing Symmetric Figures on Grids"
+        }
+      ],
+      "rules": [
+        "A figure is symmetrical if it can be divided into two matching halves.",
+        "A line of symmetry divides a figure into two halves that are mirror images of each other.",
+        "The two halves on either side of a line of symmetry have the same shape and size.",
+        "A line of symmetry may be vertical, horizontal or diagonal.",
+        "A figure may have more than one line of symmetry.",
+        "When completing a symmetrical figure, each point must be the same perpendicular distance from the line of symmetry as its matching point.",
+        "Each part of a figure must be reflected across the line of symmetry.",
+        "On a square grid, count the number of squares between a point and the line of symmetry to locate its matching point.",
+        "The completed figure should match exactly on both sides of the line of symmetry."
+      ],
+      "heuristics": [
+        "Imagine Folding the Figure",
+        "Look for Mirror Images",
+        "Count Grid Squares",
+        "Reflect Point by Point",
+        "Check Equal Distances",
+        "Compare Both Halves"
+      ],
+      "vocabulary": [
+        "symmetry",
+        "symmetrical",
+        "line of symmetry",
+        "mirror image",
+        "reflection",
+        "vertical",
+        "horizontal",
+        "diagonal",
+        "matching halves",
+        "grid",
+        "perpendicular distance"
+      ],
+      "solution_steps": "1. Examine the figure and identify whether its two halves can match. 2. Locate the possible line of symmetry. 3. Check that corresponding points are the same distance from the line. 4. For a grid question, count the squares from each point to the line of symmetry. 5. Reflect each point to the opposite side at the same distance. 6. Join the reflected points to complete the figure. 7. Compare both halves to confirm that they are mirror images."
     }
   }
 }

@@ -1,54 +1,352 @@
+
 {
   "grade": "Primary 3",
   "subject": "Science",
   "country_standard": "Singapore MOE",
   "topics": {
-    "diversity_of_living_and_non_living_things": {
-      "display_name": "Diversity (Living and Non-Living Things)",
-      "rules": [
-        "Focus on the general characteristics of living things (need air, food, water; grow; respond to changes; reproduce).",
-        "Classify things into living things, non-living things, plants, animals, fungi, and bacteria.",
-        "Plants classification must be limited to flowering and non-flowering plants.",
-        "Animals classification must be limited to standard animal groups (mammals, birds, insects, fish, amphibians, reptiles).",
-        "Questions should test their characteristics (e.g., body covering, how they reproduce)."
+    "living_and_non_living_things": {
+      "display_name": "Living and Non-Living Things",
+      "textbook_chapters": [
+        "Chapter 1: Living and Non-living Things"
       ],
-      "process_skills": ["Observing", "Classifying", "Comparing"],
-      "vocabulary": ["characteristics", "reproduce", "respond to changes", "flowering", "non-flowering", "mammals", "outer body covering", "fungi", "microorganisms"],
-      "solution_steps": "1. Identify the specific characteristics shown in the question scenario or classification table. 2. Compare the traits using scientific keywords. 3. State the final classification group or reasoning statement."
+      "subtopics": [
+        {
+          "id": "characteristics_of_living_things",
+          "display_name": "Characteristics of Living Things",
+          "learning_objectives": [
+            "Identify the characteristics of living things.",
+            "Describe how living things grow, reproduce and respond to changes around them.",
+            "Explain why movement alone does not determine whether something is living."
+          ]
+        },
+        {
+          "id": "classification_of_things",
+          "display_name": "Classifying Living and Non-living Things",
+          "learning_objectives": [
+            "Classify things as living or non-living using their characteristics.",
+            "Group non-living things according to their similarities and differences.",
+            "Use observations to justify a classification."
+          ]
+        }
+      ],
+      "rules": [
+        "Living things need air, food and water to survive.",
+        "Living things grow, reproduce, respond to changes around them and eventually die.",
+        "Living things carry out life processes. Movement alone does not determine whether something is living.",
+        "Some living things, such as plants, do not move from place to place, but they are still living things.",
+        "Non-living things do not carry out all the life processes of living things.",
+        "Classification is the grouping of things based on similar characteristics to make them easier to study.",
+        "Non-living things can be classified based on their properties, shapes, sizes or the materials they are made of."
+      ],
+      "heuristics": [
+        "Characteristic Checklists (Checking for the characteristics of living things)",
+        "Classification Charts and Binary Tree Diagrams",
+        "Stimulus-Response Mapping (Linking a response to a change in the surroundings)",
+        "Similarities and Differences Comparison (Comparing the characteristics of living and non-living things)"
+      ],
+      "vocabulary": [
+        "living things",
+        "non-living things",
+        "survive",
+        "grow",
+        "reproduce",
+        "respond",
+        "stimulus",
+        "die",
+        "movement",
+        "classification",
+        "similarities",
+        "differences",
+        "characteristics"
+      ],
+      "solution_steps": "1. Identify the characteristics shown by the object or organism. 2. Check whether it carries out the life processes of living things, such as growing, reproducing and responding to changes. 3. Do not use movement alone as the deciding factor, because plants are living things even though they do not move from place to place. 4. Classify the example and justify the answer using the relevant characteristics. 5. For comparison questions, state clear similarities or differences."
+    },
+    "diversity_of_living_things": {
+      "display_name": "Diversity of Organisms",
+      "textbook_chapters": [
+        "Chapter 2: Plants",
+        "Chapter 3: Animals",
+        "Chapter 4: Fungi and Bacteria"
+      ],
+      "subtopics": [
+        {
+          "id": "flowering_vs_non_flowering",
+          "display_name": "Flowering and Non-Flowering Plants",
+          "learning_objectives": [
+            "Distinguish between flowering and non-flowering plants.",
+            "Identify observable characteristics of different plants.",
+            "Describe how flowering plants and selected non-flowering plants reproduce."
+          ]
+        },
+        {
+          "id": "animal_groups",
+          "display_name": "Classification of Animal Groups",
+          "learning_objectives": [
+            "Identify the main animal groups: mammals, birds, fish, insects, amphibians and reptiles.",
+            "Classify animals using observable characteristics.",
+            "Compare the body coverings and other characteristics of different animal groups."
+          ]
+        },
+        {
+          "id": "fungi_and_bacteria",
+          "display_name": "Fungi and Bacteria Characteristics",
+          "learning_objectives": [
+            "Identify common examples of fungi and bacteria.",
+            "Describe basic characteristics of fungi and bacteria.",
+            "Distinguish between useful and harmful bacteria using examples."
+          ]
+        }
+      ],
+      "rules": [
+        "Plants make their own food through photosynthesis using chlorophyll, carbon dioxide, water and sunlight.",
+        "Flowering plants produce flowers and reproduce by seeds.",
+        "Some non-flowering plants, such as ferns and mosses, reproduce by spores.",
+        "Mammals generally have hair or fur and most give birth to live young. Mammals feed their young with milk.",
+        "Birds have feathers, wings and beaks, and reproduce by laying eggs.",
+        "Fish generally have scales, gills and fins, and live in water.",
+        "Insects have three main body parts, six legs and a hard outer covering.",
+        "Amphibians generally have moist skin and undergo changes as they develop. Many amphibians live in water during part of their life cycle and on land as adults.",
+        "Reptiles generally have dry, scaly skin.",
+        "Fungi do not have chlorophyll and cannot make their own food through photosynthesis.",
+        "Many fungi reproduce by spores and obtain nutrients from dead or decaying matter.",
+        "Examples of fungi include mushrooms, bracket fungi and mould.",
+        "Bacteria are microscopic organisms found in many environments.",
+        "Some bacteria are useful, such as bacteria used in making yoghurt, while others can cause illnesses."
+      ],
+      "heuristics": [
+        "Dichotomous Key Navigation (Using a sequence of choices to identify an organism)",
+        "Animal Group Matrix Check (Comparing body coverings and other characteristics)",
+        "Characteristic Matching (Matching observable features to the correct plant or animal group)",
+        "Useful and Harmful Organism Classification (Comparing examples of how microorganisms affect living things)"
+      ],
+      "vocabulary": [
+        "flowering plant",
+        "non-flowering plant",
+        "flower",
+        "seeds",
+        "spores",
+        "mammals",
+        "birds",
+        "fish",
+        "insects",
+        "amphibians",
+        "reptiles",
+        "outer covering",
+        "hair",
+        "fur",
+        "feathers",
+        "scales",
+        "gills",
+        "moult",
+        "fungi",
+        "bacteria",
+        "microscopic",
+        "decomposer",
+        "photosynthesis",
+        "chlorophyll"
+      ],
+      "solution_steps": "1. Identify the organism and the characteristics described or shown. 2. For plants, check whether flowers are present and identify the relevant reproductive method covered in the topic. 3. For animals, compare observable features such as body covering, number of legs and presence of gills or feathers. 4. For fungi and bacteria, identify their basic characteristics and examples. 5. State the correct group and justify the classification using evidence from the question."
     },
     "diversity_of_materials": {
-      "display_name": "Diversity (Materials)",
-      "rules": [
-        "Focus on types of materials: wood, metal, plastic, glass, ceramic, fabric, and rubber.",
-        "Test physical properties strictly limited to: strength, flexibility, waterproofness, and ability to float/sink.",
-        "Word problems/experimental questions must relate properties to the everyday use of the object (e.g., why an umbrella must be made of waterproof material)."
+      "display_name": "Exploring Materials",
+      "textbook_chapters": [
+        "Chapter 5: Exploring Materials"
       ],
-      "process_skills": ["Analyzing", "Evaluating experimental setups"],
-      "vocabulary": ["physical property", "flexibility", "waterproof", "absorbent", "strength", "transparent", "opaque"],
-      "solution_steps": "1. Identify the intended function of the everyday object. 2. Link the required function to the matching physical property of the material. 3. Formulate the scientific explanation statement."
+      "subtopics": [
+        {
+          "id": "material_types",
+          "display_name": "Types of Materials and Their Origins",
+          "learning_objectives": [
+            "Identify common materials used to make objects.",
+            "Recognise that different objects can be made from the same material.",
+            "Identify suitable materials for different uses."
+          ]
+        },
+        {
+          "id": "physical_properties_materials",
+          "display_name": "Physical Properties of Materials",
+          "learning_objectives": [
+            "Describe properties such as strength, flexibility, absorbency and transparency.",
+            "Compare materials using their physical properties.",
+            "Select suitable materials for particular purposes and explain the choice."
+          ]
+        }
+      ],
+      "rules": [
+        "Objects are made of different materials, such as metal, plastic, wood, glass, ceramic, fabric and rubber.",
+        "Different materials have different physical properties.",
+        "Strength is the ability of a material to support a load without breaking or tearing.",
+        "Flexibility is the ability of a material to bend without breaking.",
+        "Waterproof materials do not allow water to pass through easily.",
+        "Absorbent materials take in water easily.",
+        "Some materials float on water while others sink. Whether an object floats or sinks depends on the properties of the object and the water.",
+        "Transparent materials allow light to pass through clearly.",
+        "Translucent materials allow some light to pass through but do not allow objects to be seen clearly through them.",
+        "Opaque materials do not allow light to pass through."
+      ],
+      "heuristics": [
+        "Fair Test Variable Control (Ensuring that only the tested factor changes in an experiment)",
+        "Material Choice Suitability Mapping (Matching an object's purpose to suitable material properties)",
+        "Load-Bearing Analysis (Comparing how much load different materials can support)",
+        "Property Comparison Tables (Organising observations to compare materials systematically)"
+      ],
+      "vocabulary": [
+        "metal",
+        "plastic",
+        "wood",
+        "glass",
+        "ceramic",
+        "fabric",
+        "rubber",
+        "strength",
+        "flexibility",
+        "waterproof",
+        "absorbent",
+        "float",
+        "sink",
+        "transparent",
+        "translucent",
+        "opaque",
+        "physical properties",
+        "load"
+      ],
+      "solution_steps": "1. Identify the purpose of the object or the property being investigated. 2. Determine which material properties are important for that purpose. 3. Compare the materials using the information in the question, table or experiment. 4. Select the material that best meets the required properties. 5. Explain the choice by linking the material's property to its intended function."
     },
-    "systems_human_body": {
-      "display_name": "Systems (Human Digestive & Major Systems)",
-      "rules": [
-        "Identify the functions of major systems: Digestive, Respiratory, Circulatory, Muscular, and Skeletal systems.",
-        "For the Digestive System, focus strictly on the main organs: mouth, gullet, stomach, small intestine, and large intestine.",
-        "Questions must track the path of food and where digestion takes place (mouth, stomach, small intestine) versus where water is absorbed (large intestine).",
-        "Do NOT introduce advanced cell biology or specific chemical enzymes (which are upper block concepts)."
+    "life_cycles_p3": {
+      "display_name": "Life Cycles of Living Things",
+      "textbook_chapters": [
+        "Chapter 6: Life Cycles of Animals",
+        "Chapter 7: Life Cycles of Plants"
       ],
-      "process_skills": ["Tracing pathways", "Identifying functions"],
-      "vocabulary": ["digestive system", "gullet", "stomach", "small intestine", "large intestine", "digested food", "undigested food", "absorb water", "circulatory system", "respiratory system"],
-      "solution_steps": "1. Trace the movement of food through the digestive organs sequentially. 2. Determine whether digestion, absorption of food, or absorption of water occurs at that specific organ. 3. Conclude with a clear functional explanation."
+      "subtopics": [
+        {
+          "id": "animal_stages",
+          "display_name": "3-Stage and 4-Stage Life Cycles",
+          "learning_objectives": [
+            "Identify the stages in the life cycles of different animals.",
+            "Distinguish between three-stage and four-stage life cycles.",
+            "Compare the appearance of young animals with their adult forms."
+          ]
+        },
+        {
+          "id": "plant_growth",
+          "display_name": "Stages of Growth in a Flowering Plant",
+          "learning_objectives": [
+            "Identify the stages in the growth of a flowering plant.",
+            "Describe the conditions needed for seed germination.",
+            "Interpret simple experiments involving seed germination."
+          ]
+        }
+      ],
+      "rules": [
+        "A life cycle represents the stages of development an organism experiences during its life.",
+        "A chicken has a three-stage life cycle: egg, chick and adult chicken.",
+        "A frog has a three-stage life cycle: egg, tadpole and adult frog.",
+        "Some insects, such as cockroaches and grasshoppers, have a three-stage life cycle: egg, nymph and adult.",
+        "In insects with a three-stage life cycle, the nymph generally resembles a smaller version of the adult but does not have fully developed wings.",
+        "Some insects, such as butterflies, moths, mosquitoes and beetles, have a four-stage life cycle: egg, larva, pupa and adult.",
+        "The larva of an insect with a four-stage life cycle generally looks different from the adult.",
+        "During the pupa stage, major changes take place before the insect becomes an adult.",
+        "The life cycle of a flowering plant follows the pattern: seed, seedling and adult plant.",
+        "Seeds generally require water, oxygen and suitable warmth to germinate.",
+        "Sunlight is not essential for the initial germination of seeds, but a growing seedling needs light to make food through photosynthesis once it develops green leaves."
+      ],
+      "heuristics": [
+        "Growth Timeline Analysis (Arranging and comparing the stages of development)",
+        "Germination Isolation Tests (Identifying the conditions required for seeds to germinate)",
+        "Parent-Offspring Structural Similarity Tests (Comparing the appearance of young organisms and adults)",
+        "Stage Sequencing (Placing life-cycle stages in the correct order)"
+      ],
+      "vocabulary": [
+        "life cycle",
+        "continuity",
+        "egg",
+        "chick",
+        "tadpole",
+        "nymph",
+        "larva",
+        "pupa",
+        "adult",
+        "moult",
+        "resemble",
+        "seed",
+        "seedling",
+        "germination",
+        "warmth",
+        "oxygen",
+        "water",
+        "photosynthesis"
+      ],
+      "solution_steps": "1. Identify the organism described in the question. 2. Recall the correct stages of its life cycle and arrange them in order. 3. Distinguish between a three-stage life cycle and a four-stage life cycle. 4. Compare the appearance of the young stage with the adult where relevant. 5. For plant germination questions, check whether water, oxygen and suitable warmth are provided. 6. Explain the answer using the correct life-cycle vocabulary."
     },
-    "systems_plants": {
-      "display_name": "Systems (Plant Parts and Functions)",
-      "rules": [
-        "Identify the main plant parts: roots, stem, leaves, and flowers.",
-        "Focus strictly on their primary functions: roots absorb water/mineral salts and anchor the plant; stem supports the plant and transports water/food; leaves make food in the presence of light.",
-        "Do NOT use the advanced terms 'xylem' or 'phloem' (Primary 5 standard). Keep it to 'water-carrying tubes' and 'food-carrying tubes'."
+    "interactions_magnets": {
+      "display_name": "Interactions (Magnets)",
+      "textbook_chapters": [
+        "Chapter 8: Magnets and their Properties"
       ],
-      "process_skills": ["Inferring functions from disruptions (e.g., what happens if roots are removed)"],
-      "vocabulary": ["roots", "stem", "leaves", "absorb water", "mineral salts", "transport", "make food", "water-carrying tubes", "food-carrying tubes"],
-      "solution_steps": "1. Identify which plant part is highlighted or compromised in the question scenario. 2. State the primary function of that specific plant part. 3. Explain the consequence on the plant's survival based on that function."
+      "subtopics": [
+        {
+          "id": "magnetic_forces",
+          "display_name": "Properties of Magnets",
+          "learning_objectives": [
+            "Describe the properties of magnets.",
+            "Explain attraction and repulsion between magnetic poles.",
+            "Identify the parts of a magnet where magnetic force is strongest."
+          ]
+        },
+        {
+          "id": "magnetic_vs_non_magnetic",
+          "display_name": "Magnetic Materials",
+          "learning_objectives": [
+            "Identify common magnetic and non-magnetic materials.",
+            "Classify materials according to their attraction to magnets.",
+            "Use attraction and repulsion observations to distinguish magnets from magnetic materials."
+          ]
+        },
+        {
+          "id": "making_magnets_p3",
+          "display_name": "Methods of Magnetisation",
+          "learning_objectives": [
+            "Describe the stroke method of magnetisation.",
+            "Explain how repeated stroking in one direction can magnetise a suitable material."
+          ]
+        }
+      ],
+      "rules": [
+        "Magnets exert a non-contact magnetic force.",
+        "Magnets attract magnetic materials such as iron, steel, nickel and cobalt.",
+        "Materials such as copper, aluminium, gold, plastic and wood are generally not attracted to ordinary magnets.",
+        "Like poles repel each other, while unlike poles attract each other.",
+        "A freely suspended magnet comes to rest approximately in the North-South direction.",
+        "The magnetic force of a magnet is strongest at its poles.",
+        "A suitable magnetic material can be magnetised using the stroke method.",
+        "In the stroke method, one pole of a permanent magnet is moved along a suitable magnetic material repeatedly in the same direction.",
+        "A magnet can attract an unmagnetised magnetic material. Therefore, attraction alone does not prove that an object is itself a magnet.",
+        "Repulsion between two objects with magnetic poles is evidence that both objects are magnets."
+      ],
+      "heuristics": [
+        "The Repulsion Test (Using repulsion as evidence that an unknown object is a magnet)",
+        "Pole Mapping via Interactions (Identifying unknown poles using a magnet with known poles)",
+        "Magnetic Material Classification (Distinguishing magnetic materials from non-magnetic materials)",
+        "Distance and Attraction Strength Comparison (Comparing magnetic effects at different distances)"
+      ],
+      "vocabulary": [
+        "magnet",
+        "attract",
+        "repel",
+        "repulsion",
+        "attraction",
+        "magnetic materials",
+        "non-magnetic",
+        "poles",
+        "north pole",
+        "south pole",
+        "stroke method",
+        "freely suspended",
+        "magnetic force",
+        "magnetise"
+      ],
+      "solution_steps": "1. Identify the objects or magnets involved. 2. Determine whether they attract or repel each other. 3. Apply the rule that like poles repel and unlike poles attract. 4. Remember that attraction alone does not prove an object is a magnet, because magnets can also attract unmagnetised magnetic materials. 5. For magnetisation questions, explain how a suitable magnetic material is stroked repeatedly in one direction. 6. Support the answer with the correct scientific terms."
     }
   }
 }

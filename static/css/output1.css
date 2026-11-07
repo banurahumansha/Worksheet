@@ -1317,3 +1317,16 @@ min-height: auto; }
     border: 1px solid #fecdd3;
     border-radius: 12px;
 }
+.print{
+color: var(--mb-purple);
+  font-weight: 800;
+
+}
+.download-icon{
+      font-size: 25px;
+}
+.print-icon{
+color: var(--mb-purple);
+      font-size: 25px;
+
+}

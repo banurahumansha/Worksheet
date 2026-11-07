@@ -1,55 +1,508 @@
+
 {
   "grade": "Primary 4",
   "subject": "Science",
   "country_standard": "Singapore MOE",
   "topics": {
-    "cycles_in_plants_and_animals": {
-      "display_name": "Cycles (Life Cycles of Plants and Animals)",
-      "rules": [
-        "Compare 3-stage life cycles (e.g., chicken, frog, cockroach) and 4-stage life cycles (e.g., butterfly, mosquito, beetle).",
-        "Focus on similarities and differences between stages (e.g., whether the young resembles the adult, where they live, if they moult).",
-        "For plant cycles, track the stages of growth from seed to seedling to flowering adult plant.",
-        "Include the exact conditions required for seed germination (Water, Oxygen, Warmth - WOW)."
+    "plant_system": {
+      "display_name": "Plant System",
+      "textbook_chapters": [
+        "Chapter 1: Plant System"
       ],
-      "process_skills": ["Comparing", "Sequencing", "Analyzing experimental variables"],
-      "vocabulary": ["life cycle", "egg", "nymph", "larva", "pupa", "adult", "moult", "germination", "seedling", "conditions for growth"],
-      "solution_steps": "1. Identify the number of distinct stages in the animal or plant life cycle. 2. Point out the specific stage or trait being compared in the question diagram. 3. Conclude with a comparative scientific explanation statement."
+      "subtopics": [
+        {
+          "id": "plant_parts_and_functions",
+          "display_name": "Parts of a Plant and Their Functions",
+          "learning_objectives": [
+            "Identify the main parts of a plant.",
+            "Describe the functions of roots, stems and leaves.",
+            "Explain how different plant parts work together to support the plant."
+          ]
+        },
+        {
+          "id": "plant_part_variations",
+          "display_name": "Variations of Plant Parts in Different Plants",
+          "learning_objectives": [
+            "Identify variations in roots, stems and leaves.",
+            "Compare plant parts found in different plants.",
+            "Relate variations in plant parts to their functions."
+          ]
+        }
+      ],
+      "rules": [
+        "A system is made up of different parts working together to perform specific functions.",
+        "The plant transport system consists of roots, stems and leaves.",
+        "Roots absorb water and mineral salts from the soil and anchor the plant firmly to the ground.",
+        "The stem holds the plant upright and transports water, mineral salts and food to different parts of the plant.",
+        "Leaves contain chlorophyll to trap light energy and make food for the plant through photosynthesis.",
+        "Different plants have variations in their parts, such as taproots and fibrous roots, or woody and non-woody stems.",
+        "The structures of plant parts are related to the functions they perform."
+      ],
+      "heuristics": [
+        "Observation and Classification of Plant Parts",
+        "Function Mapping (Linking a specific plant structure to its biological function)",
+        "Cause and Effect Analysis (Predicting what may happen if a plant part is removed or damaged)",
+        "Comparative Analysis (Comparing the features of different plant species)"
+      ],
+      "vocabulary": [
+        "system",
+        "function",
+        "roots",
+        "stem",
+        "leaves",
+        "absorb",
+        "transport",
+        "mineral salts",
+        "anchor",
+        "upright",
+        "sunlight",
+        "chlorophyll",
+        "photosynthesis",
+        "taproot",
+        "fibrous root",
+        "woody stem",
+        "non-woody stem"
+      ],
+      "solution_steps": "1. Identify the plant part or situation described in the question. 2. Recall the main function of that plant part. 3. If a plant part is damaged or removed, explain how its function is affected. 4. Link the affected function to its impact on the rest of the plant. 5. Use appropriate scientific vocabulary to explain the answer."
     },
-    "cycles_matter": {
-      "display_name": "Cycles (Matter)",
-      "rules": [
-        "Define matter as anything that has mass and occupies space.",
-        "Distinguish between the three states of matter: Solid, Liquid, and Gas.",
-        "Test properties of states: Solids have fixed shape and volume; Liquids have fixed volume but no fixed shape; Gases have no fixed shape and no fixed volume (can be compressed).",
-        "Word problems often involve experiments with plungers, syringes, or displacement of air/water in containers."
+    "human_systems": {
+      "display_name": "Human Systems",
+      "textbook_chapters": [
+        "Chapter 2: Human Systems"
       ],
-      "process_skills": ["Inferring", "Predicting", "Formulating experimental conclusions"],
-      "vocabulary": ["mass", "occupies space", "volume", "fixed shape", "compressed", "states of matter", "displacement"],
-      "solution_steps": "1. Identify the state of matter of the substance in the experimental setup. 2. Apply the rule of that state's properties (e.g., gases can be compressed, liquids take the shape of the container). 3. Explain the outcome of the experiment using these specific property rules."
+      "subtopics": [
+        {
+          "id": "human_body_systems_overview",
+          "display_name": "Systems of the Human Body and Their Functions",
+          "learning_objectives": [
+            "Identify the main human body systems covered in the topic.",
+            "Describe the main functions of the skeletal, muscular, respiratory, circulatory and digestive systems.",
+            "Explain how selected body systems work together."
+          ]
+        },
+        {
+          "id": "digestive_system_parts",
+          "display_name": "Parts and Functions of the Digestive System",
+          "learning_objectives": [
+            "Identify the main organs of the digestive system.",
+            "Describe the functions of the mouth, gullet, stomach, small intestine, large intestine and anus.",
+            "Identify where digestion and water absorption take place."
+          ]
+        },
+        {
+          "id": "digestive_system_cooperation",
+          "display_name": "How Parts of the Digestive System Work Together",
+          "learning_objectives": [
+            "Describe the pathway taken by food through the digestive system.",
+            "Explain how different digestive organs contribute to digestion.",
+            "Explain how digested food is absorbed into the bloodstream."
+          ]
+        }
+      ],
+      "rules": [
+        "The human body is made up of multiple systems, including the digestive, respiratory, circulatory, skeletal and muscular systems.",
+        "The skeletal system protects vital organs and gives the body shape and support.",
+        "The muscular system works with the skeletal system to enable body movement.",
+        "The respiratory system takes in oxygen and removes carbon dioxide from the body.",
+        "The circulatory system transports oxygen, digested food and water to different parts of the body, and carries away waste materials.",
+        "The digestive system breaks down food into simpler substances so that they can be absorbed into the bloodstream.",
+        "Digestion begins in the mouth, where food is chewed and mixed with saliva.",
+        "Food passes from the mouth through the gullet to the stomach.",
+        "Digestion continues in the stomach and is completed in the small intestine.",
+        "Digested food is absorbed into the bloodstream through the small intestine.",
+        "The large intestine absorbs water from undigested food before the remaining waste is passed out through the anus."
+      ],
+      "heuristics": [
+        "System Interdependence Analysis (Explaining how two body systems work together)",
+        "Process Flow Charting (Tracking the sequence of food movement through the digestive system)",
+        "Functional Matching (Matching digestive organs to their functions)",
+        "Misconception Checking (Distinguishing the functions of the gullet, stomach, small intestine and large intestine)"
+      ],
+      "vocabulary": [
+        "digestive system",
+        "respiratory system",
+        "circulatory system",
+        "skeletal system",
+        "muscular system",
+        "mouth",
+        "saliva",
+        "gullet",
+        "stomach",
+        "small intestine",
+        "large intestine",
+        "anus",
+        "digestion",
+        "simpler substances",
+        "absorb",
+        "bloodstream",
+        "undigested food",
+        "oxygen",
+        "carbon dioxide"
+      ],
+      "solution_steps": "1. Identify the human body system or digestive organ being asked about. 2. Recall its main function. 3. For questions about food movement, trace the correct sequence from the mouth to the anus. 4. Identify what happens at each relevant organ, such as digestion or water absorption. 5. Explain how the organs or systems work together using accurate anatomical terms."
     },
-    "energy_light": {
-      "display_name": "Energy (Light and Shadows)",
-      "rules": [
-        "Understand that light travels in straight lines and can be reflected.",
-        "Explain how objects are seen (light from a source reflects off the object into our eyes).",
-        "Analyze shadow formation based on properties of materials: transparent (allows all light to pass), translucent (allows some light to pass), and opaque (blocks light completely).",
-        "Word problems often ask kids to calculate the size or shape of a shadow when an object moves closer to the light source or screen."
+    "matter": {
+      "display_name": "Matter",
+      "textbook_chapters": [
+        "Chapter 3: Matter"
       ],
-      "process_skills": ["Predicting changes", "Analyzing shadow graphs", "Deductions from experiments"],
-      "vocabulary": ["travels in straight lines", "reflection", "source of light", "opaque", "translucent", "transparent", "shadow formation"],
-      "solution_steps": "1. Trace the path of the light rays from the source to the object. 2. Apply the material property (opaque blocks light to form a sharp shadow). 3. Deduce how shifting the position of the light, object, or screen affects the final shadow size."
+      "subtopics": [
+        {
+          "id": "definition_of_matter",
+          "display_name": "What is Matter",
+          "learning_objectives": [
+            "Define matter.",
+            "Identify objects and substances that are matter.",
+            "Explain that matter has mass and occupies space."
+          ]
+        },
+        {
+          "id": "states_of_matter",
+          "display_name": "States of Matter Around Us",
+          "learning_objectives": [
+            "Identify solids, liquids and gases.",
+            "Compare the shape and volume of the three states of matter.",
+            "Explain the compressibility of solids, liquids and gases."
+          ]
+        },
+        {
+          "id": "measuring_mass_and_volume",
+          "display_name": "Measuring Mass and Volume of Different States",
+          "learning_objectives": [
+            "Identify suitable instruments for measuring mass and volume.",
+            "Read measurements from weighing scales and measuring cylinders.",
+            "Determine the volume of an irregular solid using water displacement."
+          ]
+        }
+      ],
+      "rules": [
+        "Matter is anything that has mass and occupies space.",
+        "Matter can exist in three states: solid, liquid and gas.",
+        "Solids have a definite shape and a definite volume, and cannot be compressed easily.",
+        "Liquids have a definite volume but no definite shape. They take the shape of their container and cannot be compressed easily.",
+        "Gases have no definite shape and no definite volume, and can be compressed.",
+        "Mass is the amount of matter in an object and can be measured using a weighing scale or balance.",
+        "Volume is the amount of space an object occupies.",
+        "The volume of a liquid can be measured using a measuring cylinder.",
+        "The volume of an irregular solid can be determined using the water displacement method."
+      ],
+      "heuristics": [
+        "Property Matrix Classification (Comparing definite shape, definite volume and compressibility)",
+        "Displacement Calculation (Using changes in water level to find the volume of an irregular solid)",
+        "Compression Visualisation (Comparing the behaviour of air and water in a syringe)",
+        "Measurement Selection (Choosing an appropriate instrument and unit for measuring mass or volume)"
+      ],
+      "vocabulary": [
+        "matter",
+        "mass",
+        "volume",
+        "occupies space",
+        "solid",
+        "liquid",
+        "gas",
+        "definite shape",
+        "definite volume",
+        "compressibility",
+        "compressed",
+        "measuring cylinder",
+        "electronic balance",
+        "water displacement",
+        "irregular solid"
+      ],
+      "solution_steps": "1. Identify whether the question concerns mass, volume or the properties of matter. 2. For states of matter, compare shape, volume and compressibility. 3. For measurement questions, identify the appropriate instrument and unit. 4. For irregular solids, calculate volume using the difference between the final and initial water levels. 5. State the answer with the correct unit and explain the relevant property."
     },
-    "energy_heat": {
-      "display_name": "Energy (Heat and Temperature)",
-      "rules": [
-        "Differentiate between heat (a form of energy) and temperature (a measure of hotness).",
-        "Enforce the fundamental law of heat transfer: Heat always flows from a hotter region/object to a colder region/object until they reach the same temperature.",
-        "Test effects of heat: expansion (gain heat) and contraction (lose heat).",
-        "Identify good conductors of heat (metals) vs. poor conductors/insulators of heat (wood, plastic, air, fabric)."
+    "light_and_shadows": {
+      "display_name": "Light and Shadows",
+      "textbook_chapters": [
+        "Chapter 4: Light",
+        "Chapter 5: Shadows"
       ],
-      "process_skills": ["Graph reading", "Evaluating materials based on heat conductivity", "Explaining physical phenomena"],
-      "vocabulary": ["temperature", "gain heat", "lose heat", "heat flow", "expansion", "contraction", "good conductor", "poor conductor", "insulator"],
-      "solution_steps": "1. Identify which object is hotter and which is colder to determine the direction of heat flow. 2. State whether a material gains heat or loses heat in the given scenario. 3. Connect the heat change to its physical effect (expansion, contraction, or a change in temperature) using precise phrasing."
+      "subtopics": [
+        {
+          "id": "sources_of_light",
+          "display_name": "Sources of Light",
+          "learning_objectives": [
+            "Identify natural and man-made sources of light.",
+            "Distinguish objects that produce light from objects that reflect light."
+          ]
+        },
+        {
+          "id": "how_we_see",
+          "display_name": "How Light Helps Us See",
+          "learning_objectives": [
+            "Explain how light enables us to see objects.",
+            "Describe how light reflected from an object enters our eyes.",
+            "Recognise that light travels in straight lines."
+          ]
+        },
+        {
+          "id": "shadow_formation_and_properties",
+          "display_name": "What Shadows Are and How They Form",
+          "learning_objectives": [
+            "Explain how shadows are formed.",
+            "Distinguish between transparent, translucent and opaque materials.",
+            "Compare the shadows formed by different materials."
+          ]
+        },
+        {
+          "id": "shadow_size_and_shape",
+          "display_name": "Factors Affecting the Size and Shape of Shadows",
+          "learning_objectives": [
+            "Predict how changing the positions of a light source, object and screen affects shadow size.",
+            "Explain how the orientation of an object affects its shadow shape.",
+            "Interpret simple shadow experiments."
+          ]
+        }
+      ],
+      "rules": [
+        "Light is a form of energy that allows us to see.",
+        "We see an object when light from the object enters our eyes. For most objects, this is light reflected from a light source.",
+        "A light source is an object that produces its own light.",
+        "Light travels in straight lines.",
+        "A shadow is formed when an object blocks light from reaching a surface.",
+        "Opaque objects block light and generally cast dark, distinct shadows.",
+        "Translucent objects allow some light to pass through and may cast faint or less distinct shadows.",
+        "Transparent objects allow most light to pass through. They generally do not cast a distinct shadow under ordinary classroom conditions.",
+        "The size of a shadow generally increases when the object moves closer to the light source, while the screen remains in the same position.",
+        "The size of a shadow generally decreases when the object moves closer to the screen, while the light source remains in the same position.",
+        "The shape of a shadow depends on the shape and orientation of the object and the positions of the light source and screen."
+      ],
+      "heuristics": [
+        "Ray Diagram Drawing (Drawing straight lines to show the path of light)",
+        "Proportional Reasoning (Comparing distances between the light source, object and screen to predict shadow size)",
+        "Material Categorisation (Classifying materials as transparent, translucent or opaque)",
+        "Geometric Shadow Analysis (Comparing an object's shape and orientation with its shadow)"
+      ],
+      "vocabulary": [
+        "light source",
+        "reflect",
+        "straight line",
+        "shadow",
+        "blocked",
+        "opaque",
+        "translucent",
+        "transparent",
+        "screen",
+        "distance",
+        "size",
+        "shape",
+        "orientation"
+      ],
+      "solution_steps": "1. Identify the light source, the object and the screen or surface where the shadow appears. 2. Recall that light travels in straight lines. 3. Determine whether the object blocks all, some or most of the light. 4. For shadow-size questions, identify which positions have changed and predict the effect while keeping the other positions fixed. 5. For shadow-shape questions, consider the shape and orientation of the object. 6. Explain the answer using appropriate scientific vocabulary."
+    },
+    "heat_and_temperature": {
+      "display_name": "Heat and Temperature",
+      "textbook_chapters": [
+        "Chapter 6: Heat",
+        "Chapter 7: Effects of Heat"
+      ],
+      "subtopics": [
+        {
+          "id": "temperature_and_measurement",
+          "display_name": "Temperature and How It Is Measured",
+          "learning_objectives": [
+            "Explain what temperature tells us about how hot or cold an object is.",
+            "Identify a thermometer as an instrument for measuring temperature.",
+            "Read temperatures in degrees Celsius."
+          ]
+        },
+        {
+          "id": "heat_vs_temperature",
+          "display_name": "The Difference Between Heat and Temperature",
+          "learning_objectives": [
+            "Distinguish between heat and temperature.",
+            "Explain the difference between heat transfer and a temperature reading."
+          ]
+        },
+        {
+          "id": "heat_flow_and_conductivity",
+          "display_name": "How Heat Flows and Conductivity of Materials",
+          "learning_objectives": [
+            "Describe the direction of heat flow between objects at different temperatures.",
+            "Distinguish between good and poor conductors of heat.",
+            "Compare materials based on their ability to conduct heat."
+          ]
+        },
+        {
+          "id": "effects_of_heat_change",
+          "display_name": "Effects of Heat Gain and Heat Loss",
+          "learning_objectives": [
+            "Describe how gaining or losing heat affects temperature.",
+            "Explain expansion and contraction caused by heating and cooling.",
+            "Recognise that expansion and contraction do not change the mass of an object."
+          ]
+        }
+      ],
+      "rules": [
+        "Heat is a form of energy that can be transferred from one object or region to another.",
+        "Temperature is a measure of how hot or cold an object is.",
+        "Temperature is measured in degrees Celsius (°C) using a thermometer.",
+        "Heat flows from a hotter object or region to a colder object or region.",
+        "Heat transfer between objects in contact continues until they reach the same temperature.",
+        "When an object gains heat, its temperature generally increases; when it loses heat, its temperature generally decreases.",
+        "Materials that allow heat to flow through them quickly are good conductors of heat, such as many metals.",
+        "Materials that slow down the flow of heat are poor conductors of heat, such as plastic, wood and air.",
+        "Matter generally expands when heated and contracts when cooled.",
+        "Expansion and contraction change the volume of an object but do not change its mass."
+      ],
+      "heuristics": [
+        "Heat Direction Tracking (Identifying the direction of heat flow from hotter to colder objects)",
+        "Conductor Comparison (Comparing materials based on how quickly they transfer heat)",
+        "Expansion and Contraction Analysis (Predicting changes in size when an object is heated or cooled)",
+        "Cause and Effect Reasoning (Linking heat gain or heat loss to changes in temperature and volume)"
+      ],
+      "vocabulary": [
+        "heat",
+        "temperature",
+        "degrees Celsius",
+        "thermometer",
+        "heat transfer",
+        "heat flow",
+        "gain heat",
+        "lose heat",
+        "good conductor",
+        "poor conductor",
+        "expand",
+        "contract",
+        "expansion",
+        "contraction"
+      ],
+      "solution_steps": "1. Identify the objects or regions involved and compare their temperatures. 2. Determine the direction of heat flow, from the hotter object or region to the colder one. 3. Identify whether the material is a good or poor conductor of heat when relevant. 4. For heating and cooling questions, explain the resulting change in temperature or volume. 5. Distinguish clearly between heat, which is transferred, and temperature, which indicates how hot or cold an object is."
+    },
+    "life_cycles": {
+      "display_name": "Life Cycles of Living Things",
+      "textbook_chapters": [
+        "Chapter 8: Life Cycles of Animals",
+        "Chapter 9: Life Cycles of Plants"
+      ],
+      "subtopics": [
+        {
+          "id": "animal_life_cycles",
+          "display_name": "3-Stage and 4-Stage Life Cycles of Animals",
+          "learning_objectives": [
+            "Identify the stages in the life cycles of different animals.",
+            "Distinguish between three-stage and four-stage life cycles.",
+            "Compare the appearance and characteristics of young animals and adults."
+          ]
+        },
+        {
+          "id": "plant_life_cycles",
+          "display_name": "Life Cycle of a Flowering Plant",
+          "learning_objectives": [
+            "Identify the main stages in the life cycle of a flowering plant.",
+            "Describe the conditions needed for seed germination.",
+            "Interpret simple investigations about seed germination."
+          ]
+        }
+      ],
+      "rules": [
+        "A life cycle shows the stages of growth and development that a living thing goes through during its life.",
+        "Some animals have a three-stage life cycle consisting of egg, young and adult.",
+        "A chicken has a three-stage life cycle: egg, chick and adult.",
+        "A frog has a three-stage life cycle: egg, tadpole and adult frog.",
+        "Some insects, such as cockroaches, have a three-stage life cycle: egg, nymph and adult.",
+        "The nymphs of insects with a three-stage life cycle generally resemble smaller versions of the adults, but may not have fully developed wings.",
+        "Some insects have a four-stage life cycle consisting of egg, larva, pupa and adult.",
+        "Examples of insects with a four-stage life cycle include butterflies, mosquitoes and mealworm beetles.",
+        "The larva of an insect with a four-stage life cycle usually looks different from the adult.",
+        "The pupa is a stage during which the insect undergoes major changes before becoming an adult.",
+        "The life cycle of a flowering plant includes the stages of seed, seedling and adult plant.",
+        "Seeds generally require water, oxygen and suitable warmth to germinate.",
+        "Light is not essential for the germination of many seeds, although it may be needed for the seedling to grow normally after germination."
+      ],
+      "heuristics": [
+        "Life Cycle Comparison Matrix (Comparing the number and characteristics of life-cycle stages)",
+        "Stage Sequencing (Arranging the stages of an animal or plant life cycle in the correct order)",
+        "Germination Variable Control (Comparing experimental setups by identifying which conditions are changed or kept the same)",
+        "Timeline Analysis (Interpreting information about the time taken for different life-cycle stages)"
+      ],
+      "vocabulary": [
+        "life cycle",
+        "growth",
+        "development",
+        "egg",
+        "chick",
+        "tadpole",
+        "nymph",
+        "larva",
+        "pupa",
+        "adult",
+        "moult",
+        "resemble",
+        "seed",
+        "seedling",
+        "germination",
+        "warmth",
+        "oxygen",
+        "water"
+      ],
+      "solution_steps": "1. Identify the organism described in the question. 2. Recall the correct stages of its life cycle and arrange them in order. 3. For comparisons, describe how the young stage differs from or resembles the adult. 4. For germination experiments, identify the conditions provided and determine which variable is being tested. 5. Use the correct biological terms to explain the answer."
+    },
+    "interactions_magnets_review": {
+      "display_name": "Interactions (Magnets)",
+      "textbook_chapters": [
+        "Chapter 10: Magnets and their Properties"
+      ],
+      "subtopics": [
+        {
+          "id": "magnetic_properties",
+          "display_name": "Characteristics and Properties of Magnets",
+          "learning_objectives": [
+            "Describe the properties of magnets.",
+            "Explain attraction and repulsion between magnetic poles.",
+            "Identify where the magnetic force of a magnet is strongest."
+          ]
+        },
+        {
+          "id": "magnetic_materials",
+          "display_name": "Magnetic vs Non-Magnetic Materials",
+          "learning_objectives": [
+            "Distinguish between magnetic and non-magnetic materials.",
+            "Classify materials based on their interaction with magnets.",
+            "Use attraction and repulsion observations to identify magnets."
+          ]
+        },
+        {
+          "id": "making_magnets",
+          "display_name": "Methods of Making Magnets",
+          "learning_objectives": [
+            "Describe the stroke method of making a magnet.",
+            "Explain the importance of stroking a magnetic material in one direction repeatedly."
+          ]
+        }
+      ],
+      "rules": [
+        "A magnet can exert a force on certain objects without touching them.",
+        "Magnets attract magnetic materials such as iron, steel, nickel and cobalt.",
+        "Magnets do not attract non-magnetic materials such as copper, gold, plastic and wood.",
+        "Like poles repel each other: North-North and South-South.",
+        "Unlike poles attract each other: North-South.",
+        "A freely suspended magnet will come to rest approximately in a North-South direction.",
+        "The magnetic force of a magnet is strongest at its poles.",
+        "A magnetic material can be magnetised using the stroke method.",
+        "In the stroke method, one pole of a permanent magnet is moved along a magnetic material repeatedly in the same direction."
+      ],
+      "heuristics": [
+        "Repulsion Test (Using repulsion, rather than attraction alone, as evidence that both objects are magnets)",
+        "Pole Identification (Using a magnet with known poles to identify the poles of another magnet)",
+        "Material Classification (Classifying objects as magnetic or non-magnetic based on observed interactions)",
+        "Pattern Analysis (Identifying attraction and repulsion patterns between different magnetic poles)"
+      ],
+      "vocabulary": [
+        "magnet",
+        "magnetic force",
+        "attract",
+        "repel",
+        "magnetic materials",
+        "non-magnetic materials",
+        "poles",
+        "north pole",
+        "south pole",
+        "freely suspended",
+        "stroke method",
+        "magnetise"
+      ],
+      "solution_steps": "1. Identify the objects or magnets involved in the question. 2. Determine whether the observed interaction is attraction or repulsion. 3. Recall that like poles repel and unlike poles attract. 4. Remember that attraction alone does not prove that an object is a magnet, because a magnet can also attract an unmagnetised magnetic material. 5. For questions about making magnets, describe the stroke method and explain that the magnet is moved repeatedly in one direction. 6. Use the correct magnetic terms to justify the answer."
     }
   }
 }

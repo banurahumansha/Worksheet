@@ -1,204 +1,796 @@
+
 {
   "grade": "Primary 3",
   "subject": "Mathematics",
   "country_standard": "Singapore MOE",
   "topics": {
-    "whole_numbers_and_operations": {
-      "display_name": "Whole Numbers and Operations",
+    "numbers_to_10000": {
+      "display_name": "Numbers to 10 000",
+      "textbook_chapters": ["Chapter 1: Numbers to 10 000"],
+      "subtopics": [
+        {
+          "id": "counting_to_10000",
+          "display_name": "Counting"
+        },
+        {
+          "id": "place_value_to_thousands",
+          "display_name": "Thousands, Hundreds, Tens and Ones"
+        },
+        {
+          "id": "comparing_ordering_numbers",
+          "display_name": "Comparing and Ordering Numbers"
+        },
+        {
+          "id": "number_patterns",
+          "display_name": "Number Patterns"
+        }
+      ],
       "rules": [
-        "Numbers must be strictly within 10,000.",
-        "Include place value concepts up to thousands (thousands, hundreds, tens, ones).",
-        "Addition and subtraction calculations must stay within 10,000.",
-        "Word problems can involve up to 2 steps maximum."
+        "Numbers can be counted forwards and backwards in equal steps.",
+        "A four-digit number consists of thousands, hundreds, tens and ones.",
+        "The value of a digit depends on its place in the number.",
+        "A number can be represented using numerals, words and place value.",
+        "Compare numbers by examining their digits from the thousands place to the ones place.",
+        "When two numbers have the same thousands digit, compare their hundreds digits. Continue with tens and ones if necessary.",
+        "Numbers can be arranged in ascending order from smallest to greatest or descending order from greatest to smallest.",
+        "Number patterns follow a rule such as adding, subtracting, or repeating a sequence.",
+        "The difference between consecutive numbers can help identify the pattern rule.",
+        "Numbers can be used in everyday situations such as counting objects, recording quantities and comparing amounts."
       ],
       "heuristics": [
-        "Part-Whole Model",
-        "Comparison Model (More than / Less than)"
+        "Place Value Chart",
+        "Compare Digit by Digit",
+        "Look for Patterns",
+        "Find the Difference Between Consecutive Terms",
+        "Count Forwards and Backwards",
+        "Use a Number Line",
+        "Estimate and Check"
       ],
       "vocabulary": [
-        "value",
+        "thousands",
+        "hundreds",
+        "tens",
+        "ones",
+        "digit",
         "place value",
-        "greater than",
-        "smaller than",
+        "numeral",
+        "number name",
+        "ascending order",
+        "descending order",
+        "greatest",
+        "smallest",
+        "number pattern",
+        "increase",
+        "decrease"
+      ],
+      "solution_steps": "1. Identify the numbers or sequence given. 2. Use a place value chart to understand the value of each digit. 3. Compare numbers from the thousands place to the ones place. 4. Arrange numbers in the required order. 5. For number patterns, find the change between consecutive terms and identify the rule. 6. Apply the rule to find missing or subsequent numbers. 7. Check that the answer follows the pattern consistently."
+    },
+    "addition_and_subtraction": {
+      "display_name": "Addition and Subtraction",
+      "textbook_chapters": ["Chapter 2: Addition and Subtraction"],
+      "subtopics": [
+        {
+          "id": "sum_and_difference",
+          "display_name": "Sum and Difference"
+        },
+        {
+          "id": "addition",
+          "display_name": "Addition"
+        },
+        {
+          "id": "subtraction",
+          "display_name": "Subtraction"
+        },
+        {
+          "id": "mental_calculation",
+          "display_name": "Mental Calculation"
+        }
+      ],
+      "rules": [
+        "The sum is the answer obtained when numbers are added.",
+        "The difference is the answer obtained when one number is subtracted from another.",
+        "Addition can be performed by combining quantities.",
+        "Subtraction can be used to find how many are left or the difference between two quantities.",
+        "When adding vertically, align digits according to their place values.",
+        "Regrouping is required when the sum in a place value column is 10 or more.",
+        "When subtracting vertically, align digits according to their place values.",
+        "Regrouping is required when a digit in the minuend is smaller than the corresponding digit in the subtrahend.",
+        "Addition can be checked using subtraction.",
+        "Subtraction can be checked using addition.",
+        "Mental calculation strategies include making tens or hundreds, splitting numbers and adjusting numbers to make calculations easier.",
+        "Estimate an answer before calculating to check whether the result is reasonable."
+      ],
+      "heuristics": [
+        "Use Place Value",
+        "Regroup When Necessary",
+        "Make a Ten or Hundred",
+        "Break Apart Numbers",
+        "Adjust and Compensate",
+        "Estimate and Check",
+        "Use the Inverse Operation"
+      ],
+      "vocabulary": [
+        "addition",
+        "subtraction",
         "sum",
         "difference",
+        "addend",
+        "minuend",
+        "subtrahend",
+        "regroup",
+        "carry over",
+        "borrow",
+        "mental calculation",
+        "estimate",
         "altogether",
-        "left"
+        "remaining",
+        "more than",
+        "less than"
       ],
-      "solution_steps": "1. Set up the visual bar model units. 2. Perform vertical addition/subtraction. 3. Write the final statement."
+      "solution_steps": "1. Read the question and identify whether addition or subtraction is required. 2. Identify the numbers involved and their place values. 3. Choose a suitable written or mental calculation strategy. 4. Align place values correctly when calculating vertically. 5. Regroup when necessary. 6. Check the answer using the inverse operation or estimation. 7. State the answer clearly with the correct unit when required."
+    },
+    "money": {
+      "display_name": "Money",
+      "textbook_chapters": ["Chapter 3: Money"],
+      "subtopics": [
+        {
+          "id": "making_up_money",
+          "display_name": "Making up $1, $10 or $100"
+        },
+        {
+          "id": "adding_money",
+          "display_name": "Adding Money"
+        },
+        {
+          "id": "subtracting_money",
+          "display_name": "Subtracting Money"
+        },
+        {
+          "id": "money_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "Singapore dollar amounts can be represented using dollars and cents.",
+        "$1 is equal to 100 cents.",
+        "$10 is equal to 1000 cents.",
+        "$100 is equal to 10 000 cents.",
+        "The same amount of money can be made using different combinations of notes and coins.",
+        "To make up a given amount, combine suitable denominations without exceeding the required total.",
+        "When adding money, align the decimal points so that dollars and cents are added correctly.",
+        "When subtracting money, align the decimal points and regroup when necessary.",
+        "The amount of change is found by subtracting the cost from the amount paid.",
+        "Word problems involving money may require addition, subtraction or more than one operation.",
+        "Money calculations should be expressed using the appropriate dollar and cent notation."
+      ],
+      "heuristics": [
+        "Make an Organised List",
+        "Use Different Denominations",
+        "Convert Dollars to Cents",
+        "Draw a Bar Model",
+        "Find the Total Cost",
+        "Find the Change",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "dollar",
+        "cent",
+        "Singapore dollar",
+        "coin",
+        "note",
+        "denomination",
+        "amount",
+        "total cost",
+        "price",
+        "change",
+        "paid",
+        "remaining",
+        "altogether"
+      ],
+      "solution_steps": "1. Identify the amount of money given and what needs to be found. 2. Convert dollars and cents into a consistent form when useful. 3. For making up amounts, list suitable combinations of notes and coins. 4. For addition or subtraction, align the dollar and cent values correctly. 5. For word problems, identify whether the question asks for the total, difference or change. 6. Calculate and check the result. 7. Express the final answer using the correct money notation."
+    },
+    "multiplication_tables_6_to_9": {
+      "display_name": "Multiplication Tables of 6, 7, 8 and 9",
+      "textbook_chapters": ["Chapter 4: Multiplication Tables of 6, 7, 8 and 9"],
+      "subtopics": [
+        {
+          "id": "multiplication_table_6",
+          "display_name": "Multiplication Table of 6"
+        },
+        {
+          "id": "multiplying_dividing_by_6",
+          "display_name": "Multiplying and Dividing by 6"
+        },
+        {
+          "id": "multiplication_table_7",
+          "display_name": "Multiplication Table of 7"
+        },
+        {
+          "id": "multiplying_dividing_by_7",
+          "display_name": "Multiplying and Dividing by 7"
+        },
+        {
+          "id": "multiplication_table_8",
+          "display_name": "Multiplication Table of 8"
+        },
+        {
+          "id": "multiplying_dividing_by_8",
+          "display_name": "Multiplying and Dividing by 8"
+        },
+        {
+          "id": "multiplication_table_9",
+          "display_name": "Multiplication Table of 9"
+        },
+        {
+          "id": "multiplying_dividing_by_9",
+          "display_name": "Multiplying and Dividing by 9"
+        },
+        {
+          "id": "multiplication_division_tables_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "Multiplication is repeated addition of equal groups.",
+        "The multiplication table of 6 contains multiples of 6.",
+        "The multiplication table of 7 contains multiples of 7.",
+        "The multiplication table of 8 contains multiples of 8.",
+        "The multiplication table of 9 contains multiples of 9.",
+        "Multiplication is commutative: changing the order of the factors does not change the product.",
+        "Division is the inverse operation of multiplication.",
+        "A multiplication fact can be used to find a related division fact.",
+        "When dividing equally, the total is shared into groups of the same size.",
+        "When finding the number of groups, divide the total by the number in each group.",
+        "Multiplication and division facts can be used to solve everyday equal-group problems."
+      ],
+      "heuristics": [
+        "Repeated Addition",
+        "Skip Counting",
+        "Use Known Multiplication Facts",
+        "Break Apart Multiplication",
+        "Use Related Multiplication and Division Facts",
+        "Draw Equal Groups",
+        "Draw a Bar Model",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "multiplication",
+        "division",
+        "factor",
+        "product",
+        "multiple",
+        "equal groups",
+        "repeated addition",
+        "times",
+        "divide equally",
+        "quotient",
+        "each",
+        "altogether",
+        "groups of"
+      ],
+      "solution_steps": "1. Identify the multiplication or division fact required. 2. Recall the relevant multiplication table. 3. Use repeated addition, skip counting or a known multiplication fact if necessary. 4. For division, use the related multiplication fact to find the quotient. 5. For word problems, identify the total and the number or size of equal groups. 6. Calculate and check using the inverse operation. 7. Include the correct unit in the answer."
     },
     "multiplication_and_division": {
       "display_name": "Multiplication and Division",
+      "textbook_chapters": ["Chapter 5: Multiplication and Division"],
+      "subtopics": [
+        {
+          "id": "multiplication",
+          "display_name": "Multiplication"
+        },
+        {
+          "id": "division_without_remainder",
+          "display_name": "Division Without Remainder"
+        },
+        {
+          "id": "division_with_remainder",
+          "display_name": "Division With Remainder"
+        }
+      ],
       "rules": [
-        "Focus strictly on the multiplication tables of 6, 7, 8, and 9.",
-        "Multiplication numbers must be limited to a 3-digit number multiplied by a 1-digit number (e.g., 342 x 7).",
-        "Division numbers must be limited to a 3-digit number divided by a 1-digit number (e.g., 854 / 6), allowing for quotients with remainders."
+        "Multiplication can be used to find the total number of objects in equal groups.",
+        "The product is the result of multiplying two or more numbers.",
+        "A multiplication calculation can be represented using an array, equal groups or repeated addition.",
+        "Division can be used to share a quantity equally or find the number of groups.",
+        "Division without a remainder gives an exact quotient.",
+        "Division with a remainder leaves some objects after forming equal groups.",
+        "The remainder must be smaller than the divisor.",
+        "The relationship between division and multiplication is: Dividend = Divisor × Quotient + Remainder.",
+        "Check division by multiplying the quotient by the divisor and adding the remainder.",
+        "In real-life problems, the remainder must be interpreted according to the situation."
       ],
       "heuristics": [
-        "Equal Groups Model",
-        "Sharing and Grouping Concepts"
+        "Draw Equal Groups",
+        "Use an Array",
+        "Repeated Addition",
+        "Use Known Multiplication Facts",
+        "Use the Inverse Operation",
+        "Make an Organised List",
+        "Estimate and Check"
       ],
       "vocabulary": [
+        "multiplication",
+        "division",
         "product",
+        "dividend",
+        "divisor",
         "quotient",
         "remainder",
-        "equally",
-        "each",
-        "shared",
-        "groups of"
+        "equal groups",
+        "share equally",
+        "array",
+        "left over",
+        "each"
       ],
-      "solution_steps": "1. Set up the long multiplication or long division working. 2. Execute calculation step-by-step. 3. State the final quotient and remainder clearly if applicable."
+      "solution_steps": "1. Read the question and identify whether multiplication or division is needed. 2. Represent the quantities using equal groups or an array if helpful. 3. Carry out the multiplication or division using known facts and a suitable method. 4. If division is involved, identify whether there is a remainder. 5. Check that the remainder is smaller than the divisor. 6. Verify the answer using multiplication. 7. Interpret the remainder in the context of the question."
+    },
+    "more_word_problems": {
+      "display_name": "More Word Problems",
+      "textbook_chapters": ["Chapter 6: More Word Problems"],
+      "subtopics": [
+        {
+          "id": "addition_subtraction_word_problems",
+          "display_name": "Addition and Subtraction"
+        },
+        {
+          "id": "four_operations_word_problems",
+          "display_name": "Four Operations"
+        }
+      ],
+      "rules": [
+        "Addition can be used to find a total or combine quantities.",
+        "Subtraction can be used to find a difference, remaining amount or missing quantity.",
+        "Multiplication can be used when equal groups or repeated quantities are involved.",
+        "Division can be used when sharing equally or finding the number of groups.",
+        "Some word problems require two or more operations.",
+        "The order of operations should follow the relationships described in the problem.",
+        "A bar model can represent the relationship between known and unknown quantities.",
+        "The answer should address exactly what the question asks.",
+        "Use estimation and inverse operations to check calculations."
+      ],
+      "heuristics": [
+        "Draw a Bar Model",
+        "Identify What Is Given",
+        "Identify What Must Be Found",
+        "Choose the Correct Operation",
+        "Work Step by Step",
+        "Work Backwards",
+        "Look for the Relationship",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "altogether",
+        "total",
+        "sum",
+        "difference",
+        "remaining",
+        "left",
+        "each",
+        "equally",
+        "groups of",
+        "more than",
+        "less than",
+        "twice",
+        "how many more",
+        "how many fewer"
+      ],
+      "solution_steps": "1. Read the problem carefully and identify the given information. 2. Determine what the question is asking. 3. Draw a bar model or another suitable representation. 4. Decide which operation or sequence of operations is needed. 5. Solve the problem one step at a time. 6. Use estimation or the inverse operation to check the calculations. 7. Write a complete answer with the correct unit."
+    },
+    "bar_graphs": {
+      "display_name": "Bar Graphs",
+      "textbook_chapters": ["Chapter 7: Bar Graphs"],
+      "subtopics": [
+        {
+          "id": "reading_interpreting_bar_graphs",
+          "display_name": "Bar Graphs"
+        }
+      ],
+      "rules": [
+        "A bar graph represents data using rectangular bars.",
+        "The height or length of each bar represents a quantity.",
+        "Bars should have equal widths and consistent spacing.",
+        "The horizontal and vertical axes should be labelled clearly.",
+        "The scale must be read carefully before interpreting values.",
+        "A taller or longer bar represents a greater quantity.",
+        "The difference between two categories can be found by subtracting their values.",
+        "The total can be found by adding the values represented by the bars.",
+        "A missing value can be found using the total and the known values when sufficient information is given."
+      ],
+      "heuristics": [
+        "Read the Title and Labels",
+        "Check the Scale",
+        "Compare Bar Heights",
+        "Find the Difference",
+        "Calculate the Total",
+        "Identify the Missing Value"
+      ],
+      "vocabulary": [
+        "bar graph",
+        "bar",
+        "category",
+        "axis",
+        "scale",
+        "label",
+        "data",
+        "quantity",
+        "total",
+        "difference",
+        "greatest",
+        "least",
+        "more than",
+        "fewer than"
+      ],
+      "solution_steps": "1. Read the title and labels to understand what the graph represents. 2. Check the scale on the axis. 3. Read the value represented by each relevant bar. 4. Compare values or calculate totals and differences as required. 5. For a missing value, use the total and known values. 6. Check that the answer matches the information shown in the graph."
+    },
+    "angles": {
+      "display_name": "Angles",
+      "textbook_chapters": ["Chapter 8: Angles"],
+      "subtopics": [
+        {
+          "id": "concept_of_angles",
+          "display_name": "Concept of Angles"
+        },
+        {
+          "id": "types_of_angles",
+          "display_name": "Acute Angle, Right Angle and Obtuse Angle"
+        }
+      ],
+      "rules": [
+        "An angle is formed when two lines or rays meet at a common endpoint.",
+        "The common endpoint is called the vertex.",
+        "The two arms of an angle meet at the vertex.",
+        "An acute angle is smaller than a right angle.",
+        "A right angle measures exactly 90 degrees.",
+        "An obtuse angle is greater than 90 degrees but smaller than 180 degrees.",
+        "The size of an angle depends on the amount of turn between its arms, not the length of the arms.",
+        "Angles can be identified in everyday objects and surroundings."
+      ],
+      "heuristics": [
+        "Look for the Vertex",
+        "Identify the Two Arms",
+        "Compare with a Right Angle",
+        "Visualise the Turn",
+        "Use Everyday Objects as References"
+      ],
+      "vocabulary": [
+        "angle",
+        "vertex",
+        "arm",
+        "turn",
+        "acute angle",
+        "right angle",
+        "obtuse angle",
+        "90 degrees",
+        "smaller than",
+        "greater than"
+      ],
+      "solution_steps": "1. Identify the two arms and the common vertex. 2. Observe the amount of turn between the arms. 3. Compare the angle with a right angle. 4. If it is smaller than 90 degrees, identify it as acute. 5. If it is exactly 90 degrees, identify it as a right angle. 6. If it is greater than 90 degrees but smaller than 180 degrees, identify it as obtuse. 7. Check the classification."
+    },
+    "perpendicular_parallel_lines": {
+      "display_name": "Perpendicular and Parallel Lines",
+      "textbook_chapters": ["Chapter 9: Perpendicular and Parallel Lines"],
+      "subtopics": [
+        {
+          "id": "perpendicular_lines",
+          "display_name": "Perpendicular Lines"
+        },
+        {
+          "id": "drawing_perpendicular_lines",
+          "display_name": "Drawing Perpendicular Lines"
+        },
+        {
+          "id": "parallel_lines",
+          "display_name": "Parallel Lines"
+        },
+        {
+          "id": "drawing_parallel_lines",
+          "display_name": "Drawing Parallel Lines"
+        },
+        {
+          "id": "horizontal_vertical_lines",
+          "display_name": "Horizontal and Vertical Lines"
+        }
+      ],
+      "rules": [
+        "Perpendicular lines meet at a right angle.",
+        "The angle formed by perpendicular lines is 90 degrees.",
+        "A set square can be used to draw perpendicular lines.",
+        "Parallel lines remain the same distance apart and never meet when extended.",
+        "Parallel lines can be drawn using a ruler and set square.",
+        "Horizontal lines run from left to right.",
+        "Vertical lines run from top to bottom.",
+        "A horizontal line and a vertical line meet at a right angle.",
+        "Lines can be identified in everyday objects and geometric figures."
+      ],
+      "heuristics": [
+        "Look for Right Angles",
+        "Use a Set Square",
+        "Check Equal Distances",
+        "Extend the Lines Mentally",
+        "Identify Horizontal and Vertical Directions",
+        "Use a Ruler for Accurate Drawing"
+      ],
+      "vocabulary": [
+        "perpendicular lines",
+        "parallel lines",
+        "right angle",
+        "90 degrees",
+        "horizontal",
+        "vertical",
+        "straight line",
+        "set square",
+        "ruler",
+        "meet",
+        "intersect",
+        "same distance apart"
+      ],
+      "solution_steps": "1. Examine the direction and position of the lines. 2. For perpendicular lines, check whether they meet at a right angle. 3. For parallel lines, check whether they remain the same distance apart and do not meet when extended. 4. Identify horizontal and vertical lines by their direction. 5. When drawing perpendicular lines, use a set square to construct a right angle. 6. When drawing parallel lines, use a ruler and set square to maintain equal spacing. 7. Check the accuracy of the drawing."
     },
     "fractions": {
       "display_name": "Fractions",
+      "textbook_chapters": ["Chapter 10: Fractions"],
+      "subtopics": [
+        {
+          "id": "equivalent_fractions",
+          "display_name": "Equivalent Fractions"
+        },
+        {
+          "id": "simplifying_fractions",
+          "display_name": "Simplifying Fractions"
+        },
+        {
+          "id": "comparing_ordering_fractions",
+          "display_name": "Comparing and Ordering Fractions"
+        },
+        {
+          "id": "addition_subtraction_fractions",
+          "display_name": "Addition and Subtraction of Fractions"
+        }
+      ],
       "rules": [
-        "Denominators MUST be 12 or less (specifically 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12).",
-        "Addition and subtraction must use 'related fractions' only (one denominator is a perfect multiple of the other, e.g., 1/3 + 1/6).",
-        "The total sum of addition must be less than or equal to 1 whole.",
-        "No improper fractions or mixed numbers are allowed in questions or answers."
+        "A fraction represents equal parts of a whole or a collection.",
+        "The numerator tells how many parts are considered.",
+        "The denominator tells how many equal parts make up the whole.",
+        "Equivalent fractions have different numerators and denominators but represent the same value.",
+        "Equivalent fractions can be formed by multiplying or dividing the numerator and denominator by the same non-zero number.",
+        "A fraction can be simplified by dividing its numerator and denominator by the same common factor.",
+        "Fractions with the same denominator can be compared by comparing their numerators.",
+        "To compare fractions with different denominators, express them as equivalent fractions with a common denominator where appropriate.",
+        "Fractions can be arranged in ascending or descending order according to their values.",
+        "Fractions with the same denominator can be added or subtracted by operating on the numerators.",
+        "For fractions with different denominators, find equivalent fractions with a common denominator before adding or subtracting.",
+        "The denominator remains unchanged when adding or subtracting fractions with the same denominator.",
+        "Simplify the final answer when possible."
       ],
       "heuristics": [
-        "Fraction Part-Whole Bar Model",
-        "Comparison Model with Fractions"
+        "Draw a Fraction Model",
+        "Use Fraction Strips",
+        "Find Equivalent Fractions",
+        "Simplify Using Common Factors",
+        "Find a Common Denominator",
+        "Compare Numerators",
+        "Use a Number Line",
+        "Estimate and Check"
       ],
       "vocabulary": [
+        "fraction",
         "numerator",
         "denominator",
         "equivalent fractions",
         "simplest form",
-        "fraction of a whole",
-        "remaining"
+        "common factor",
+        "common denominator",
+        "compare",
+        "ascending order",
+        "descending order",
+        "addition",
+        "subtraction",
+        "equal parts"
       ],
-      "solution_steps": "1. Convert the fraction with the smaller denominator into an equivalent fraction to match the larger denominator. 2. Complete the addition/subtraction. 3. Simplify the resulting fraction to its simplest form."
-    },
-    "money": {
-      "display_name": "Money",
-      "rules": [
-        "Values must be strictly within $1,000.",
-        "Calculations must involve addition and subtraction of money in decimal notation (e.g., $14.55 + $3.80).",
-        "Word problems should simulate real life shopping scenarios."
-      ],
-      "heuristics": [
-        "Part-Whole Model",
-        "Comparison Model",
-        "Working Backwards (Change calculation)"
-      ],
-      "vocabulary": [
-        "total cost",
-        "change",
-        "spent",
-        "save",
-        "price",
-        "amount"
-      ],
-      "solution_steps": "1. Align decimal points vertically. 2. Add or subtract from right to left (cents to dollars). 3. Ensure the final answer has a '$' sign and two decimal places."
+      "solution_steps": "1. Identify the numerator and denominator of each fraction. 2. Use a fraction model or equivalent fractions to understand the values. 3. To simplify, divide the numerator and denominator by the same common factor. 4. To compare fractions, check whether their denominators are the same. 5. If necessary, convert them into equivalent fractions with a common denominator. 6. For addition or subtraction, operate on the numerators while keeping the common denominator unchanged. 7. Simplify the answer and check that it represents the correct value."
     },
     "length_mass_volume": {
-      "display_name": "Length, Mass, and Volume",
+      "display_name": "Length, Mass and Volume",
+      "textbook_chapters": ["Chapter 11: Length, Mass and Volume"],
+      "subtopics": [
+        {
+          "id": "measuring_length_metres_centimetres",
+          "display_name": "Measuring Length in Metres and Centimetres"
+        },
+        {
+          "id": "measuring_length_kilometres_metres",
+          "display_name": "Measuring Length in Kilometres and Metres"
+        },
+        {
+          "id": "measuring_mass_kilograms_grams",
+          "display_name": "Measuring Mass in Kilograms and Grams"
+        },
+        {
+          "id": "measuring_volume_millilitres",
+          "display_name": "Measuring Volume in Millilitres"
+        },
+        {
+          "id": "measuring_volume_litres_millilitres",
+          "display_name": "Measuring Volume in Litres and Millilitres"
+        },
+        {
+          "id": "length_mass_volume_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
       "rules": [
-        "Units used: Length (m, cm, km), Mass (kg, g), Volume (l, ml).",
-        "Include compound unit conversion without decimals (e.g., convert 2 m 5 cm to 205 cm, or 1 kg 400 g to 1400 g).",
-        "Word problems are restricted to a maximum of 2 steps."
+        "Length measures how long or how far something is.",
+        "1 metre is equal to 100 centimetres.",
+        "1 kilometre is equal to 1000 metres.",
+        "To convert metres into centimetres, multiply by 100.",
+        "To convert kilometres into metres, multiply by 1000.",
+        "Mass measures how heavy an object is.",
+        "1 kilogram is equal to 1000 grams.",
+        "To convert kilograms into grams, multiply by 1000.",
+        "Volume of liquid measures the amount of liquid in a container.",
+        "1 litre is equal to 1000 millilitres.",
+        "To convert litres into millilitres, multiply by 1000.",
+        "When converting smaller units into larger units, divide by the conversion factor.",
+        "When adding or subtracting measurements, convert quantities to the same unit first.",
+        "The appropriate unit should be selected according to the size of the measurement.",
+        "Word problems involving measurements may require more than one operation."
       ],
       "heuristics": [
-        "Measurement Bar Modeling"
+        "Choose the Appropriate Unit",
+        "Convert to the Same Unit",
+        "Use a Unit Conversion Table",
+        "Draw a Bar Model",
+        "Find the Total",
+        "Find the Difference",
+        "Work Backwards",
+        "Estimate and Check"
       ],
       "vocabulary": [
-        "total mass",
-        "capacity",
-        "heavier than",
-        "lighter than",
-        "longer than",
-        "shorter than",
-        "distance"
+        "length",
+        "distance",
+        "metre",
+        "centimetre",
+        "kilometre",
+        "mass",
+        "kilogram",
+        "gram",
+        "volume",
+        "litre",
+        "millilitre",
+        "convert",
+        "measurement",
+        "total",
+        "difference",
+        "remaining"
       ],
-      "solution_steps": "1. Convert all measurements into the smaller unit format if necessary. 2. Perform addition/subtraction/multiplication/division. 3. Convert back to compound units if requested."
+      "solution_steps": "1. Read the question and identify whether it involves length, mass or volume. 2. Identify the given measurements and the unit required in the answer. 3. Convert all measurements into the same unit when necessary. 4. Choose the correct operation based on the relationship between the quantities. 5. Calculate carefully, keeping the units consistent. 6. Convert the answer into the requested unit if necessary. 7. Check whether the answer is reasonable and include the correct unit."
     },
-    "time": {
-      "display_name": "Time",
-      "rules": [
-        "Telling time must include reading minutes past/to the hour (e.g., 20 minutes to 4).",
-        "Measuring time duration must be limited to hours and minutes (within a single day context).",
-        "Include conversions between hours and minutes."
-      ],
-      "heuristics": [
-        "Timeline Strategy (Time Line Diagram)"
-      ],
-      "vocabulary": [
-        "duration",
-        "start time",
-        "end time",
-        "am",
-        "pm",
-        "hours",
-        "minutes"
-      ],
-      "solution_steps": "1. Sketch a linear timeline block. 2. Count forward or backward by hours first, then fill in remaining minutes. 3. State final clock time or total elapsed duration."
-    },
-    "area_perimeter": {
+    "area_and_perimeter": {
       "display_name": "Area and Perimeter",
+      "textbook_chapters": ["Chapter 12: Area and Perimeter"],
+      "subtopics": [
+        {
+          "id": "area_in_square_units",
+          "display_name": "Area in Square Units"
+        },
+        {
+          "id": "area_in_square_centimetres",
+          "display_name": "Area in Square Centimetres"
+        },
+        {
+          "id": "area_in_square_metres",
+          "display_name": "Area in Square Metres"
+        },
+        {
+          "id": "perimeter_in_centimetres",
+          "display_name": "Perimeter in Centimetres"
+        },
+        {
+          "id": "perimeter_in_metres",
+          "display_name": "Perimeter in Metres"
+        },
+        {
+          "id": "area_perimeter_squares_rectangles",
+          "display_name": "Area and Perimeter of Squares and Rectangles"
+        }
+      ],
       "rules": [
-        "Concepts are restricted to squares and rectangles.",
-        "Finding area must focus on counting unit square grids (1-cm grids) or simple formula applications (Length x Width).",
-        "Perimeter is found by adding up all outer boundary lengths of the shape.",
-        "Avoid complex composite shapes that require dividing shapes up into sections (which is a P4 standard)."
+        "Area is the amount of surface covered by a flat shape.",
+        "Area can be measured by counting equal-sized square units that cover a surface without gaps or overlaps.",
+        "Square centimetres are used to measure smaller areas.",
+        "Square metres are used to measure larger areas.",
+        "The area of a rectangle is its length multiplied by its breadth.",
+        "The area of a square is its side length multiplied by itself.",
+        "Perimeter is the total distance around the boundary of a shape.",
+        "The perimeter of a rectangle is the sum of all four side lengths.",
+        "Opposite sides of a rectangle are equal in length.",
+        "The perimeter of a square is four times the length of one side.",
+        "All four sides of a square are equal.",
+        "Area is expressed in square units, while perimeter is expressed in linear units.",
+        "Use consistent units when calculating area or perimeter."
       ],
       "heuristics": [
-        "Grid Counting Method",
-        "Direct Formula Application"
+        "Count Square Units",
+        "Draw and Label a Diagram",
+        "Use the Area Formula",
+        "Trace the Outer Boundary",
+        "Use the Perimeter Formula",
+        "Identify Equal Sides",
+        "Check the Units",
+        "Estimate and Check"
       ],
       "vocabulary": [
         "area",
         "perimeter",
-        "square centimeters (sq cm)",
-        "meters",
+        "square unit",
+        "square centimetre",
+        "square metre",
         "length",
-        "width",
-        "total boundary"
+        "breadth",
+        "side",
+        "rectangle",
+        "square",
+        "boundary",
+        "equal sides",
+        "surface"
       ],
-      "solution_steps": "1. Identify the given lengths of the sides. 2. For perimeter, add all four sides together. For area, multiply length by width. 3. Append correct units (cm/m for perimeter, sq cm/sq m for area)."
+      "solution_steps": "1. Identify whether the question asks for area or perimeter. 2. Draw and label the shape if necessary. 3. For area, count square units or multiply length by breadth for a rectangle. 4. For a square, multiply the side length by itself to find the area. 5. For perimeter, add the lengths of all outer sides. 6. Check that the units are correct: square units for area and linear units for perimeter. 7. Verify the answer using the given dimensions."
     },
-    "geometry": {
-      "display_name": "Geometry",
+    "time": {
+      "display_name": "Time",
+      "textbook_chapters": ["Chapter 13: Time"],
+      "subtopics": [
+        {
+          "id": "time_in_seconds",
+          "display_name": "Time in Seconds"
+        },
+        {
+          "id": "24_hour_clock",
+          "display_name": "24-hour Clock"
+        },
+        {
+          "id": "starting_finishing_time_duration",
+          "display_name": "Starting Time, Finishing Time and Duration"
+        }
+      ],
       "rules": [
-        "Identify angles: right angles, angles greater than a right angle, and angles smaller than a right angle.",
-        "Identify perpendicular and parallel lines on given grids or figures.",
-        "Do not require the calculation of missing degrees or angle sizes (no protractors yet)."
+        "1 minute is equal to 60 seconds.",
+        "1 hour is equal to 60 minutes.",
+        "Time can be measured in hours, minutes and seconds.",
+        "The 24-hour clock expresses time from 0000 to 2359.",
+        "In the 24-hour clock, times after midday are expressed using hours from 12 to 23.",
+        "To convert a time from the 12-hour clock to the 24-hour clock, add 12 to the hour for afternoon and evening times after 12 noon, excluding midnight.",
+        "To find the duration, subtract the starting time from the finishing time when both are within the same period.",
+        "To find the finishing time, add the duration to the starting time.",
+        "To find the starting time, subtract the duration from the finishing time.",
+        "When calculating across an hour, regroup 1 hour as 60 minutes when necessary.",
+        "When calculating across midnight, account for the change to the next day."
       ],
       "heuristics": [
-        "Visual Identification",
-        "Right-angle Template Check"
+        "Draw a Timeline",
+        "Count On",
+        "Count Backwards",
+        "Break Time into Hours and Minutes",
+        "Convert to Minutes",
+        "Use the 24-hour Clock",
+        "Check the Start and End Times"
       ],
       "vocabulary": [
-        "right angle",
-        "acute angle",
-        "obtuse angle",
-        "perpendicular lines",
-        "parallel lines",
-        "intersect"
+        "time",
+        "second",
+        "minute",
+        "hour",
+        "12-hour clock",
+        "24-hour clock",
+        "midnight",
+        "noon",
+        "starting time",
+        "finishing time",
+        "duration",
+        "elapsed time",
+        "timeline"
       ],
-      "solution_steps": "1. Use visual comparison against a standard 90-degree corner. 2. Mark perpendicular lines with a square symbol. 3. Mark parallel lines with arrow symbols."
-    },
-    "data_representation": {
-      "display_name": "Data Representation (Bar Graphs)",
-      "rules": [
-        "Reading and interpreting bar graphs with scaled axes (e.g., each interval represents 2, 5, or 10 units).",
-        "Questions must require data extraction and multi-step comparison calculations from the graph."
-      ],
-      "heuristics": [
-        "Data Extraction and Interpretation Table"
-      ],
-      "vocabulary": [
-        "bar graph",
-        "scale",
-        "axis",
-        "most",
-        "least",
-        "more than",
-        "fewer than",
-        "total"
-      ],
-      "solution_steps": "1. Read and write down the exact values of each bar on the graph first. 2. Use those extracted numeric values to execute the requested addition or comparison math. 3. Write final statement."
+      "solution_steps": "1. Identify whether the question asks for the starting time, finishing time or duration. 2. Write down the given time and convert it into the required clock format if necessary. 3. Draw a timeline to show the passage of time. 4. To find the finishing time, count forwards by the duration. 5. To find the starting time, count backwards from the finishing time. 6. To find the duration, calculate the time difference, regrouping 1 hour as 60 minutes when necessary. 7. Check the final time and include the correct time format."
     }
   }
 }

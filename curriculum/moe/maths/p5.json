@@ -1,52 +1,809 @@
+
 {
   "grade": "Primary 5",
   "subject": "Mathematics",
   "country_standard": "Singapore MOE",
   "topics": {
-    "whole_numbers_and_decimals": {
-      "display_name": "Whole Numbers and Decimals (Up to Millions)",
-      "rules": [
-        "Numbers can extend up to 10 million.",
-        "Include multiplication and division by tens, hundreds, and thousands (e.g., x 10, x 200, / 3000).",
-        "Word problems involve complex 3 to 4-step operations."
+    "whole_numbers_to_10_million": {
+      "display_name": "Numbers to 10 Million",
+      "textbook_chapters": ["5A Chapter 1"],
+      "subtopics": [
+        {
+          "id": "reading_writing_numbers_to_10_million",
+          "display_name": "Reading and Writing Numbers up to 10 Million"
+        },
+        {
+          "id": "place_value_to_millions",
+          "display_name": "Understanding Place Value up to the Millions"
+        },
+        {
+          "id": "comparing_ordering_large_numbers",
+          "display_name": "Comparing and Ordering Numbers up to 10 Million"
+        }
       ],
-      "heuristics": ["Before-and-After Scenario", "Constant Difference / Total remains unchanged"],
-      "vocabulary": ["millions", "multiply by tens", "divide by thousands", "approximate value"],
-      "solution_steps": "1. Draw a comparative before-and-after bar model. 2. Establish what remains unchanged (Total, Diff, or One Party). 3. Solve for 1 unit value."
-    },
-    "ratio": {
-      "display_name": "Ratio",
       "rules": [
-        "Introduce the concept of ratio between two or three quantities (e.g., A:B or A:B:C).",
-        "Equivalent ratios and simplifying ratios.",
-        "Word problems connecting ratios to actual quantities."
+        "Read, write and represent whole numbers up to 10,000,000.",
+        "Understand the place value of digits up to the millions place.",
+        "Identify the value of each digit in a whole number.",
+        "Compare whole numbers using place value.",
+        "Arrange whole numbers in ascending or descending order.",
+        "Use appropriate number notation and commas when writing large numbers.",
+        "Keep calculations and examples within the Primary 5 whole-number range."
       ],
-      "heuristics": ["Ratio Unit Method", "Repeated Identity / Common Term alignment"],
-      "vocabulary": ["ratio", "simplest form", "units", "in the ratio of"],
-      "solution_steps": "1. Write down the initial ratio layout (e.g., A : B). 2. Make the common identity equal by finding a common multiple. 3. Find the value of 1 unit using given totals."
+      "heuristics": [
+        "Place Value Chart",
+        "Partitioning",
+        "Compare Digit by Digit",
+        "Number Patterns",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "millions",
+        "hundred thousands",
+        "ten thousands",
+        "thousands",
+        "hundreds",
+        "tens",
+        "ones",
+        "place value",
+        "digit",
+        "numeral",
+        "ascending order",
+        "descending order",
+        "greater than",
+        "less than",
+        "equal to"
+      ],
+      "solution_steps": [
+        "Identify the number and its digits.",
+        "Use a place value chart to identify the value of each digit.",
+        "Read or write the number using the correct place-value structure.",
+        "When comparing numbers, compare the digits from the highest place value to the lowest.",
+        "Arrange the numbers in the required order.",
+        "Check that the final number or sequence is correct."
+      ]
     },
-    "percentage": {
+    "four_operations_whole_numbers": {
+      "display_name": "Four Operations of Whole Numbers",
+      "textbook_chapters": ["5A Chapter 2"],
+      "subtopics": [
+        {
+          "id": "multiplying_by_10_100_1000",
+          "display_name": "Multiplying by 10, 100 and 1,000"
+        },
+        {
+          "id": "multiplying_by_tens_hundreds_thousands",
+          "display_name": "Multiplying by Tens, Hundreds and Thousands"
+        },
+        {
+          "id": "dividing_by_10_100_1000",
+          "display_name": "Dividing by 10, 100 and 1,000"
+        },
+        {
+          "id": "dividing_by_tens_hundreds_thousands",
+          "display_name": "Dividing by Tens, Hundreds and Thousands"
+        },
+        {
+          "id": "order_of_operations",
+          "display_name": "Applying the Order of Operations"
+        },
+        {
+          "id": "order_of_operations_with_brackets",
+          "display_name": "Applying the Order of Operations with Brackets"
+        },
+        {
+          "id": "whole_number_operations_word_problems",
+          "display_name": "Word Problems Involving Four Operations of Whole Numbers"
+        }
+      ],
+      "rules": [
+        "Multiply whole numbers by 10, 100 and 1,000 using place-value relationships.",
+        "Multiply whole numbers by multiples of 10, 100 and 1,000.",
+        "Divide whole numbers by 10, 100 and 1,000 using place-value relationships.",
+        "Divide whole numbers by tens, hundreds and thousands.",
+        "Apply the correct order of operations in numerical expressions.",
+        "Evaluate expressions inside brackets first.",
+        "Complete multiplication and division before addition and subtraction.",
+        "Work from left to right when operations have equal precedence.",
+        "Solve word problems involving the four operations of whole numbers.",
+        "Check calculations using estimation or an alternative method."
+      ],
+      "heuristics": [
+        "Place Value Method",
+        "Identify the Multiplication or Division Pattern",
+        "Work Through BODMAS",
+        "Brackets First",
+        "Break Down the Calculation",
+        "Draw a Bar Model",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "multiply",
+        "multiplication",
+        "divide",
+        "division",
+        "product",
+        "quotient",
+        "multiple",
+        "tens",
+        "hundreds",
+        "thousands",
+        "brackets",
+        "order of operations",
+        "BODMAS",
+        "expression",
+        "sum",
+        "difference",
+        "total",
+        "remaining"
+      ],
+      "solution_steps": [
+        "Read the question and identify the operation or operations required.",
+        "For multiplication or division by 10, 100 or 1,000, consider how the place values change.",
+        "For multiplication or division by tens, hundreds or thousands, identify the corresponding number and calculate carefully.",
+        "For numerical expressions, identify brackets first.",
+        "Complete multiplication and division before addition and subtraction.",
+        "Work from left to right when operations have equal precedence.",
+        "For word problems, identify the known quantities and what needs to be found.",
+        "Choose the correct operations and calculate in the correct order.",
+        "Check the final answer using estimation or an alternative calculation."
+      ]
+    },
+    "fraction_and_division": {
+      "display_name": "Fraction and Division",
+      "textbook_chapters": ["5A Chapter 3"],
+      "subtopics": [
+        {
+          "id": "division_of_whole_numbers_as_fractions",
+          "display_name": "Expressing Division of Whole Numbers as Fractions"
+        },
+        {
+          "id": "expressing_fractions_as_decimals",
+          "display_name": "Expressing Fractions as Decimals"
+        }
+      ],
+      "rules": [
+        "Understand the relationship between division and fractions.",
+        "Express the division of whole numbers as a fraction.",
+        "Recognise the numerator and denominator in a fraction.",
+        "Express fractions as decimals using an appropriate division method.",
+        "Understand that a fraction and its decimal representation can describe the same value.",
+        "Use appropriate notation when expressing fractions and decimals.",
+        "Keep examples within the fraction and decimal concepts covered by the selected subtopic."
+      ],
+      "heuristics": [
+        "Division as a Fraction",
+        "Numerator and Denominator",
+        "Use Division to Convert",
+        "Equivalent Representation",
+        "Check by Multiplication"
+      ],
+      "vocabulary": [
+        "fraction",
+        "numerator",
+        "denominator",
+        "division",
+        "dividend",
+        "divisor",
+        "quotient",
+        "decimal",
+        "decimal point",
+        "equivalent",
+        "fractional part"
+      ],
+      "solution_steps": [
+        "Identify the whole numbers or fraction given in the question.",
+        "For division expressed as a fraction, write the dividend as the numerator and the divisor as the denominator.",
+        "For converting a fraction into a decimal, divide the numerator by the denominator.",
+        "Carry out the division accurately.",
+        "Write the answer in the required fraction or decimal form.",
+        "Check the result using an equivalent representation or multiplication where appropriate."
+      ]
+    },
+    "four_operations_fractions": {
+      "display_name": "Four Operations of Fractions",
+      "textbook_chapters": ["5A Chapter 4"],
+      "subtopics": [
+        {
+          "id": "addition_subtraction_mixed_numbers",
+          "display_name": "Adding and Subtracting Mixed Numbers"
+        },
+        {
+          "id": "fraction_addition_subtraction_word_problems",
+          "display_name": "Word Problems Involving Addition and Subtraction of Fractions"
+        },
+        {
+          "id": "fraction_times_whole_number",
+          "display_name": "Multiplying a Fraction by a Whole Number"
+        },
+        {
+          "id": "fraction_times_fraction",
+          "display_name": "Multiplying Two Fractions"
+        },
+        {
+          "id": "mixed_number_times_whole_number",
+          "display_name": "Multiplying a Mixed Number by a Whole Number"
+        },
+        {
+          "id": "fraction_operations_word_problems",
+          "display_name": "Word Problems Involving the Four Operations of Fractions"
+        }
+      ],
+      "rules": [
+        "Add and subtract mixed numbers using appropriate fraction methods.",
+        "Convert mixed numbers into improper fractions when necessary.",
+        "Use common denominators when adding or subtracting fractions with different denominators.",
+        "Multiply a fraction by a whole number.",
+        "Multiply two fractions by multiplying their numerators and denominators.",
+        "Multiply a mixed number by a whole number using an appropriate method.",
+        "Simplify fraction answers to their lowest terms where possible.",
+        "Solve word problems involving addition, subtraction and multiplication of fractions.",
+        "Identify the whole quantity and the fractional quantities involved.",
+        "Pay attention to whether a question asks for a fraction of a quantity or a remaining quantity."
+      ],
+      "heuristics": [
+        "Fraction Bar Model",
+        "Convert to Improper Fractions",
+        "Find a Common Denominator",
+        "Multiply Numerators and Denominators",
+        "Simplify to Lowest Terms",
+        "Draw a Before-and-After Bar Model",
+        "Work Backwards"
+      ],
+      "vocabulary": [
+        "fraction",
+        "numerator",
+        "denominator",
+        "proper fraction",
+        "improper fraction",
+        "mixed number",
+        "common denominator",
+        "equivalent fraction",
+        "product",
+        "sum",
+        "difference",
+        "fraction of a quantity",
+        "remaining",
+        "simplest form",
+        "lowest terms"
+      ],
+      "solution_steps": [
+        "Read the question and identify the fractions and whole numbers involved.",
+        "Determine whether addition, subtraction or multiplication is required.",
+        "For mixed-number addition or subtraction, convert to improper fractions if necessary.",
+        "Find a common denominator when adding or subtracting fractions with different denominators.",
+        "For multiplication, multiply the numerators and denominators.",
+        "For a mixed number multiplied by a whole number, convert the mixed number to an improper fraction where appropriate.",
+        "Simplify the result to its lowest terms.",
+        "For word problems, use a bar model or another suitable representation to organise the quantities.",
+        "Write the final answer with the correct unit and check whether it is reasonable."
+      ]
+    },
+    "area_of_triangles": {
+      "display_name": "Area of Triangle",
+      "textbook_chapters": ["5A Chapter 5"],
+      "subtopics": [
+        {
+          "id": "triangle_base_height",
+          "display_name": "Identifying the Base and Height of a Triangle"
+        },
+        {
+          "id": "area_triangle_formula",
+          "display_name": "Finding the Area of a Triangle"
+        },
+        {
+          "id": "area_composite_figures",
+          "display_name": "Finding the Area of Composite Figures"
+        }
+      ],
+      "rules": [
+        "Identify the base and its corresponding perpendicular height.",
+        "Understand that the perpendicular height meets the base at a right angle.",
+        "Calculate the area of a triangle using one-half multiplied by base and height.",
+        "Use compatible units for the base and height.",
+        "Express area using square units.",
+        "Solve problems involving the area of composite figures by separating them into familiar shapes.",
+        "Add or subtract areas according to the arrangement of the composite figure.",
+        "Do not use a sloping side as the height unless it is perpendicular to the chosen base."
+      ],
+      "heuristics": [
+        "Identify Base and Height",
+        "Look for the Right Angle",
+        "Use the Triangle Area Formula",
+        "Split into Familiar Shapes",
+        "Add or Subtract Areas",
+        "Label the Diagram",
+        "Check Square Units"
+      ],
+      "vocabulary": [
+        "triangle",
+        "area",
+        "base",
+        "height",
+        "perpendicular",
+        "right angle",
+        "composite figure",
+        "rectangle",
+        "square",
+        "square centimetres",
+        "square metres",
+        "formula",
+        "half",
+        "square units"
+      ],
+      "solution_steps": [
+        "Identify the triangle or composite figure shown.",
+        "For a triangle, identify the base and its corresponding perpendicular height.",
+        "Check that the base and height use compatible units.",
+        "Multiply the base by the height and divide the product by two.",
+        "For a composite figure, divide the shape into familiar parts.",
+        "Calculate the area of each required part.",
+        "Add or subtract the component areas according to the diagram.",
+        "Write the answer using square units.",
+        "Check that the height used is perpendicular to the selected base."
+      ]
+    },
+    "volume": {
+      "display_name": "Volume",
+      "textbook_chapters": ["5A Chapter 6"],
+      "subtopics": [
+        {
+          "id": "volume_solids_cubic_units",
+          "display_name": "Understanding the Volume of Solids in Cubic Units"
+        },
+        {
+          "id": "volume_cubic_centimetres_metres",
+          "display_name": "Understanding Cubic Centimetres and Cubic Metres"
+        },
+        {
+          "id": "drawing_cubes_cuboids_isometric_grids",
+          "display_name": "Drawing Cubes and Cuboids on Isometric Grids"
+        },
+        {
+          "id": "drawing_views_solids_square_grids",
+          "display_name": "Drawing Different Views of Solids on Square Grids"
+        },
+        {
+          "id": "volume_cubes_cuboids",
+          "display_name": "Finding the Volume of Cubes and Cuboids"
+        },
+        {
+          "id": "volume_liquids",
+          "display_name": "Understanding the Volume of Liquids"
+        },
+        {
+          "id": "volume_word_problems",
+          "display_name": "Word Problems Involving Volume"
+        }
+      ],
+      "rules": [
+        "Understand volume as the space occupied by a solid.",
+        "Use unit cubes to understand and determine the volume of solids.",
+        "Recognise cubic units as units used to measure volume.",
+        "Recognise cubic centimetres and cubic metres as units of volume.",
+        "Understand how cubes and cuboids can be represented on isometric grids.",
+        "Interpret different views of solids drawn on square grids.",
+        "Calculate the volume of cubes and cuboids using length multiplied by width multiplied by height.",
+        "Understand volume in relation to the number of unit cubes that fill a solid.",
+        "Understand volume of liquids using appropriate units and containers.",
+        "Solve word problems involving the volume of solids and liquids.",
+        "Use consistent units throughout volume calculations."
+      ],
+      "heuristics": [
+        "Count Unit Cubes",
+        "Layer-by-Layer Method",
+        "Length Times Width Times Height",
+        "Visualise the Solid",
+        "Draw on an Isometric Grid",
+        "Compare Different Views",
+        "Draw a Container Diagram",
+        "Work Backwards"
+      ],
+      "vocabulary": [
+        "volume",
+        "solid",
+        "cube",
+        "cuboid",
+        "unit cube",
+        "length",
+        "width",
+        "height",
+        "cubic unit",
+        "cubic centimetre",
+        "cubic metre",
+        "cm³",
+        "m³",
+        "isometric grid",
+        "square grid",
+        "front view",
+        "side view",
+        "top view",
+        "liquid",
+        "litre",
+        "millilitre",
+        "container",
+        "capacity"
+      ],
+      "solution_steps": [
+        "Identify the solid, diagram or container shown.",
+        "For unit-cube questions, count the cubes or determine the number of cubes in each layer.",
+        "For cubes and cuboids, identify the length, width and height.",
+        "Calculate the volume using the given dimensions.",
+        "Use the correct cubic unit when expressing solid volume.",
+        "For isometric-grid questions, identify the edges and arrangement of the cubes.",
+        "For square-grid views, identify the front, side or top view requested.",
+        "For liquid-volume questions, identify the amount and unit of liquid given.",
+        "For word problems, select the relevant measurements and perform the required calculations.",
+        "Check that the final answer uses the correct unit."
+      ]
+    },
+    "decimals": {
+      "display_name": "Decimals",
+      "textbook_chapters": ["5B Chapter 7"],
+      "subtopics": [
+        {
+          "id": "multiplying_decimals_by_10_100_1000",
+          "display_name": "Multiplying Decimals by 10, 100 and 1,000"
+        },
+        {
+          "id": "multiplying_decimals_by_tens_hundreds_thousands",
+          "display_name": "Multiplying Decimals by Tens, Hundreds and Thousands"
+        },
+        {
+          "id": "dividing_decimals_by_10_100_1000",
+          "display_name": "Dividing Decimals by 10, 100 and 1,000"
+        },
+        {
+          "id": "dividing_decimals_by_tens_hundreds_thousands",
+          "display_name": "Dividing Decimals by Tens, Hundreds and Thousands"
+        },
+        {
+          "id": "decimal_unit_conversions",
+          "display_name": "Converting Measurements Using Decimals"
+        },
+        {
+          "id": "decimal_word_problems",
+          "display_name": "Word Problems Involving Decimals"
+        }
+      ],
+      "rules": [
+        "Multiply decimals by 10, 100 and 1,000.",
+        "Multiply decimals by multiples of 10, 100 and 1,000.",
+        "Divide decimals by 10, 100 and 1,000.",
+        "Divide decimals by multiples of 10, 100 and 1,000.",
+        "Understand how decimal digits change place value when multiplying or dividing.",
+        "Convert measurements using decimal notation where appropriate.",
+        "Use compatible measurement units when performing calculations.",
+        "Solve word problems involving decimal calculations and measurement conversions.",
+        "Maintain correct decimal place value throughout calculations.",
+        "Use estimation to check whether a decimal answer is reasonable."
+      ],
+      "heuristics": [
+        "Decimal Place-Value Chart",
+        "Track the Place-Value Shift",
+        "Convert to a Common Unit",
+        "Identify the Required Unit",
+        "Estimate and Check",
+        "Break Down the Calculation"
+      ],
+      "vocabulary": [
+        "decimal",
+        "decimal point",
+        "tenths",
+        "hundredths",
+        "thousandths",
+        "place value",
+        "multiply",
+        "divide",
+        "product",
+        "quotient",
+        "unit conversion",
+        "equivalent",
+        "measurement",
+        "metre",
+        "centimetre",
+        "kilogram",
+        "gram",
+        "litre",
+        "millilitre"
+      ],
+      "solution_steps": [
+        "Identify the decimal number and the operation required.",
+        "Determine the multiplier or divisor.",
+        "Use place-value knowledge to determine how the digits change.",
+        "For measurement problems, identify the original and required units.",
+        "Convert measurements using the correct metric relationship.",
+        "Perform the required calculation while maintaining decimal place value.",
+        "Include the correct unit in the final answer.",
+        "Estimate the result to check its reasonableness."
+      ]
+    },
+    "rate": {
+      "display_name": "Rate",
+      "textbook_chapters": ["5B Chapter 8"],
+      "subtopics": [
+        {
+          "id": "understanding_rate",
+          "display_name": "Understanding Rate"
+        },
+        {
+          "id": "calculating_rate",
+          "display_name": "Calculating Rate from Given Quantities"
+        },
+        {
+          "id": "rate_word_problems",
+          "display_name": "Word Problems Involving Rate"
+        }
+      ],
+      "rules": [
+        "Understand rate as a comparison between two quantities measured in different units.",
+        "Identify the two quantities involved in a rate.",
+        "Calculate a rate by dividing the relevant quantity by the corresponding number of units.",
+        "Use multiplication to find a total from a known unit rate.",
+        "Use division to find a unit rate from a total and number of units.",
+        "Solve word problems involving rate.",
+        "Include the appropriate units when expressing a rate.",
+        "Distinguish between the rate and the total quantity."
+      ],
+      "heuristics": [
+        "Find the Unit Rate",
+        "Divide to Find One Unit",
+        "Multiply to Find the Total",
+        "Draw a Bar Model",
+        "Identify the Two Quantities",
+        "Check the Units"
+      ],
+      "vocabulary": [
+        "rate",
+        "unit rate",
+        "per",
+        "each",
+        "quantity",
+        "total",
+        "amount",
+        "cost",
+        "price",
+        "earnings",
+        "time",
+        "hour",
+        "item",
+        "distance",
+        "measurement"
+      ],
+      "solution_steps": [
+        "Read the question and identify the two quantities being compared.",
+        "Identify the units for each quantity.",
+        "Determine whether the question asks for a rate or a total.",
+        "Divide the total quantity by the number of units to find the rate per unit.",
+        "Multiply the unit rate by the required number of units to find a total.",
+        "For word problems, identify and complete each calculation in sequence.",
+        "Write the answer with the correct rate units.",
+        "Check the answer using the relationship between rate and total."
+      ]
+    },
+    "percentages": {
       "display_name": "Percentage",
-      "rules": [
-        "Introduce percentage as a fraction with a denominator of 100.",
-        "Converting fractions/decimals to percentages and vice versa.",
-        "Find a percentage of a quantity (e.g., 20% of $50).",
-        "Include real-life applications: GST (Goods and Services Tax), discount, and service charge."
+      "textbook_chapters": ["5B Chapter 9"],
+      "subtopics": [
+        {
+          "id": "per_cent",
+          "display_name": "Understanding Per Cent"
+        },
+        {
+          "id": "fraction_decimal_percentage_conversion",
+          "display_name": "Converting Between Fractions, Decimals and Percentages"
+        },
+        {
+          "id": "percentage_of_quantity",
+          "display_name": "Finding the Percentage Part of a Whole"
+        },
+        {
+          "id": "percentage_in_pie_charts",
+          "display_name": "Interpreting Percentages in Pie Charts"
+        },
+        {
+          "id": "gst",
+          "display_name": "Solving Percentage Problems Involving GST"
+        },
+        {
+          "id": "percentage_discount",
+          "display_name": "Calculating Discounts"
+        },
+        {
+          "id": "annual_interest",
+          "display_name": "Solving Problems Involving Annual Interest"
+        }
       ],
-      "heuristics": ["Base 100% Concept Method"],
-      "vocabulary": ["percent (%)", "GST", "discount", "original price", "sale price"],
-      "solution_steps": "1. Identify what represents the baseline 100% value. 2. Find the value of 1% or convert the percentage to a fraction. 3. Multiply to find the target discount or tax amount."
+      "rules": [
+        "Understand per cent as a number of parts per hundred.",
+        "Convert between fractions, decimals and percentages.",
+        "Find a percentage part of a given whole quantity.",
+        "Interpret percentage information presented in pie charts.",
+        "Use the relationship between the whole and its percentage parts.",
+        "Solve GST problems using the percentage rate stated in the question.",
+        "Calculate discounts and determine the resulting price.",
+        "Solve annual interest problems using the information provided.",
+        "Distinguish between the percentage amount and the final amount.",
+        "Use the rate and time specified in the question rather than assuming a current tax or interest rate.",
+        "Keep monetary calculations accurate to the required decimal places."
+      ],
+      "heuristics": [
+        "Percentage Bar Model",
+        "Find 1 Percent",
+        "Find 10 Percent",
+        "Convert to a Fraction or Decimal",
+        "Identify the Whole",
+        "Calculate the Percentage Part",
+        "Calculate the Change",
+        "Work Backwards"
+      ],
+      "vocabulary": [
+        "percentage",
+        "per cent",
+        "percent",
+        "per hundred",
+        "fraction",
+        "decimal",
+        "whole",
+        "part",
+        "pie chart",
+        "sector",
+        "GST",
+        "tax",
+        "discount",
+        "sale price",
+        "original price",
+        "interest",
+        "annual interest rate",
+        "principal",
+        "amount",
+        "increase",
+        "decrease"
+      ],
+      "solution_steps": [
+        "Identify the whole quantity and the percentage given.",
+        "Convert the percentage into a fraction or decimal where useful.",
+        "For percentage-part questions, calculate the required percentage of the whole.",
+        "For pie charts, identify the percentage represented by the relevant sector.",
+        "For GST, calculate the tax using the rate provided and add it to the original price if the question asks for the inclusive price.",
+        "For discounts, calculate the discount amount and subtract it from the original price.",
+        "For annual interest, identify the principal, rate and time information provided.",
+        "Determine whether the question asks for the percentage amount, the final amount or the difference.",
+        "Write the answer with the correct unit or currency.",
+        "Check that the answer is reasonable in relation to the original whole."
+      ]
     },
-    "rate_and_volume": {
-      "display_name": "Rate and Volume of Cubes/Cuboids",
-      "rules": [
-        "Rate concepts: cost per unit, speed/output per hour.",
-        "Volume of a cuboid formula: Length x Width x Height.",
-        "Include finding the volume of water in a rectangular tank (fractional filled states, e.g., 2/3 full)."
+    "angles": {
+      "display_name": "Angles",
+      "textbook_chapters": ["5B Chapter 10"],
+      "subtopics": [
+        {
+          "id": "angles_on_straight_line",
+          "display_name": "Understanding Angles on a Straight Line"
+        },
+        {
+          "id": "vertically_opposite_angles",
+          "display_name": "Understanding Vertically Opposite Angles"
+        },
+        {
+          "id": "angles_at_a_point",
+          "display_name": "Understanding Angles at a Point"
+        },
+        {
+          "id": "finding_unknown_angles",
+          "display_name": "Finding Unknown Angles"
+        }
       ],
-      "heuristics": ["Formula Application", "Unitary Rate Mapping"],
-      "vocabulary": ["volume", "cubic centimeters (cm³)", "capacity", "rate", "litres", "filled"],
-      "solution_steps": "1. Calculate total capacity using L x W x H. 2. Multiply by the filled fraction to find water volume. 3. Convert cm³ to litres/millilitres if required (1000 cm³ = 1 litre)."
+      "rules": [
+        "Angles on a straight line add up to 180 degrees.",
+        "Vertically opposite angles are equal.",
+        "Angles around a point add up to 360 degrees.",
+        "Use angle relationships to find unknown angles.",
+        "Identify the relevant angle arrangement before calculating.",
+        "Show the angle relationship used when finding an unknown angle.",
+        "Do not assume angles are equal based only on the appearance of a diagram."
+      ],
+      "heuristics": [
+        "Angles on a Straight Line",
+        "Vertically Opposite Angles",
+        "Angles Around a Point",
+        "Mark Known Angles",
+        "Form an Equation",
+        "Label the Diagram",
+        "Check the Angle Total"
+      ],
+      "vocabulary": [
+        "angle",
+        "degrees",
+        "straight line",
+        "vertically opposite angles",
+        "around a point",
+        "adjacent angles",
+        "unknown angle",
+        "equal angles",
+        "supplementary angles",
+        "angle relationship"
+      ],
+      "solution_steps": [
+        "Identify the angle arrangement shown in the diagram.",
+        "Mark all the known angles.",
+        "Determine whether the question involves a straight line, vertically opposite angles or angles around a point.",
+        "Use the relevant angle relationship.",
+        "Form an equation if an unknown angle is represented by a variable or expression.",
+        "Calculate the unknown angle.",
+        "Check that the angles satisfy the required relationship.",
+        "State the answer in degrees."
+      ]
+    },
+    "properties_of_triangles": {
+      "display_name": "Properties of Triangles",
+      "textbook_chapters": ["5B Chapter 11"],
+      "subtopics": [
+        {
+          "id": "types_of_triangles",
+          "display_name": "Identifying Different Types of Triangles"
+        },
+        {
+          "id": "triangle_angle_sum",
+          "display_name": "Understanding the Angle Sum of a Triangle"
+        },
+        {
+          "id": "finding_unknown_triangle_angles",
+          "display_name": "Finding Unknown Angles in Triangles"
+        },
+        {
+          "id": "drawing_triangles",
+          "display_name": "Drawing Triangles"
+        }
+      ],
+      "rules": [
+        "Identify and classify triangles according to their properties.",
+        "Recognise equilateral, isosceles and scalene triangles.",
+        "Recognise right-angled triangles.",
+        "Understand that the interior angles of a triangle add up to 180 degrees.",
+        "Use the angle sum of a triangle to find unknown angles.",
+        "Use the properties of equal sides and equal angles in suitable triangles.",
+        "Draw triangles according to the measurements or conditions given.",
+        "Use appropriate measuring and drawing tools when constructing triangles.",
+        "Do not assume a triangle is a particular type based only on its appearance."
+      ],
+      "heuristics": [
+        "Identify Triangle Properties",
+        "Mark Equal Sides",
+        "Mark Equal Angles",
+        "Triangle Angle Sum",
+        "Label the Diagram",
+        "Check the Measurements"
+      ],
+      "vocabulary": [
+        "triangle",
+        "equilateral triangle",
+        "isosceles triangle",
+        "scalene triangle",
+        "right-angled triangle",
+        "side",
+        "vertex",
+        "vertices",
+        "interior angle",
+        "angle sum",
+        "equal sides",
+        "equal angles",
+        "unknown angle",
+        "drawing",
+        "construction",
+        "protractor",
+        "ruler"
+      ],
+      "solution_steps": [
+        "Identify the triangle and the information given.",
+        "Classify the triangle using its side or angle properties.",
+        "Mark any equal sides or equal angles shown or stated.",
+        "For unknown-angle questions, identify the known interior angles.",
+        "Use the triangle angle sum to calculate the missing angle.",
+        "For drawing questions, identify the required side lengths and angle measurements.",
+        "Use suitable drawing tools and follow the given measurements.",
+        "Check that the completed triangle satisfies the stated conditions."
+      ]
     }
   }
 }

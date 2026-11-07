@@ -1,53 +1,927 @@
+
 {
   "grade": "Primary 2",
   "subject": "Mathematics",
   "country_standard": "Singapore MOE",
   "topics": {
     "numbers_to_1000": {
-      "display_name": "Numbers up to 1000",
-      "rules": [
-        "Numbers must be strictly within 1,000.",
-        "Introduce place value up to hundreds (hundreds, tens, ones).",
-        "Addition and subtraction within 1,000 with regrouping (carrying over).",
-        "Word problems can involve up to 2 steps."
+      "display_name": "Numbers to 1000",
+      "textbook_chapters": ["Chapter 1: Numbers to 1000"],
+      "subtopics": [
+        {
+          "id": "counting_to_1000",
+          "display_name": "Counting"
+        },
+        {
+          "id": "place_value_hundreds_tens_ones",
+          "display_name": "Hundreds, Tens and Ones"
+        },
+        {
+          "id": "comparing_ordering_numbers",
+          "display_name": "Comparing and Ordering Numbers"
+        },
+        {
+          "id": "number_patterns",
+          "display_name": "Number Patterns"
+        },
+        {
+          "id": "odd_even_numbers",
+          "display_name": "Odd and Even Numbers"
+        }
       ],
-      "heuristics": ["Part-Whole Model", "Comparison Model"],
-      "vocabulary": ["hundreds", "tens", "ones", "sum", "difference", "regrouping", "in all", "how many more"],
-      "solution_steps": "1. Align numbers into vertical column format by place value. 2. Add or subtract starting from the ones place, regrouping where necessary. 3. State the final value."
+      "rules": [
+        "Numbers can be counted forwards and backwards in equal steps.",
+        "A three-digit number consists of hundreds, tens and ones.",
+        "The value of a digit depends on its position in a number.",
+        "A number can be represented using numerals, words and place value.",
+        "Compare numbers by looking at the hundreds digit first.",
+        "If the hundreds digits are the same, compare the tens digits, followed by the ones digits.",
+        "Numbers can be arranged in ascending order from smallest to greatest or descending order from greatest to smallest.",
+        "Number patterns follow a rule such as adding or subtracting a fixed number.",
+        "Odd numbers have 1, 3, 5, 7 or 9 in the ones place.",
+        "Even numbers have 0, 2, 4, 6 or 8 in the ones place.",
+        "An even number can be divided into two equal groups without a remainder.",
+        "Odd and even numbers alternate when counting forwards or backwards by ones."
+      ],
+      "heuristics": [
+        "Use a Place Value Chart",
+        "Compare Digit by Digit",
+        "Look for Patterns",
+        "Find the Difference Between Consecutive Numbers",
+        "Use Skip Counting",
+        "Group into Pairs",
+        "Check the Ones Digit"
+      ],
+      "vocabulary": [
+        "hundreds",
+        "tens",
+        "ones",
+        "digit",
+        "place value",
+        "numeral",
+        "number name",
+        "ascending order",
+        "descending order",
+        "greatest",
+        "smallest",
+        "number pattern",
+        "odd number",
+        "even number",
+        "more than",
+        "less than"
+      ],
+      "solution_steps": "1. Identify the numbers or sequence given. 2. Use a place value chart to understand the value of each digit. 3. Compare numbers starting with the hundreds place. 4. Arrange the numbers in the required order. 5. For number patterns, identify the rule by comparing consecutive numbers. 6. For odd and even numbers, examine the ones digit or group objects in pairs. 7. Check that the answer follows the required rule."
     },
-    "multiplication_and_division": {
-      "display_name": "Multiplication and Division (Tables of 2, 3, 4, 5, 10)",
-      "rules": [
-        "Focus strictly on the multiplication tables of 2, 3, 4, 5, and 10.",
-        "Division problems must be exact divisions based on these tables (no remainders allowed at this level).",
-        "Word problems must focus on equal groups or sharing."
+    "addition_subtraction_within_1000": {
+      "display_name": "Addition and Subtraction Within 1000",
+      "textbook_chapters": ["Chapter 2: Addition and Subtraction Within 1000"],
+      "subtopics": [
+        {
+          "id": "addition_subtraction_concepts",
+          "display_name": "Addition and Subtraction"
+        },
+        {
+          "id": "addition_without_renaming",
+          "display_name": "Addition Without Renaming"
+        },
+        {
+          "id": "addition_with_renaming",
+          "display_name": "Addition With Renaming"
+        },
+        {
+          "id": "subtraction_without_renaming",
+          "display_name": "Subtraction Without Renaming"
+        },
+        {
+          "id": "subtraction_with_renaming",
+          "display_name": "Subtraction With Renaming"
+        },
+        {
+          "id": "addition_subtraction_word_problems",
+          "display_name": "Word Problems"
+        }
       ],
-      "heuristics": ["Equal Groups Model", "Array Model"],
-      "vocabulary": ["times", "multiply", "divide", "equal groups", "shared equally", "each", "total number of"],
-      "solution_steps": "1. Count the number of groups and the number of items in each group. 2. Apply the specific multiplication or division fact. 3. Write out the final mathematical statement."
+      "rules": [
+        "Addition combines two or more quantities to find their total.",
+        "Subtraction finds how many are left or the difference between two quantities.",
+        "The answer to an addition calculation is called the sum.",
+        "The answer to a subtraction calculation is called the difference.",
+        "When adding vertically, align digits according to their place values.",
+        "Addition without renaming does not require carrying a ten or hundred to the next place value.",
+        "Addition with renaming is required when a place value column has a total of 10 or more.",
+        "When subtracting vertically, align digits according to their place values.",
+        "Subtraction without renaming does not require exchanging from a greater place value.",
+        "Subtraction with renaming is required when the digit being subtracted is greater than the corresponding digit in the minuend.",
+        "Ten ones can be exchanged for one ten.",
+        "Ten tens can be exchanged for one hundred.",
+        "Addition can be checked using subtraction.",
+        "Subtraction can be checked using addition."
+      ],
+      "heuristics": [
+        "Use Place Value",
+        "Draw a Bar Model",
+        "Regroup When Necessary",
+        "Break Apart Numbers",
+        "Make Tens or Hundreds",
+        "Count On or Count Back",
+        "Estimate and Check",
+        "Use the Inverse Operation"
+      ],
+      "vocabulary": [
+        "addition",
+        "subtraction",
+        "sum",
+        "difference",
+        "addend",
+        "minuend",
+        "subtrahend",
+        "renaming",
+        "regrouping",
+        "exchange",
+        "carry",
+        "borrow",
+        "total",
+        "remaining",
+        "altogether"
+      ],
+      "solution_steps": "1. Read the question and identify whether addition or subtraction is required. 2. Identify the numbers and their place values. 3. Align the digits correctly in columns. 4. Add or subtract from the ones column, followed by tens and hundreds. 5. Rename or exchange when necessary. 6. Check the answer using the inverse operation or estimation. 7. Write the answer clearly with the correct unit when required."
+    },
+    "length": {
+      "display_name": "Length",
+      "textbook_chapters": ["Chapter 3: Length"],
+      "subtopics": [
+        {
+          "id": "measuring_length_metres",
+          "display_name": "Measuring Length in Metres"
+        },
+        {
+          "id": "comparing_ordering_lengths",
+          "display_name": "Comparing and Ordering Lengths"
+        },
+        {
+          "id": "length_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "Length measures how long or how far something is.",
+        "The metre is a standard unit used to measure length.",
+        "The abbreviation for metre is m.",
+        "A measuring tape or metre ruler can be used to measure length.",
+        "When measuring an object, start from the zero mark of the measuring tool.",
+        "Lengths can be compared to identify which is longer or shorter.",
+        "Lengths can be arranged from shortest to longest or longest to shortest.",
+        "To find the total length of two objects placed end to end, add their lengths.",
+        "To find the difference between two lengths, subtract the shorter length from the longer length.",
+        "Measurements must use the same unit before they are added or subtracted."
+      ],
+      "heuristics": [
+        "Draw a Bar Model",
+        "Compare Measurements",
+        "Arrange from Shortest to Longest",
+        "Add to Find the Total",
+        "Subtract to Find the Difference",
+        "Use a Measuring Tool",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "length",
+        "metre",
+        "m",
+        "measure",
+        "measuring tape",
+        "ruler",
+        "longer",
+        "shorter",
+        "taller",
+        "shortest",
+        "longest",
+        "total length",
+        "difference"
+      ],
+      "solution_steps": "1. Identify the lengths given and what needs to be found. 2. Check that all measurements use the same unit. 3. Decide whether addition or subtraction is needed. 4. Draw a bar model if it helps show the relationship between the lengths. 5. Calculate the total or difference. 6. Check whether the answer is reasonable and include the correct unit."
+    },
+    "multiplication_division": {
+      "display_name": "Multiplication and Division",
+      "textbook_chapters": ["Chapter 4: Multiplication and Division"],
+      "subtopics": [
+        {
+          "id": "multiplication",
+          "display_name": "Multiplication"
+        },
+        {
+          "id": "division",
+          "display_name": "Division"
+        },
+        {
+          "id": "equal_sharing",
+          "display_name": "Equal Sharing"
+        },
+        {
+          "id": "equal_grouping",
+          "display_name": "Equal Grouping"
+        },
+        {
+          "id": "multiplication_division_relationship",
+          "display_name": "Multiplication and Division"
+        }
+      ],
+      "rules": [
+        "Multiplication is repeated addition of equal groups.",
+        "The multiplication symbol is ×.",
+        "The answer to a multiplication calculation is called the product.",
+        "Division is used to share a quantity equally or form equal groups.",
+        "The division symbol is ÷.",
+        "Equal sharing means distributing objects equally among a given number of groups.",
+        "Equal grouping means finding how many groups of a given size can be formed.",
+        "Multiplication and division are inverse operations.",
+        "A multiplication fact can be used to find a related division fact.",
+        "An array can represent multiplication using rows and columns.",
+        "A bar model can represent the relationship between the total and equal groups."
+      ],
+      "heuristics": [
+        "Repeated Addition",
+        "Draw Equal Groups",
+        "Use an Array",
+        "Draw a Bar Model",
+        "Skip Counting",
+        "Use Related Multiplication Facts",
+        "Share Equally",
+        "Make Equal Groups"
+      ],
+      "vocabulary": [
+        "multiplication",
+        "division",
+        "product",
+        "equal groups",
+        "equal sharing",
+        "equal grouping",
+        "repeated addition",
+        "array",
+        "rows",
+        "columns",
+        "altogether",
+        "each",
+        "share equally",
+        "groups of"
+      ],
+      "solution_steps": "1. Read the question and identify whether it involves multiplication or division. 2. Identify the total number of objects and the number or size of groups. 3. For multiplication, represent equal groups using repeated addition, an array or a multiplication sentence. 4. For division, share the objects equally or form groups of the required size. 5. Calculate using known number facts. 6. Check the answer using the inverse operation. 7. State the answer clearly."
+    },
+    "multiplication_tables_2_5_10": {
+      "display_name": "Multiplication Tables of 2, 5 and 10",
+      "textbook_chapters": ["Chapter 5: Multiplication Tables of 2, 5 and 10"],
+      "subtopics": [
+        {
+          "id": "multiplication_table_2",
+          "display_name": "Multiplication Table of 2"
+        },
+        {
+          "id": "two_more_less",
+          "display_name": "2 More and 2 Less"
+        },
+        {
+          "id": "doubling",
+          "display_name": "Double"
+        },
+        {
+          "id": "multiplying_dividing_by_2",
+          "display_name": "Multiplying and Dividing by 2"
+        },
+        {
+          "id": "multiplication_table_5",
+          "display_name": "Multiplication Table of 5"
+        },
+        {
+          "id": "five_more_less",
+          "display_name": "5 More and 5 Less"
+        },
+        {
+          "id": "multiplying_dividing_by_5",
+          "display_name": "Multiplying and Dividing by 5"
+        },
+        {
+          "id": "multiplication_table_10",
+          "display_name": "Multiplication Table of 10"
+        },
+        {
+          "id": "ten_more_less",
+          "display_name": "10 More and 10 Less"
+        },
+        {
+          "id": "multiplying_dividing_by_10",
+          "display_name": "Multiplying and Dividing by 10"
+        }
+      ],
+      "rules": [
+        "The multiplication table of 2 contains multiples of 2.",
+        "Multiplying a number by 2 is the same as doubling the number.",
+        "Adding 2 repeatedly gives the multiples of 2.",
+        "Numbers in the 2 times table are even numbers.",
+        "The multiplication table of 5 contains multiples of 5.",
+        "Adding 5 repeatedly gives the multiples of 5.",
+        "Multiples of 5 end in 0 or 5.",
+        "The multiplication table of 10 contains multiples of 10.",
+        "Adding 10 repeatedly gives the multiples of 10.",
+        "Multiples of 10 end in 0.",
+        "The number that is 2 more than a given number is found by adding 2.",
+        "The number that is 2 less than a given number is found by subtracting 2.",
+        "The number that is 5 more or 5 less is found by adding or subtracting 5.",
+        "The number that is 10 more or 10 less is found by adding or subtracting 10.",
+        "Division by 2, 5 or 10 can be solved using the corresponding multiplication facts.",
+        "Multiplication and division are inverse operations."
+      ],
+      "heuristics": [
+        "Skip Count",
+        "Repeated Addition",
+        "Use Doubling",
+        "Look for Number Patterns",
+        "Use Known Multiplication Facts",
+        "Use Related Division Facts",
+        "Make Equal Groups",
+        "Check the Ones Digit"
+      ],
+      "vocabulary": [
+        "multiplication table",
+        "multiple",
+        "double",
+        "twice",
+        "2 more",
+        "2 less",
+        "5 more",
+        "5 less",
+        "10 more",
+        "10 less",
+        "multiplication",
+        "division",
+        "product",
+        "quotient",
+        "equal groups"
+      ],
+      "solution_steps": "1. Identify whether the question involves the 2, 5 or 10 times table. 2. Recall the multiplication fact or use skip counting. 3. For doubling, add the number to itself. 4. For more or less questions, add or subtract the specified amount. 5. For division, use the related multiplication fact. 6. Check the answer using repeated addition or multiplication. 7. State the answer clearly."
+    },
+    "mass": {
+      "display_name": "Mass",
+      "textbook_chapters": ["Chapter 6: Mass"],
+      "subtopics": [
+        {
+          "id": "concept_of_mass",
+          "display_name": "Mass"
+        },
+        {
+          "id": "measuring_mass_kilograms",
+          "display_name": "Measuring Mass in Kilograms"
+        },
+        {
+          "id": "measuring_mass_grams",
+          "display_name": "Measuring Mass in Grams"
+        },
+        {
+          "id": "comparing_ordering_masses",
+          "display_name": "Comparing and Ordering Masses"
+        },
+        {
+          "id": "mass_addition_subtraction_word_problems",
+          "display_name": "Word Problems (Addition and Subtraction)"
+        },
+        {
+          "id": "mass_multiplication_division_word_problems",
+          "display_name": "Word Problems (Multiplication and Division)"
+        }
+      ],
+      "rules": [
+        "Mass measures how heavy an object is.",
+        "The kilogram is a standard unit used to measure heavier objects.",
+        "The abbreviation for kilogram is kg.",
+        "The gram is a standard unit used to measure lighter objects.",
+        "The abbreviation for gram is g.",
+        "1 kilogram is equal to 1000 grams.",
+        "A weighing scale can be used to measure mass.",
+        "Masses can be compared to identify which object is heavier or lighter.",
+        "Masses can be arranged from lightest to heaviest or heaviest to lightest.",
+        "When adding or subtracting masses, use the same unit.",
+        "Multiplication can be used when several objects have the same mass.",
+        "Division can be used to share a total mass equally.",
+        "The answer to a mass word problem should include the correct unit."
+      ],
+      "heuristics": [
+        "Choose the Appropriate Unit",
+        "Convert Kilograms and Grams",
+        "Draw a Bar Model",
+        "Compare Masses",
+        "Find the Total Mass",
+        "Find the Difference",
+        "Use Equal Groups",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "mass",
+        "kilogram",
+        "kg",
+        "gram",
+        "g",
+        "weigh",
+        "weighing scale",
+        "heavier",
+        "lighter",
+        "equal mass",
+        "total mass",
+        "difference",
+        "share equally"
+      ],
+      "solution_steps": "1. Identify the objects and masses given in the question. 2. Decide whether kilograms or grams are more suitable. 3. Convert the measurements into the same unit when necessary. 4. Compare, add, subtract, multiply or divide according to the question. 5. Use a bar model or equal-group representation if helpful. 6. Check the calculation and the unit. 7. Write the final answer clearly."
+    },
+    "time": {
+      "display_name": "Time",
+      "textbook_chapters": ["Chapter 7: Time"],
+      "subtopics": [
+        {
+          "id": "telling_time_to_minute",
+          "display_name": "Telling Time to the Minute"
+        },
+        {
+          "id": "measuring_time_hours_minutes",
+          "display_name": "Measuring Time in Hours and Minutes"
+        },
+        {
+          "id": "converting_time",
+          "display_name": "Converting Time"
+        }
+      ],
+      "rules": [
+        "A clock can be used to tell the time in hours and minutes.",
+        "The shorter hand on an analogue clock shows the hour.",
+        "The longer hand on an analogue clock shows the minutes.",
+        "Each small division on a standard clock represents one minute.",
+        "1 hour is equal to 60 minutes.",
+        "To convert hours into minutes, multiply the number of hours by 60.",
+        "To convert minutes into hours and minutes, divide the number of minutes by 60.",
+        "When adding time, 60 minutes can be exchanged for 1 hour.",
+        "When subtracting time, 1 hour can be exchanged for 60 minutes.",
+        "Time can be represented using hours and minutes or using minutes only.",
+        "Timelines can help show the passage of time."
+      ],
+      "heuristics": [
+        "Read the Clock Carefully",
+        "Count in Fives",
+        "Use a Timeline",
+        "Convert to Minutes",
+        "Break Time into Hours and Minutes",
+        "Count On or Count Back",
+        "Check the Time Units"
+      ],
+      "vocabulary": [
+        "hour",
+        "minute",
+        "clock",
+        "analogue clock",
+        "hour hand",
+        "minute hand",
+        "duration",
+        "time interval",
+        "convert",
+        "timeline",
+        "60 minutes",
+        "elapsed time"
+      ],
+      "solution_steps": "1. Identify the time or duration given. 2. Read the hour and minute hands carefully when using an analogue clock. 3. Decide whether the answer should be expressed in hours and minutes or minutes only. 4. Use 1 hour = 60 minutes to convert units. 5. For calculations, regroup 60 minutes as 1 hour when necessary. 6. Use a timeline to show the passage of time if helpful. 7. Check that the final answer uses the correct time units."
+    },
+    "addition_subtraction_word_problems": {
+      "display_name": "Addition and Subtraction",
+      "textbook_chapters": ["Chapter 8: Addition and Subtraction"],
+      "subtopics": [
+        {
+          "id": "addition_subtraction_word_problems",
+          "display_name": "Word Problems"
+        },
+        {
+          "id": "more_addition_subtraction_word_problems",
+          "display_name": "More Word Problems"
+        }
+      ],
+      "rules": [
+        "Addition can be used to find a total or combine quantities.",
+        "Subtraction can be used to find a difference, remaining amount or missing quantity.",
+        "The words used in a question provide clues, but the operation must be chosen according to the relationship between the quantities.",
+        "A bar model can represent the known quantities and the unknown quantity.",
+        "A comparison model can show how much more or less one quantity is than another.",
+        "Some problems require finding a missing part when the whole is known.",
+        "Some problems require finding the whole when two or more parts are known.",
+        "A problem may require more than one addition or subtraction step.",
+        "The final answer must address the exact question asked.",
+        "Use the inverse operation to check the answer."
+      ],
+      "heuristics": [
+        "Draw a Bar Model",
+        "Identify the Whole and Parts",
+        "Compare Quantities",
+        "Find the Missing Part",
+        "Find the Whole",
+        "Use Before and After",
+        "Work Backwards",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "total",
+        "whole",
+        "part",
+        "sum",
+        "difference",
+        "remaining",
+        "altogether",
+        "more than",
+        "less than",
+        "how many more",
+        "how many fewer",
+        "before",
+        "after",
+        "left"
+      ],
+      "solution_steps": "1. Read the problem carefully and identify the quantities given. 2. Determine what the question is asking. 3. Draw a bar model to show the relationship between the quantities. 4. Decide whether addition or subtraction is required. 5. Calculate step by step. 6. Check the answer using the inverse operation or estimation. 7. Write a complete answer."
+    },
+    "multiplication_tables_3_4": {
+      "display_name": "Multiplication Tables of 3 and 4",
+      "textbook_chapters": ["Chapter 9: Multiplication Tables of 3 and 4"],
+      "subtopics": [
+        {
+          "id": "multiplication_table_3",
+          "display_name": "Multiplication Table of 3"
+        },
+        {
+          "id": "three_more_less",
+          "display_name": "3 More and 3 Less"
+        },
+        {
+          "id": "multiplying_dividing_by_3",
+          "display_name": "Multiplying and Dividing by 3"
+        },
+        {
+          "id": "multiplication_table_4",
+          "display_name": "Multiplication Table of 4"
+        },
+        {
+          "id": "four_more_less",
+          "display_name": "4 More and 4 Less"
+        },
+        {
+          "id": "multiplying_dividing_by_4",
+          "display_name": "Multiplying and Dividing by 4"
+        }
+      ],
+      "rules": [
+        "The multiplication table of 3 contains multiples of 3.",
+        "Adding 3 repeatedly gives the multiples of 3.",
+        "The multiplication table of 4 contains multiples of 4.",
+        "Adding 4 repeatedly gives the multiples of 4.",
+        "The number that is 3 more than a given number is found by adding 3.",
+        "The number that is 3 less than a given number is found by subtracting 3.",
+        "The number that is 4 more or 4 less is found by adding or subtracting 4.",
+        "Multiplication by 3 or 4 can be represented using equal groups or repeated addition.",
+        "Division by 3 or 4 can be solved using the related multiplication facts.",
+        "Multiplication and division are inverse operations."
+      ],
+      "heuristics": [
+        "Skip Count",
+        "Repeated Addition",
+        "Use Known Multiplication Facts",
+        "Look for Number Patterns",
+        "Draw Equal Groups",
+        "Use Related Division Facts",
+        "Check by Multiplication"
+      ],
+      "vocabulary": [
+        "multiplication table",
+        "multiple",
+        "3 more",
+        "3 less",
+        "4 more",
+        "4 less",
+        "multiplication",
+        "division",
+        "product",
+        "quotient",
+        "equal groups",
+        "repeated addition"
+      ],
+      "solution_steps": "1. Identify whether the question involves the 3 or 4 times table. 2. Recall the multiplication fact or use skip counting. 3. For more or less questions, add or subtract the specified number. 4. For division, use the related multiplication fact to find the quotient. 5. Use equal groups or repeated addition if needed. 6. Check the answer using the inverse operation. 7. State the answer clearly."
+    },
+    "money": {
+      "display_name": "Money",
+      "textbook_chapters": ["Chapter 10: Money"],
+      "subtopics": [
+        {
+          "id": "dollars_and_cents",
+          "display_name": "Dollars and Cents"
+        },
+        {
+          "id": "converting_money",
+          "display_name": "Converting Money"
+        },
+        {
+          "id": "comparing_money",
+          "display_name": "Comparing Money"
+        },
+        {
+          "id": "money_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "Money in Singapore is expressed using dollars and cents.",
+        "The symbol for Singapore dollars is $.",
+        "1 dollar is equal to 100 cents.",
+        "Dollars and cents can be represented together, such as $2.50.",
+        "To convert dollars into cents, multiply by 100.",
+        "To convert cents into dollars, divide by 100.",
+        "The same amount of money can be represented using different combinations of notes and coins.",
+        "Money amounts can be compared by converting them into the same unit.",
+        "When comparing amounts in dollars and cents, compare the dollar values first and then the cents.",
+        "Word problems involving money may require addition, subtraction or comparison.",
+        "The amount of change is found by subtracting the cost from the amount paid."
+      ],
+      "heuristics": [
+        "Convert Dollars to Cents",
+        "Convert Cents to Dollars",
+        "Make an Organised List",
+        "Compare Amounts",
+        "Draw a Bar Model",
+        "Find the Total Cost",
+        "Find the Difference",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "dollar",
+        "cent",
+        "money",
+        "coin",
+        "note",
+        "amount",
+        "convert",
+        "price",
+        "cost",
+        "change",
+        "paid",
+        "total",
+        "difference",
+        "cheaper",
+        "more expensive"
+      ],
+      "solution_steps": "1. Identify the money amounts and what needs to be found. 2. Convert dollars and cents into the same unit if necessary. 3. Compare the amounts or select the appropriate operation. 4. For word problems, identify the total cost, amount paid or change required. 5. Calculate carefully. 6. Convert the answer into dollars and cents if necessary. 7. Check the answer and write it using the correct money notation."
     },
     "fractions": {
-      "display_name": "Fractions (Introduction)",
-      "rules": [
-        "Focus purely on conceptual understanding and visual representations.",
-        "Limit denominators to 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12.",
-        "Include comparing and ordering unit fractions (e.g., 1/2 vs 1/4) using visual models.",
-        "Do NOT include addition or subtraction of fractions (this is saved for P3)."
+      "display_name": "Fractions",
+      "textbook_chapters": ["Chapter 11: Fractions"],
+      "subtopics": [
+        {
+          "id": "halves_and_quarters",
+          "display_name": "Halves and Quarters"
+        },
+        {
+          "id": "more_about_fractions",
+          "display_name": "More About Fractions"
+        },
+        {
+          "id": "comparing_ordering_fractions",
+          "display_name": "Comparing and Ordering Fractions"
+        },
+        {
+          "id": "addition_subtraction_fractions",
+          "display_name": "Addition and Subtraction of Fractions"
+        }
       ],
-      "heuristics": ["Visual Area Shading Model"],
-      "vocabulary": ["fraction", "equal parts", "half", "quarter", "shaded part", "unshaded part"],
-      "solution_steps": "1. Count the total number of equal parts to find the denominator. 2. Count the shaded parts to find the numerator. 3. Write out the final fractional symbol."
+      "rules": [
+        "A fraction represents equal parts of a whole or a collection.",
+        "The denominator tells how many equal parts make up the whole.",
+        "The numerator tells how many of those equal parts are considered.",
+        "One half represents one of two equal parts.",
+        "One quarter represents one of four equal parts.",
+        "Two quarters are equal to one half.",
+        "Fractions can be represented using shapes, objects and fraction strips.",
+        "Fractions with the same denominator can be compared by comparing their numerators.",
+        "When the numerators are the same, a fraction with a smaller denominator represents larger parts.",
+        "Fractions can be arranged from smallest to greatest or greatest to smallest.",
+        "Fractions with the same denominator can be added by adding their numerators.",
+        "Fractions with the same denominator can be subtracted by subtracting their numerators.",
+        "When adding or subtracting fractions with the same denominator, the denominator remains unchanged.",
+        "The answer should represent the correct number of equal parts."
+      ],
+      "heuristics": [
+        "Draw a Fraction Model",
+        "Use Fraction Strips",
+        "Divide into Equal Parts",
+        "Compare Numerators",
+        "Compare Denominators",
+        "Use a Number Line",
+        "Combine Equal Parts",
+        "Check the Whole"
+      ],
+      "vocabulary": [
+        "fraction",
+        "numerator",
+        "denominator",
+        "half",
+        "halves",
+        "quarter",
+        "quarters",
+        "equal parts",
+        "whole",
+        "compare",
+        "ascending order",
+        "descending order",
+        "addition",
+        "subtraction",
+        "fraction strip"
+      ],
+      "solution_steps": "1. Identify the whole and the number of equal parts. 2. Identify the numerator and denominator. 3. Use a fraction model or fraction strip to represent the fraction. 4. For comparison, check the numerators and denominators. 5. For addition or subtraction, ensure the denominators are the same. 6. Add or subtract the numerators while keeping the denominator unchanged. 7. Check that the answer represents the correct fraction of the whole."
     },
-    "metric_mass_and_volume": {
-      "display_name": "Mass and Volume (Basic Metric)",
-      "rules": [
-        "Units used: Mass (kg, g) and Volume/Capacity (litres, l).",
-        "Calculations must involve addition and subtraction of whole units.",
-        "Do NOT mix kg and g in the same question (no compound units like 1kg 200g, and no decimals)."
+    "volume": {
+      "display_name": "Volume",
+      "textbook_chapters": ["Chapter 12: Volume"],
+      "subtopics": [
+        {
+          "id": "concept_of_volume",
+          "display_name": "Volume"
+        },
+        {
+          "id": "measuring_volume_litres",
+          "display_name": "Measuring Volume in Litres"
+        },
+        {
+          "id": "comparing_ordering_volumes",
+          "display_name": "Comparing and Ordering Volumes in Litres"
+        },
+        {
+          "id": "volume_addition_subtraction_word_problems",
+          "display_name": "Word Problems (Addition and Subtraction)"
+        },
+        {
+          "id": "volume_multiplication_division_word_problems",
+          "display_name": "Word Problems (Multiplication and Division)"
+        }
       ],
-      "heuristics": ["Direct Scale Interpretation", "Measurement Bar Modeling"],
-      "vocabulary": ["kilogram (kg)", "gram (g)", "litre (l)", "heavier than", "lighter than", "holds more", "holds less"],
-      "solution_steps": "1. Extract values from the standard measurement metric scales. 2. Execute simple addition or subtraction calculation. 3. Append the correct singular unit symbol."
+      "rules": [
+        "Volume of liquid measures how much liquid a container holds.",
+        "The litre is a standard unit used to measure the volume of liquid.",
+        "The abbreviation for litre is L.",
+        "A measuring jug or measuring container can be used to measure liquid volume.",
+        "The scale on a measuring container shows the volume of liquid.",
+        "Volume can be compared to identify which container holds more or less liquid.",
+        "Volumes can be arranged from smallest to greatest or greatest to smallest.",
+        "To find the total volume, add the given volumes.",
+        "To find the difference between two volumes, subtract the smaller volume from the larger volume.",
+        "Multiplication can be used when several containers hold the same volume.",
+        "Division can be used to share a total volume equally.",
+        "Measurements should use the same unit before addition or subtraction."
+      ],
+      "heuristics": [
+        "Read the Measuring Scale",
+        "Compare Container Levels",
+        "Draw a Bar Model",
+        "Find the Total Volume",
+        "Find the Difference",
+        "Use Equal Groups",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "volume",
+        "litre",
+        "L",
+        "liquid",
+        "container",
+        "measuring jug",
+        "capacity",
+        "more",
+        "less",
+        "total volume",
+        "difference",
+        "equal groups",
+        "share equally"
+      ],
+      "solution_steps": "1. Identify the volumes given and what needs to be found. 2. Read the measuring scale carefully when a container is shown. 3. Check that all measurements use the same unit. 4. Decide whether addition, subtraction, multiplication or division is required. 5. Use a bar model or equal-group representation if helpful. 6. Calculate and check the result. 7. Include the correct unit in the final answer."
+    },
+    "picture_graphs": {
+      "display_name": "Picture Graphs",
+      "textbook_chapters": ["Chapter 13: Picture Graphs"],
+      "subtopics": [
+        {
+          "id": "making_picture_graphs",
+          "display_name": "Making Picture Graphs"
+        },
+        {
+          "id": "tally_chart",
+          "display_name": "Tally Chart"
+        }
+      ],
+      "rules": [
+        "A picture graph represents data using pictures or symbols.",
+        "The title tells what information the picture graph represents.",
+        "Labels identify the categories shown in a picture graph.",
+        "A key explains how many objects or units each picture represents.",
+        "When a picture represents more than one object, multiply the number of pictures by the key value.",
+        "A tally chart records information using tally marks.",
+        "Tally marks are grouped in sets of five for easier counting.",
+        "Each tally mark represents one item or occurrence.",
+        "Data from a tally chart can be used to create a picture graph.",
+        "The total number of items can be found by adding the values for all categories.",
+        "Categories can be compared by finding their difference."
+      ],
+      "heuristics": [
+        "Read the Title and Labels",
+        "Check the Key",
+        "Count the Symbols",
+        "Group Tally Marks in Fives",
+        "Organise Data in Categories",
+        "Find the Total",
+        "Compare Categories"
+      ],
+      "vocabulary": [
+        "picture graph",
+        "pictograph",
+        "tally chart",
+        "tally marks",
+        "key",
+        "symbol",
+        "category",
+        "data",
+        "frequency",
+        "total",
+        "difference",
+        "more than",
+        "fewer than"
+      ],
+      "solution_steps": "1. Read the title and category labels. 2. Check the key to understand how many items each picture represents. 3. Count the pictures or tally marks in each category. 4. Multiply by the key value when each picture represents more than one item. 5. Add values to find totals or subtract to compare categories. 6. Check that the data has been counted correctly. 7. Present the answer clearly."
+    },
+    "shapes": {
+      "display_name": "Shapes",
+      "textbook_chapters": ["Chapter 14: Shapes"],
+      "subtopics": [
+        {
+          "id": "patterns_with_shapes",
+          "display_name": "Making Patterns with Shapes"
+        },
+        {
+          "id": "three_dimensional_shapes",
+          "display_name": "3-Dimensional Shapes"
+        },
+        {
+          "id": "properties_of_three_dimensional_shapes",
+          "display_name": "Getting to Know 3-Dimensional Shapes"
+        },
+        {
+          "id": "building_figures_with_three_dimensional_shapes",
+          "display_name": "Building Figures with 3-Dimensional Shapes"
+        },
+        {
+          "id": "patterns_with_three_dimensional_shapes",
+          "display_name": "Making Patterns with 3-Dimensional Shapes"
+        }
+      ],
+      "rules": [
+        "Shapes can be arranged to form repeating patterns.",
+        "A shape pattern follows a rule based on the order or arrangement of shapes.",
+        "A three-dimensional shape has length, breadth and height.",
+        "Three-dimensional shapes are solid objects that occupy space.",
+        "A cube has six square faces.",
+        "A cuboid has six rectangular faces.",
+        "A cylinder has two circular flat faces and one curved surface.",
+        "A cone has one circular flat face and one curved surface.",
+        "A sphere has one continuous curved surface and no flat faces.",
+        "A face is a flat surface of a three-dimensional shape.",
+        "An edge is where two faces meet.",
+        "A vertex is a corner where edges meet.",
+        "Three-dimensional shapes can be combined to build larger figures.",
+        "Figures can be arranged using different combinations and orientations of three-dimensional shapes.",
+        "Patterns can be formed by repeating or changing the arrangement of three-dimensional shapes."
+      ],
+      "heuristics": [
+        "Look for Repeating Shapes",
+        "Identify the Pattern Rule",
+        "Count Faces, Edges and Vertices",
+        "Match Objects to Solid Shapes",
+        "Visualise the Shape",
+        "Build and Compare Figures",
+        "Look at Different Orientations",
+        "Predict the Next Shape"
+      ],
+      "vocabulary": [
+        "shape",
+        "pattern",
+        "three-dimensional",
+        "3D shape",
+        "cube",
+        "cuboid",
+        "cylinder",
+        "cone",
+        "sphere",
+        "face",
+        "edge",
+        "vertex",
+        "vertices",
+        "curved surface",
+        "flat surface",
+        "solid figure",
+        "arrangement"
+      ],
+      "solution_steps": "1. Identify the shapes or three-dimensional objects shown. 2. Observe their features, including faces, edges, vertices and curved surfaces. 3. For patterns, identify the repeating or changing arrangement. 4. For building figures, examine how the individual solids are positioned and combined. 5. Count or compare the shapes and their features as required. 6. Apply the pattern rule to predict the next arrangement. 7. Check that the answer matches the given pattern or figure."
     }
   }
 }

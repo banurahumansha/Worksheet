@@ -1,43 +1,863 @@
+
 {
   "grade": "Primary 1",
   "subject": "Mathematics",
   "country_standard": "Singapore MOE",
   "topics": {
-    "numbers_to_100": {
-      "display_name": "Numbers up to 100",
-      "rules": [
-        "Numbers must be strictly between 0 and 100.",
-        "Focus on counting, comparing, and ordering numbers.",
-        "Include concepts of tens and ones (place value).",
-        "Addition and subtraction operations must not involve values exceeding 100.",
-        "Word problems must be strictly 1-step."
+    "numbers_to_10": {
+      "display_name": "Numbers to 10",
+      "textbook_chapters": ["Chapter 1: Numbers to 10"],
+      "subtopics": [
+        {
+          "id": "counting_to_10",
+          "display_name": "Counting to 10"
+        },
+        {
+          "id": "comparing_numbers_to_10",
+          "display_name": "Comparing Numbers"
+        }
       ],
-      "heuristics": ["Number Bonds Method", "Act It Out / Draw a Picture"],
-      "vocabulary": ["more than", "fewer than", "greatest", "smallest", "tens", "ones", "number bond", "altogether", "left"],
-      "solution_steps": "1. Identify the parts and the whole using a number bond. 2. Write the simple addition or subtraction sentence. 3. Count up or down to find the answer."
+      "rules": [
+        "Numbers from 0 to 10 represent quantities.",
+        "Each number represents a quantity that is one more than the number before it.",
+        "Counting forwards follows the order 0, 1, 2 and so on up to 10.",
+        "Counting backwards follows the reverse order.",
+        "The number that comes immediately after a given number is one more.",
+        "The number that comes immediately before a given number is one less.",
+        "Numbers can be represented using objects, pictures, fingers and numerals.",
+        "Comparing two numbers tells which number is greater, smaller or whether they are equal.",
+        "A number is greater when it represents a larger quantity.",
+        "The symbols >, < and = can represent greater than, less than and equal to."
+      ],
+      "heuristics": [
+        "Count Objects One by One",
+        "Use Fingers to Count",
+        "Match Objects to Numbers",
+        "Count Forwards and Backwards",
+        "Compare Groups Visually",
+        "Match One Object to One Number",
+        "Use Number Order"
+      ],
+      "vocabulary": [
+        "count",
+        "number",
+        "numeral",
+        "quantity",
+        "more",
+        "less",
+        "greater than",
+        "smaller than",
+        "equal to",
+        "before",
+        "after",
+        "altogether"
+      ],
+      "solution_steps": "1. Look at the objects, pictures or numbers given. 2. Count each object carefully, matching one number to one object. 3. Identify the number represented. 4. When comparing, count or observe the quantities in both groups. 5. Decide which group has more, fewer or the same number of objects. 6. Write or select the correct number or comparison symbol."
+    },
+    "addition": {
+      "display_name": "Addition",
+      "textbook_chapters": ["Chapter 2: Addition"],
+      "subtopics": [
+        {
+          "id": "number_bonds_addition",
+          "display_name": "Number Bonds"
+        },
+        {
+          "id": "addition_stories",
+          "display_name": "Addition Stories"
+        }
+      ],
+      "rules": [
+        "A number bond shows how a whole number can be separated into two or more parts.",
+        "The whole is the total quantity.",
+        "The parts combine to make the whole.",
+        "The same whole can have different number bond combinations.",
+        "Addition combines two or more quantities to find a total.",
+        "The addition symbol is +.",
+        "The equals symbol = shows that both sides have the same value.",
+        "The answer to an addition calculation is called the sum.",
+        "The order of two addends can be changed without changing the sum.",
+        "Objects, pictures and number bonds can represent addition stories."
+      ],
+      "heuristics": [
+        "Use Number Bonds",
+        "Count On",
+        "Use Fingers",
+        "Draw Pictures",
+        "Combine Groups",
+        "Make 5 or 10",
+        "Use Objects as Counters"
+      ],
+      "vocabulary": [
+        "addition",
+        "add",
+        "plus",
+        "sum",
+        "whole",
+        "part",
+        "number bond",
+        "altogether",
+        "total",
+        "addend",
+        "equals",
+        "more"
+      ],
+      "solution_steps": "1. Read the addition story or look at the objects shown. 2. Identify the two or more groups being combined. 3. Use a number bond, picture or objects to represent the parts and whole. 4. Count all the objects or count on from the larger number. 5. Write the addition sentence using the + and = symbols. 6. Check that the sum represents the total number of objects."
+    },
+    "subtraction": {
+      "display_name": "Subtraction",
+      "textbook_chapters": ["Chapter 3: Subtraction"],
+      "subtopics": [
+        {
+          "id": "number_bonds_subtraction",
+          "display_name": "Number Bonds"
+        },
+        {
+          "id": "subtraction_stories",
+          "display_name": "Subtraction Stories"
+        },
+        {
+          "id": "family_of_facts",
+          "display_name": "Family of Facts"
+        }
+      ],
+      "rules": [
+        "Subtraction takes one quantity away from another or finds the difference between two quantities.",
+        "The subtraction symbol is −.",
+        "The answer to a subtraction calculation is called the difference.",
+        "A number bond shows the relationship between the whole and its parts.",
+        "When the whole and one part are known, subtraction can be used to find the missing part.",
+        "A fact family shows related addition and subtraction sentences using the same numbers.",
+        "If 3 + 2 = 5, then 5 − 3 = 2 and 5 − 2 = 3.",
+        "Addition and subtraction are inverse operations.",
+        "Subtraction can be represented using objects, pictures and number bonds.",
+        "Counting backwards can help solve simple subtraction calculations."
+      ],
+      "heuristics": [
+        "Use Number Bonds",
+        "Count Back",
+        "Take Away Objects",
+        "Cross Out Pictures",
+        "Find the Missing Part",
+        "Use a Fact Family",
+        "Compare Two Groups"
+      ],
+      "vocabulary": [
+        "subtraction",
+        "subtract",
+        "take away",
+        "minus",
+        "difference",
+        "remaining",
+        "left",
+        "whole",
+        "part",
+        "number bond",
+        "fact family",
+        "missing number",
+        "fewer"
+      ],
+      "solution_steps": "1. Read the subtraction story and identify the starting quantity. 2. Identify how many objects are taken away or what quantities need to be compared. 3. Use objects, pictures or a number bond to represent the situation. 4. Count backwards or remove the objects. 5. Write the subtraction sentence using the − and = symbols. 6. Check the answer using a related addition fact."
+    },
+    "shapes": {
+      "display_name": "Shapes",
+      "textbook_chapters": ["Chapter 4: Shapes"],
+      "subtopics": [
+        {
+          "id": "common_shapes",
+          "display_name": "Common Shapes"
+        },
+        {
+          "id": "getting_to_know_shapes",
+          "display_name": "Getting to Know the Shapes"
+        },
+        {
+          "id": "grouping_shapes",
+          "display_name": "Grouping Shapes"
+        },
+        {
+          "id": "half_circle_quarter_circle",
+          "display_name": "Half Circle and Quarter Circle"
+        },
+        {
+          "id": "forming_shapes",
+          "display_name": "Forming Shapes"
+        },
+        {
+          "id": "copying_figures",
+          "display_name": "Copying Figures"
+        }
+      ],
+      "rules": [
+        "Common two-dimensional shapes include circles, triangles, squares and rectangles.",
+        "A circle is round and has no straight sides or vertices.",
+        "A triangle has three straight sides and three vertices.",
+        "A square has four equal sides and four vertices.",
+        "A rectangle has four sides and four vertices, with opposite sides equal in length.",
+        "Shapes can be identified by their sides, corners and curved boundaries.",
+        "Shapes can be grouped according to their properties.",
+        "A half circle is one of two equal parts of a circle.",
+        "A quarter circle is one of four equal parts of a circle.",
+        "Two half circles can be combined to form one whole circle.",
+        "Four quarter circles can be combined to form one whole circle.",
+        "Different shapes can be combined to form a new shape or figure.",
+        "A figure can be copied by observing the shapes, their positions and their arrangement."
+      ],
+      "heuristics": [
+        "Look at the Shape's Features",
+        "Count Sides and Vertices",
+        "Compare Shapes",
+        "Group by Similar Properties",
+        "Divide a Circle into Equal Parts",
+        "Combine Smaller Shapes",
+        "Observe and Copy the Arrangement",
+        "Look for Matching Shapes"
+      ],
+      "vocabulary": [
+        "shape",
+        "circle",
+        "triangle",
+        "square",
+        "rectangle",
+        "side",
+        "vertex",
+        "vertices",
+        "corner",
+        "curved",
+        "straight",
+        "half circle",
+        "quarter circle",
+        "equal parts",
+        "group",
+        "figure"
+      ],
+      "solution_steps": "1. Observe the shapes or figures shown. 2. Identify each shape by looking at its sides, corners and curved boundaries. 3. Count the sides and vertices when needed. 4. Group shapes according to the given property. 5. For half circles and quarter circles, identify how the whole circle is divided. 6. For forming or copying figures, observe the number, type and arrangement of shapes. 7. Check that the completed figure matches the required shape or arrangement."
+    },
+    "ordinal_numbers": {
+      "display_name": "Ordinal Numbers",
+      "textbook_chapters": ["Chapter 5: Ordinal Numbers"],
+      "subtopics": [
+        {
+          "id": "naming_positions",
+          "display_name": "Naming Positions"
+        }
+      ],
+      "rules": [
+        "Ordinal numbers describe the position or order of an object or person.",
+        "Ordinal numbers include first, second, third, fourth and so on.",
+        "Ordinal numbers can be written using symbols such as 1st, 2nd, 3rd and 4th.",
+        "The position of an object depends on the direction from which the objects are counted.",
+        "The first position is the starting position in an ordered sequence.",
+        "Ordinal numbers describe position rather than the number of objects in a group."
+      ],
+      "heuristics": [
+        "Identify the Starting Point",
+        "Count Positions in Order",
+        "Follow the Given Direction",
+        "Match Position to Ordinal Number",
+        "Check the First and Last Positions"
+      ],
+      "vocabulary": [
+        "ordinal number",
+        "position",
+        "first",
+        "second",
+        "third",
+        "fourth",
+        "fifth",
+        "last",
+        "before",
+        "after",
+        "between",
+        "in front of",
+        "behind"
+      ],
+      "solution_steps": "1. Observe the objects or people arranged in a row or sequence. 2. Identify the direction from which the positions should be counted. 3. Count the positions in order, starting from the correct end. 4. Identify the position requested. 5. Express the answer using the correct ordinal number or word. 6. Check that the counting direction is correct."
+    },
+    "numbers_to_20": {
+      "display_name": "Numbers to 20",
+      "textbook_chapters": ["Chapter 6: Numbers to 20"],
+      "subtopics": [
+        {
+          "id": "counting_to_20",
+          "display_name": "Counting to 20"
+        },
+        {
+          "id": "comparing_ordering_numbers_to_20",
+          "display_name": "Comparing and Ordering Numbers"
+        }
+      ],
+      "rules": [
+        "Numbers from 0 to 20 represent quantities.",
+        "Counting forwards increases the number by one each time.",
+        "Counting backwards decreases the number by one each time.",
+        "Numbers can be represented using objects, pictures, ten frames and numerals.",
+        "Numbers from 11 to 19 contain one ten and additional ones.",
+        "The number 20 contains two tens and no additional ones.",
+        "Numbers can be compared to identify which is greater, smaller or equal.",
+        "The number with the greater quantity is the larger number.",
+        "Numbers can be arranged in ascending or descending order.",
+        "A number line shows the order and relative positions of numbers."
+      ],
+      "heuristics": [
+        "Count Forwards and Backwards",
+        "Use a Ten Frame",
+        "Group Objects into Tens",
+        "Use a Number Line",
+        "Compare Quantities",
+        "Arrange Numbers in Order",
+        "Count On from 10"
+      ],
+      "vocabulary": [
+        "count",
+        "number",
+        "numeral",
+        "ten",
+        "ones",
+        "quantity",
+        "greater than",
+        "less than",
+        "equal to",
+        "ascending order",
+        "descending order",
+        "number line",
+        "before",
+        "after"
+      ],
+      "solution_steps": "1. Identify the numbers or quantities given. 2. Count the objects or use a ten frame to represent each number. 3. Identify the tens and ones when working with numbers above 10. 4. Compare the numbers by looking at their quantities or positions on a number line. 5. Arrange the numbers in the requested order. 6. Check that the sequence increases or decreases correctly."
+    },
+    "addition_subtraction_methods": {
+      "display_name": "Addition and Subtraction",
+      "textbook_chapters": ["Chapter 7: Addition and Subtraction"],
+      "subtopics": [
+        {
+          "id": "methods_of_addition",
+          "display_name": "Methods of Addition"
+        },
+        {
+          "id": "methods_of_subtraction",
+          "display_name": "Methods of Subtraction"
+        }
+      ],
+      "rules": [
+        "Addition combines quantities to find a total.",
+        "Subtraction takes away a quantity or finds the difference between two quantities.",
+        "Addition can be solved by counting on from the first or larger number.",
+        "Subtraction can be solved by counting backwards from the starting number.",
+        "A number line can show jumps forwards for addition and backwards for subtraction.",
+        "Objects and pictures can be used to represent addition and subtraction.",
+        "A ten frame can help organise and count quantities up to 20.",
+        "Numbers can be broken into smaller parts to make calculations easier.",
+        "Number bonds help identify combinations that make 10.",
+        "Addition and subtraction are inverse operations."
+      ],
+      "heuristics": [
+        "Count On",
+        "Count Back",
+        "Use a Number Line",
+        "Use a Ten Frame",
+        "Make 10",
+        "Break Apart Numbers",
+        "Use Number Bonds",
+        "Draw Pictures"
+      ],
+      "vocabulary": [
+        "addition",
+        "subtraction",
+        "add",
+        "subtract",
+        "plus",
+        "minus",
+        "sum",
+        "difference",
+        "count on",
+        "count back",
+        "number line",
+        "ten frame",
+        "number bond",
+        "make 10"
+      ],
+      "solution_steps": "1. Identify whether the calculation requires addition or subtraction. 2. Choose a suitable method such as counting on, counting back, using a number line or using a ten frame. 3. Represent the numbers clearly. 4. Complete the calculation by counting or using number bonds. 5. Write the number sentence. 6. Check the answer using the inverse operation or by recounting."
+    },
+    "picture_graphs": {
+      "display_name": "Picture Graphs",
+      "textbook_chapters": ["Chapter 8: Picture Graphs"],
+      "subtopics": [
+        {
+          "id": "making_reading_picture_graphs",
+          "display_name": "Making and Reading Picture Graphs"
+        }
+      ],
+      "rules": [
+        "A picture graph represents information using pictures or symbols.",
+        "A title tells what information the graph represents.",
+        "Pictures or symbols represent the objects or information being counted.",
+        "Each picture may represent one object or quantity, depending on the graph.",
+        "The key explains what each picture or symbol represents when a key is provided.",
+        "Categories organise the information into groups.",
+        "A picture graph can be used to compare the quantities in different categories.",
+        "The total number of objects can be found by counting all the represented quantities.",
+        "The difference between two categories can be found by subtracting their quantities.",
+        "A picture graph can be created by sorting and counting information before drawing the symbols."
+      ],
+      "heuristics": [
+        "Read the Title",
+        "Check the Key",
+        "Count the Pictures",
+        "Sort Information into Categories",
+        "Compare Groups",
+        "Find the Total",
+        "Draw One Symbol at a Time"
+      ],
+      "vocabulary": [
+        "picture graph",
+        "pictograph",
+        "title",
+        "picture",
+        "symbol",
+        "key",
+        "category",
+        "data",
+        "quantity",
+        "total",
+        "more",
+        "fewer",
+        "difference"
+      ],
+      "solution_steps": "1. Read the title to understand what the picture graph shows. 2. Identify the categories and check the key if one is provided. 3. Count the pictures or symbols in each category. 4. Work out the quantity represented by each category. 5. Compare the categories or calculate the total as required. 6. When making a graph, sort and count the information before drawing the correct number of symbols. 7. Check that the graph or answer represents the information accurately."
+    },
+    "numbers_to_100": {
+      "display_name": "Numbers to 100",
+      "textbook_chapters": ["Chapter 9: Numbers to 100"],
+      "subtopics": [
+        {
+          "id": "counting_to_100",
+          "display_name": "Counting to 100"
+        },
+        {
+          "id": "number_patterns_to_100",
+          "display_name": "Number Patterns"
+        },
+        {
+          "id": "comparing_ordering_numbers_to_100",
+          "display_name": "Comparing and Ordering Numbers"
+        }
+      ],
+      "rules": [
+        "Numbers from 0 to 100 represent quantities.",
+        "A two-digit number consists of tens and ones.",
+        "The value of a digit depends on its position.",
+        "Ten ones make one ten.",
+        "Numbers can be counted forwards and backwards in ones or equal steps.",
+        "A number chart can show counting patterns and number relationships.",
+        "Number patterns follow a rule such as adding or subtracting a fixed number.",
+        "Numbers can be compared by looking at the tens digit first.",
+        "If two numbers have the same tens digit, compare their ones digits.",
+        "Numbers can be arranged in ascending order from smallest to greatest or descending order from greatest to smallest.",
+        "The number line shows the relative positions and order of numbers."
+      ],
+      "heuristics": [
+        "Use a Number Chart",
+        "Count in Tens and Ones",
+        "Use Place Value",
+        "Look for Patterns",
+        "Find the Pattern Rule",
+        "Compare Digit by Digit",
+        "Use a Number Line",
+        "Arrange Numbers in Order"
+      ],
+      "vocabulary": [
+        "tens",
+        "ones",
+        "digit",
+        "place value",
+        "number chart",
+        "number line",
+        "counting",
+        "number pattern",
+        "ascending order",
+        "descending order",
+        "greater than",
+        "less than",
+        "greatest",
+        "smallest"
+      ],
+      "solution_steps": "1. Identify the numbers or sequence given. 2. Use a number chart or place value representation to understand the numbers. 3. For counting, follow the required direction and counting step. 4. For patterns, compare consecutive numbers to identify the rule. 5. For comparing numbers, compare the tens digit first, followed by the ones digit. 6. Arrange the numbers in the requested order. 7. Check that the pattern or ordering is correct."
+    },
+    "addition_subtraction_within_100": {
+      "display_name": "Addition and Subtraction Within 100",
+      "textbook_chapters": ["Chapter 10: Addition and Subtraction Within 100"],
+      "subtopics": [
+        {
+          "id": "addition_without_renaming",
+          "display_name": "Addition Without Renaming"
+        },
+        {
+          "id": "addition_with_renaming",
+          "display_name": "Addition With Renaming"
+        },
+        {
+          "id": "addition_three_numbers",
+          "display_name": "Addition of Three Numbers"
+        },
+        {
+          "id": "subtraction_without_renaming",
+          "display_name": "Subtraction Without Renaming"
+        },
+        {
+          "id": "subtraction_with_renaming",
+          "display_name": "Subtraction With Renaming"
+        },
+        {
+          "id": "addition_subtraction_word_problems",
+          "display_name": "Word Problems"
+        }
+      ],
+      "rules": [
+        "Addition combines two or more numbers to find their sum.",
+        "Subtraction finds the difference or the quantity remaining.",
+        "When adding vertically, align the tens and ones digits correctly.",
+        "Addition without renaming does not require exchanging ten ones for one ten.",
+        "Addition with renaming is required when the ones column totals 10 or more.",
+        "Ten ones can be exchanged for one ten.",
+        "When subtracting vertically, align the tens and ones digits correctly.",
+        "Subtraction without renaming does not require exchanging from the tens place.",
+        "Subtraction with renaming is required when there are not enough ones to subtract.",
+        "One ten can be exchanged for ten ones.",
+        "Three numbers can be added by adding two numbers first and then adding the third.",
+        "Addition can be checked using subtraction.",
+        "Subtraction can be checked using addition.",
+        "Word problems may require identifying the total, the remaining quantity or the difference."
+      ],
+      "heuristics": [
+        "Use Place Value",
+        "Align Tens and Ones",
+        "Regroup When Necessary",
+        "Make 10",
+        "Break Apart Numbers",
+        "Draw a Bar Model",
+        "Identify the Whole and Parts",
+        "Estimate and Check",
+        "Use the Inverse Operation"
+      ],
+      "vocabulary": [
+        "addition",
+        "subtraction",
+        "sum",
+        "difference",
+        "tens",
+        "ones",
+        "renaming",
+        "regrouping",
+        "exchange",
+        "carry",
+        "borrow",
+        "altogether",
+        "remaining",
+        "total",
+        "how many more",
+        "how many fewer"
+      ],
+      "solution_steps": "1. Read the question and identify the numbers involved. 2. Decide whether addition or subtraction is required. 3. Align the tens and ones digits when using vertical calculations. 4. Calculate the ones first and rename when necessary. 5. Complete the tens calculation. 6. For three-number addition, add two numbers first and then add the remaining number. 7. For word problems, use a bar model to represent the quantities. 8. Check the answer using the inverse operation or estimation."
+    },
+    "length": {
+      "display_name": "Length",
+      "textbook_chapters": ["Chapter 11: Length"],
+      "subtopics": [
+        {
+          "id": "measuring_length_centimetres",
+          "display_name": "Measuring Length in Centimetres"
+        },
+        {
+          "id": "comparing_ordering_length",
+          "display_name": "Comparing and Ordering Length"
+        },
+        {
+          "id": "curves_and_straight_lines",
+          "display_name": "Curves and Straight Lines"
+        }
+      ],
+      "rules": [
+        "Length measures how long or how tall an object is.",
+        "The centimetre is a unit used to measure length.",
+        "The abbreviation for centimetre is cm.",
+        "A ruler can be used to measure length in centimetres.",
+        "When measuring an object, place the zero mark at the starting end.",
+        "The measurement is read at the other end of the object.",
+        "Lengths can be compared to identify which is longer or shorter.",
+        "Lengths can be arranged from shortest to longest or longest to shortest.",
+        "A straight line does not bend or curve.",
+        "A curved line bends and changes direction.",
+        "A line can be identified as straight or curved by observing its shape."
+      ],
+      "heuristics": [
+        "Use a Ruler",
+        "Start at Zero",
+        "Compare Measurements",
+        "Arrange from Shortest to Longest",
+        "Observe the Line Shape",
+        "Trace the Line",
+        "Estimate and Check"
+      ],
+      "vocabulary": [
+        "length",
+        "centimetre",
+        "cm",
+        "measure",
+        "ruler",
+        "longer",
+        "shorter",
+        "taller",
+        "shortest",
+        "longest",
+        "straight line",
+        "curved line",
+        "bend"
+      ],
+      "solution_steps": "1. Identify the object or line to be measured or compared. 2. For measurement, place the zero mark of the ruler at the starting point. 3. Read the measurement at the other end in centimetres. 4. For comparison, compare the measurements to identify the longer or shorter object. 5. For lines, observe whether the line bends or remains straight. 6. State the answer using the correct unit or line description."
+    },
+    "multiplication": {
+      "display_name": "Multiplication",
+      "textbook_chapters": ["Chapter 12: Multiplication"],
+      "subtopics": [
+        {
+          "id": "getting_ready_to_multiply",
+          "display_name": "Getting Ready to Multiply"
+        },
+        {
+          "id": "adding_equal_groups",
+          "display_name": "Adding Equal Groups"
+        },
+        {
+          "id": "multiplication_stories",
+          "display_name": "Multiplication Stories"
+        },
+        {
+          "id": "multiplication_word_problems",
+          "display_name": "Solving Multiplication Word Problems"
+        }
+      ],
+      "rules": [
+        "Multiplication is used to find the total of equal groups.",
+        "Equal groups contain the same number of objects.",
+        "Repeated addition can represent multiplication.",
+        "The multiplication symbol is ×.",
+        "The answer to a multiplication calculation is called the product.",
+        "An array arranges objects into equal rows and columns.",
+        "Skip counting can help find the total in equal groups.",
+        "The order of the factors can be changed without changing the product.",
+        "A multiplication story describes a situation involving equal groups.",
+        "A multiplication word problem can be solved by identifying the number of groups and the number in each group."
+      ],
+      "heuristics": [
+        "Draw Equal Groups",
+        "Use Repeated Addition",
+        "Use an Array",
+        "Skip Count",
+        "Draw a Picture",
+        "Identify the Number of Groups",
+        "Count the Objects in Each Group",
+        "Use a Bar Model"
+      ],
+      "vocabulary": [
+        "multiplication",
+        "multiply",
+        "times",
+        "product",
+        "equal groups",
+        "repeated addition",
+        "array",
+        "rows",
+        "columns",
+        "each",
+        "groups of",
+        "altogether",
+        "total"
+      ],
+      "solution_steps": "1. Read the question and identify the equal groups. 2. Find the number of groups and the number of objects in each group. 3. Represent the groups using objects, drawings or an array. 4. Write a repeated addition sentence or multiplication sentence. 5. Calculate the total by skip counting or using repeated addition. 6. Check that the product represents all the objects. 7. Write the answer clearly."
+    },
+    "division": {
+      "display_name": "Division",
+      "textbook_chapters": ["Chapter 13: Division"],
+      "subtopics": [
+        {
+          "id": "equal_sharing",
+          "display_name": "Equal Sharing"
+        },
+        {
+          "id": "equal_grouping",
+          "display_name": "Equal Grouping"
+        },
+        {
+          "id": "division_stories",
+          "display_name": "Division Stories"
+        },
+        {
+          "id": "division_word_problems",
+          "display_name": "Solving Division Word Problems"
+        }
+      ],
+      "rules": [
+        "Division is used to share a quantity equally or form equal groups.",
+        "Equal sharing means distributing a total quantity equally among a given number of groups.",
+        "Equal grouping means finding how many groups of a given size can be made.",
+        "The division symbol is ÷.",
+        "Division can be represented using objects, pictures and drawings.",
+        "When sharing equally, each group must contain the same number of objects.",
+        "When grouping equally, each group must have the required number of objects.",
+        "Division is the inverse operation of multiplication.",
+        "A related multiplication fact can help check a division answer.",
+        "A division word problem can be solved by identifying the total and the number or size of groups."
+      ],
+      "heuristics": [
+        "Share Objects One by One",
+        "Draw Equal Groups",
+        "Use Counters",
+        "Make Groups of the Required Size",
+        "Draw a Picture",
+        "Use Related Multiplication Facts",
+        "Check by Multiplication"
+      ],
+      "vocabulary": [
+        "division",
+        "divide",
+        "share equally",
+        "equal sharing",
+        "equal grouping",
+        "groups",
+        "each",
+        "altogether",
+        "total",
+        "division sentence",
+        "quotient",
+        "left over"
+      ],
+      "solution_steps": "1. Read the division story and identify the total quantity. 2. Determine whether the question involves equal sharing or equal grouping. 3. Represent the objects using counters, drawings or equal groups. 4. Distribute the objects equally or make groups of the required size. 5. Count the objects in each group or the number of groups formed. 6. Write the division sentence. 7. Check the answer using a related multiplication fact."
+    },
+    "time": {
+      "display_name": "Time",
+      "textbook_chapters": ["Chapter 14: Time"],
+      "subtopics": [
+        {
+          "id": "telling_time_5_minutes",
+          "display_name": "Telling Time to 5 Minutes"
+        },
+        {
+          "id": "telling_time_am_pm",
+          "display_name": "Telling Time Using am and pm"
+        },
+        {
+          "id": "duration_one_hour_half_hour",
+          "display_name": "Duration of One Hour and Half an Hour"
+        }
+      ],
+      "rules": [
+        "A clock is used to tell the time.",
+        "The shorter hand on an analogue clock shows the hour.",
+        "The longer hand on an analogue clock shows the minutes.",
+        "Each number on a standard analogue clock represents five minutes when counting with the minute hand.",
+        "One complete turn of the minute hand represents 60 minutes or one hour.",
+        "The hour hand moves from one number to the next in one hour.",
+        "am is used for times from midnight to before noon.",
+        "pm is used for times from noon to before midnight.",
+        "One hour is equal to 60 minutes.",
+        "Half an hour is equal to 30 minutes.",
+        "The duration of an activity is the amount of time it takes.",
+        "A timeline can help show the start time, end time and duration of an activity."
+      ],
+      "heuristics": [
+        "Read the Hour Hand First",
+        "Count Minutes in Fives",
+        "Observe the Minute Hand",
+        "Identify am or pm",
+        "Use a Clock Face",
+        "Use a Timeline",
+        "Count Forwards in 30-Minute or 60-Minute Intervals"
+      ],
+      "vocabulary": [
+        "time",
+        "clock",
+        "analogue clock",
+        "hour hand",
+        "minute hand",
+        "hour",
+        "minute",
+        "am",
+        "pm",
+        "midnight",
+        "noon",
+        "half an hour",
+        "duration",
+        "start time",
+        "end time"
+      ],
+      "solution_steps": "1. Observe the analogue clock and identify the hour hand and minute hand. 2. Read the hour first, then count the minutes in groups of five. 3. Decide whether the time is in the morning or afternoon/evening and use am or pm correctly. 4. For duration questions, identify the start and end times. 5. Use a clock face or timeline to count the elapsed time. 6. Remember that 30 minutes is half an hour and 60 minutes is one hour. 7. Check that the final time and duration are correct."
     },
     "money": {
-      "display_name": "Money (Cents and Dollars separately)",
-      "rules": [
-        "Values must be strictly within $100 or 100¢.",
-        "Do NOT mix dollars and cents in a single calculation (no decimals like $1.20).",
-        "Keep dollar problems entirely in whole dollars, and cent problems entirely in whole cents.",
-        "Include counting coins (10¢, 20¢, 50¢, $1) and notes ($2, $5, $10, $50)."
+      "display_name": "Money",
+      "textbook_chapters": ["Chapter 15: Money"],
+      "subtopics": [
+        {
+          "id": "counting_coins_notes",
+          "display_name": "Counting Coins and Notes"
+        },
+        {
+          "id": "exchanging_money",
+          "display_name": "Exchanging Money"
+        },
+        {
+          "id": "comparing_amounts_money",
+          "display_name": "Comparing Amounts of Money"
+        },
+        {
+          "id": "adding_subtracting_money",
+          "display_name": "Adding and Subtracting Money"
+        }
       ],
-      "heuristics": ["Skip Counting Method", "Simple Exchange Model"],
-      "vocabulary": ["buy", "cost", "pay", "cents (¢)", "dollars ($)", "change"],
-      "solution_steps": "1. Separate and group matching coins or notes. 2. Skip count the values from largest to smallest. 3. Add or subtract to find the total value or remaining change."
-    },
-    "geometry_and_patterns": {
-      "display_name": "Basic Shapes and Patterns",
       "rules": [
-        "Shapes are strictly limited to 2D shapes: rectangles, squares, circles, and triangles.",
-        "Include identifying and classifying shapes by size, color, or shape.",
-        "Patterns must be simple repeating sequences based on one or two attributes (e.g., shape, size, color)."
+        "Money is used to pay for goods and services.",
+        "Singapore money is expressed in dollars and cents.",
+        "The symbol for dollars is $.",
+        "The symbol for cents is c.",
+        "Coins and notes have different values.",
+        "The total value of a group of coins or notes is found by adding their values.",
+        "Different combinations of coins and notes can represent the same amount of money.",
+        "Exchanging money means replacing an amount with an equivalent combination of coins or notes.",
+        "Money amounts can be compared to identify which is greater or smaller.",
+        "When adding money, add the values of all the amounts.",
+        "When subtracting money, find the difference between the amounts.",
+        "The amount of change is found by subtracting the cost from the amount paid.",
+        "Money calculations should use the correct dollar and cent notation."
       ],
-      "heuristics": ["Visual Matching", "Look for Patterns"],
-      "vocabulary": ["rectangle", "square", "circle", "triangle", "pattern", "repeat", "next shape"],
-      "solution_steps": "1. Identify the core repeating block of the pattern. 2. Trace the attributes changing between shapes. 3. Predict the next shape in the sequence."
+      "heuristics": [
+        "Identify Coin and Note Values",
+        "Count Coins Systematically",
+        "Group Similar Coins",
+        "Make the Same Amount in Different Ways",
+        "Compare Money Amounts",
+        "Draw a Bar Model",
+        "Add to Find the Total",
+        "Subtract to Find the Difference"
+      ],
+      "vocabulary": [
+        "money",
+        "coin",
+        "note",
+        "dollar",
+        "cent",
+        "value",
+        "amount",
+        "exchange",
+        "equivalent",
+        "total",
+        "cost",
+        "price",
+        "paid",
+        "change",
+        "more",
+        "less"
+      ],
+      "solution_steps": "1. Identify the coins, notes or money amounts shown. 2. Determine the value of each coin or note. 3. Add the values to find the total amount. 4. For exchange questions, find another combination with the same total value. 5. For comparison questions, compare the total amounts. 6. For addition or subtraction, choose the correct operation and calculate. 7. Check the final amount and write it using the correct money notation."
     }
   }
 }

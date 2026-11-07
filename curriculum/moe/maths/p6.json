@@ -1,53 +1,596 @@
+
 {
   "grade": "Primary 6",
   "subject": "Mathematics",
   "country_standard": "Singapore MOE",
   "topics": {
-    "algebra": {
-      "display_name": "Algebra (Introduction)",
-      "rules": [
-        "Use a single letter variable (e.g., x, y, m, n) to represent an unknown quantity.",
-        "Include writing algebraic expressions for simple 1-step or 2-step situations (e.g., 3x + 5, (y-2)/4).",
-        "Include evaluation of algebraic expressions by substituting whole number values for the variable.",
-        "Do NOT include quadratic equations, simultaneous equations, or negative algebraic values (Secondary school standard)."
+    "fractions": {
+      "display_name": "Fractions",
+      "textbook_chapters": ["Chapter 1"],
+      "subtopics": [
+        {
+          "id": "fraction_recall",
+          "display_name": "Recalling Fraction Concepts"
+        },
+        {
+          "id": "dividing_fraction_by_whole_number",
+          "display_name": "Dividing a Fraction by a Whole Number"
+        },
+        {
+          "id": "dividing_whole_number_by_fraction",
+          "display_name": "Dividing a Whole Number by a Fraction"
+        },
+        {
+          "id": "dividing_fraction_by_fraction",
+          "display_name": "Dividing a Fraction by a Fraction"
+        },
+        {
+          "id": "fraction_division_word_problems",
+          "display_name": "Word Problems Involving Division of Fractions"
+        }
       ],
-      "heuristics": ["Algebraic Substitution Method", "Simplifying Expressions"],
-      "vocabulary": ["algebraic expression", "in terms of", "simplify", "substitute", "value of the expression"],
-      "solution_steps": "1. Set up the expression using the given variable letter. 2. Substitute the given numeric value into the variable slot. 3. Execute basic order of operations (BODMAS) to calculate the final scalar value."
+      "rules": [
+        "Recall the meaning of fractions, including numerators and denominators.",
+        "Understand division involving fractions and whole numbers.",
+        "To divide a fraction by a whole number, multiply the fraction by the reciprocal of the whole number.",
+        "To divide a whole number by a fraction, multiply the whole number by the reciprocal of the fraction.",
+        "To divide one fraction by another, multiply the first fraction by the reciprocal of the second fraction.",
+        "Convert mixed numbers to improper fractions when required.",
+        "Simplify answers to their lowest terms.",
+        "Solve word problems involving division of fractions.",
+        "Check that the final answer is reasonable in the context of the question."
+      ],
+      "heuristics": [
+        "Use the Reciprocal",
+        "Keep, Change, Flip",
+        "Convert Mixed Numbers to Improper Fractions",
+        "Draw Fraction Bar Models",
+        "Identify the Number of Groups",
+        "Work Backwards",
+        "Check by Multiplication"
+      ],
+      "vocabulary": [
+        "fraction",
+        "numerator",
+        "denominator",
+        "proper fraction",
+        "improper fraction",
+        "mixed number",
+        "reciprocal",
+        "division",
+        "quotient",
+        "simplest form",
+        "equal parts",
+        "fraction of a quantity",
+        "how many groups"
+      ],
+      "solution_steps": [
+        "Read the question and identify the fractions and whole numbers involved.",
+        "Determine which quantity is being divided and which quantity is the divisor.",
+        "Convert mixed numbers into improper fractions where necessary.",
+        "Change the division operation into multiplication by the reciprocal of the divisor.",
+        "Multiply the numerators and denominators.",
+        "Simplify the resulting fraction.",
+        "For word problems, identify what the quotient represents.",
+        "Write the final answer with the appropriate unit or explanation.",
+        "Check the answer by multiplying the quotient by the divisor where appropriate."
+      ]
     },
-    "speed": {
-      "display_name": "Speed",
-      "rules": [
-        "Concepts strictly limited to: Speed, Distance, and Time.",
-        "Units used: km/h, m/min, m/s.",
-        "Include calculating average speed for a journey with multiple parts (Total Distance / Total Time).",
-        "Word problems can involve objects moving towards each other (closing speed) or moving away from each other."
+    "ratio": {
+      "display_name": "Ratio",
+      "textbook_chapters": ["Chapter 2"],
+      "subtopics": [
+        {
+          "id": "understanding_ratio",
+          "display_name": "Understanding and Writing Ratios"
+        },
+        {
+          "id": "equivalent_ratios",
+          "display_name": "Understanding Equivalent Ratios"
+        },
+        {
+          "id": "finding_equivalent_ratios",
+          "display_name": "Finding Equivalent Ratios"
+        },
+        {
+          "id": "finding_new_ratios",
+          "display_name": "Finding New Ratios"
+        },
+        {
+          "id": "fraction_and_ratio",
+          "display_name": "Understanding the Relationship Between Fractions and Ratios"
+        },
+        {
+          "id": "ratio_word_problems",
+          "display_name": "Word Problems Involving Ratios"
+        }
       ],
-      "heuristics": ["Speed-Distance-Time Triangle Model", "Journey Timeline Diagram"],
-      "vocabulary": ["speed", "average speed", "distance", "time taken", "meeting point", "stationary"],
-      "solution_steps": "1. Identify and list the given components for each part of the journey. 2. Calculate the missing total distance and total time taken explicitly. 3. Apply the average speed formula (Total Distance divided by Total Time)."
+      "rules": [
+        "Understand a ratio as a comparison of two or more quantities of the same kind.",
+        "Write ratios in the correct order according to the quantities being compared.",
+        "Express ratios in their simplest form by dividing all terms by their common factor.",
+        "Equivalent ratios are obtained by multiplying or dividing every term by the same non-zero number.",
+        "Find equivalent ratios using multiplication or division.",
+        "Find new ratios when quantities are changed according to the information given.",
+        "Understand the relationship between a ratio and the corresponding fraction of a whole.",
+        "When a whole is divided according to a ratio, add the ratio parts to determine the total number of parts.",
+        "Solve word problems involving ratios.",
+        "Keep the order of quantities consistent throughout the calculation."
+      ],
+      "heuristics": [
+        "Simplify the Ratio",
+        "Find the Total Number of Parts",
+        "Use Equivalent Ratios",
+        "Multiply or Divide Every Term",
+        "Draw a Ratio Bar Model",
+        "Find One Part",
+        "Compare Before and After",
+        "Check the Ratio Order"
+      ],
+      "vocabulary": [
+        "ratio",
+        "equivalent ratio",
+        "simplest form",
+        "ratio parts",
+        "term",
+        "quantity",
+        "compare",
+        "fraction",
+        "whole",
+        "total",
+        "common factor",
+        "before",
+        "after",
+        "increase",
+        "decrease"
+      ],
+      "solution_steps": [
+        "Identify the quantities being compared.",
+        "Write the ratio in the correct order.",
+        "Simplify the ratio if required.",
+        "For equivalent ratios, multiply or divide every term by the same number.",
+        "For new-ratio questions, identify how the quantities have changed.",
+        "For fraction-and-ratio questions, identify the total number of ratio parts.",
+        "For word problems, draw a ratio bar model to represent the quantities.",
+        "Find the value of one part if the total or another quantity is given.",
+        "Calculate the required quantity using the ratio parts.",
+        "Check that the final quantities maintain the required ratio."
+      ]
+    },
+    "percentages": {
+      "display_name": "Percentage",
+      "textbook_chapters": ["Chapter 3"],
+      "subtopics": [
+        {
+          "id": "percentage_recall",
+          "display_name": "Recalling Percentage Concepts"
+        },
+        {
+          "id": "finding_whole_given_part_percentage",
+          "display_name": "Finding the Whole Given a Part and the Percentage"
+        },
+        {
+          "id": "percentage_increase_decrease",
+          "display_name": "Calculating Percentage Increase and Percentage Decrease"
+        },
+        {
+          "id": "percentage_word_problems",
+          "display_name": "More Word Problems Involving Percentages"
+        }
+      ],
+      "rules": [
+        "Recall that per cent means out of one hundred.",
+        "Convert between fractions, decimals and percentages where appropriate.",
+        "Find a percentage of a given whole quantity.",
+        "Find the whole quantity when a part and its percentage are given.",
+        "To find the whole, divide the given part by the percentage expressed as a fraction or decimal.",
+        "Calculate percentage increase by comparing the increase with the original value.",
+        "Calculate percentage decrease by comparing the decrease with the original value.",
+        "Use the original value as the reference when calculating percentage change.",
+        "Distinguish between the amount of increase or decrease and the percentage change.",
+        "Solve word problems involving percentages."
+      ],
+      "heuristics": [
+        "Percentage Bar Model",
+        "Identify the Whole",
+        "Find 1 Percent",
+        "Work Backwards",
+        "Compare with the Original Value",
+        "Calculate the Difference First",
+        "Use Fractions or Decimals",
+        "Check the Percentage Change"
+      ],
+      "vocabulary": [
+        "percentage",
+        "per cent",
+        "whole",
+        "part",
+        "original value",
+        "new value",
+        "increase",
+        "decrease",
+        "difference",
+        "percentage increase",
+        "percentage decrease",
+        "fraction",
+        "decimal",
+        "equivalent"
+      ],
+      "solution_steps": [
+        "Read the question and identify the original whole, the given part and the percentage.",
+        "Determine whether the question asks for a percentage, a part or the whole.",
+        "For finding the whole, express the percentage as a fraction or decimal.",
+        "Divide the given part by the percentage expressed as a fraction or decimal.",
+        "For percentage increase or decrease, calculate the difference between the original and new values.",
+        "Divide the difference by the original value.",
+        "Multiply by 100 to express the change as a percentage.",
+        "For word problems, identify the quantities and determine which value is the original whole.",
+        "Write the answer clearly and check that the percentage change is based on the correct original value."
+      ]
+    },
+    "angles_in_geometrical_figures": {
+      "display_name": "Angles in Geometrical Figures",
+      "textbook_chapters": ["Chapter 4"],
+      "subtopics": [
+        {
+          "id": "geometrical_angles_recall",
+          "display_name": "Recalling Angle Concepts and Properties"
+        },
+        {
+          "id": "finding_unknown_angles_geometrical_figures",
+          "display_name": "Finding Unknown Angles in Geometrical Figures"
+        }
+      ],
+      "rules": [
+        "Recall basic angle properties and angle relationships.",
+        "Angles on a straight line add up to 180 degrees.",
+        "Angles around a point add up to 360 degrees.",
+        "Vertically opposite angles are equal.",
+        "Angles in a triangle add up to 180 degrees.",
+        "Use the relevant angle properties to find unknown angles in geometrical figures.",
+        "Identify the geometric shapes and angle relationships shown in a diagram.",
+        "Use known angle properties in a logical sequence when several unknown angles are involved.",
+        "Do not assume that angles are equal based only on the appearance of a diagram."
+      ],
+      "heuristics": [
+        "Mark Known Angles",
+        "Identify the Geometrical Figure",
+        "Use Straight-Line Angles",
+        "Use Angles Around a Point",
+        "Use Vertically Opposite Angles",
+        "Use Triangle Angle Sum",
+        "Work Step by Step",
+        "Check the Angle Total"
+      ],
+      "vocabulary": [
+        "angle",
+        "degrees",
+        "straight line",
+        "vertically opposite angles",
+        "angles around a point",
+        "triangle",
+        "geometrical figure",
+        "unknown angle",
+        "interior angle",
+        "adjacent angles",
+        "equal angles",
+        "angle property"
+      ],
+      "solution_steps": [
+        "Examine the diagram and identify the geometrical figures.",
+        "Mark all the given angles and identify the unknown angle.",
+        "Look for straight lines, intersecting lines, triangles and angles around a point.",
+        "Select the relevant angle property.",
+        "Write an equation using the known angle values.",
+        "Calculate the unknown angle.",
+        "If multiple unknown angles are present, solve them one at a time.",
+        "Check that the calculated angles satisfy the relevant geometrical properties.",
+        "State the final answer in degrees."
+      ]
     },
     "circles": {
-      "display_name": "Circles (Area and Circumference)",
-      "rules": [
-        "Formulas required: Circumference = 2 * pi * r (or pi * d), Area = pi * r * r.",
-        "The value of Pi (π) must be strictly designated in the question as either 22/7, 3.14, or leaving the answer 'in terms of pi'.",
-        "Limit composite shapes to combinations of squares, rectangles, triangles, quadrants, and semicircles."
+      "display_name": "Circles",
+      "textbook_chapters": ["Chapter 5"],
+      "subtopics": [
+        {
+          "id": "circle_recall",
+          "display_name": "Recalling Circle Concepts"
+        },
+        {
+          "id": "parts_of_a_circle",
+          "display_name": "Identifying Parts of a Circle"
+        },
+        {
+          "id": "circumference_of_circle",
+          "display_name": "Finding the Circumference of a Circle"
+        },
+        {
+          "id": "perimeter_semicircle_quarter_circle",
+          "display_name": "Finding the Perimeter of a Semicircle and a Quarter Circle"
+        },
+        {
+          "id": "area_of_circle",
+          "display_name": "Finding the Area of a Circle"
+        },
+        {
+          "id": "area_semicircle_quarter_circle",
+          "display_name": "Finding the Area of a Semicircle and a Quarter Circle"
+        },
+        {
+          "id": "area_perimeter_composite_figures",
+          "display_name": "Finding the Area and Perimeter of Composite Figures"
+        }
       ],
-      "heuristics": ["Cut-and-Paste Shaded Area Method", "Formula Decoupling Strategy"],
-      "vocabulary": ["radius", "diameter", "circumference", "perimeter of shaded figure", "area of shaded region", "semicircle", "quadrant", "pi"],
-      "solution_steps": "1. Identify the radii and diameters of the circular parts from the given boundaries. 2. Calculate the perimeter or area of the individual standard parts using the requested Pi value. 3. Add or subtract areas/perimeters to isolate the specific shaded target region."
+      "rules": [
+        "Recognise the parts of a circle, including its centre, radius, diameter and circumference.",
+        "The diameter is twice the radius.",
+        "The radius is half the diameter.",
+        "The circumference of a circle is calculated using pi multiplied by the diameter, or 2 multiplied by pi and the radius.",
+        "The area of a circle is calculated using pi multiplied by the square of the radius.",
+        "Use the value of pi specified in the question or the expected working method.",
+        "A semicircle is half of a circle.",
+        "A quarter circle is one quarter of a circle.",
+        "The perimeter of a semicircle or quarter circle includes both the curved part and the relevant straight sides.",
+        "Find the area of a semicircle by taking half the area of a circle.",
+        "Find the area of a quarter circle by taking one quarter of the area of a circle.",
+        "For composite figures, divide the shape into familiar parts and calculate the required areas or perimeters.",
+        "Do not confuse the perimeter of a shape with its area.",
+        "Use square units for area and linear units for circumference and perimeter."
+      ],
+      "heuristics": [
+        "Identify Radius and Diameter",
+        "Find the Radius First",
+        "Use the Circle Formula",
+        "Split into Half or Quarter",
+        "Separate Curved and Straight Edges",
+        "Break Composite Figures into Parts",
+        "Add or Subtract Areas",
+        "Trace the Outer Boundary",
+        "Check Units"
+      ],
+      "vocabulary": [
+        "circle",
+        "centre",
+        "radius",
+        "diameter",
+        "circumference",
+        "area",
+        "semicircle",
+        "quarter circle",
+        "curved edge",
+        "straight edge",
+        "perimeter",
+        "composite figure",
+        "pi",
+        "square units",
+        "square centimetres",
+        "square metres"
+      ],
+      "solution_steps": [
+        "Identify the circle or circular part of the figure.",
+        "Determine whether the radius or diameter is given.",
+        "Convert between radius and diameter when necessary.",
+        "For circumference, use the appropriate circumference relationship.",
+        "For area, use the radius and the area relationship.",
+        "For a semicircle or quarter circle, calculate the required fraction of the full circle's circumference or area.",
+        "For perimeter questions, identify all the outer curved and straight edges that must be included.",
+        "For composite figures, divide the diagram into familiar shapes.",
+        "Add or subtract the required areas or perimeter lengths.",
+        "Use the correct units and check that no required outer boundary has been omitted."
+      ]
     },
-    "pie_charts": {
-      "display_name": "Pie Charts",
-      "rules": [
-        "Reading and interpreting data from pie charts.",
-        "Express data points as fractions, percentages, or exact numerical values relative to the whole chart.",
-        "Word problems require cross-referencing information to find missing quantities or totals (e.g., if the 25% quadrant represents 10 apples, find the total fruits)."
+    "volume_of_cube_and_cuboid": {
+      "display_name": "Volume of Cube and Cuboid",
+      "textbook_chapters": ["Chapter 6"],
+      "subtopics": [
+        {
+          "id": "volume_cube_cuboid_recall",
+          "display_name": "Recalling Volume Concepts of Cubes and Cuboids"
+        },
+        {
+          "id": "finding_side_cube_cuboid",
+          "display_name": "Finding the Side of a Cube or Cuboid"
+        },
+        {
+          "id": "finding_area_one_face_cube_cuboid",
+          "display_name": "Finding the Area of One Face of a Cube or Cuboid"
+        },
+        {
+          "id": "volume_cube_cuboid_word_problems",
+          "display_name": "Word Problems Involving the Volume of Cubes and Cuboids"
+        }
       ],
-      "heuristics": ["Fractional/Percentage Proportional Mapping"],
-      "vocabulary": ["pie chart", "fraction of the total", "percentage", "angle (conceptually as a fraction of a circle, e.g., 90 degrees is 1/4)"],
-      "solution_steps": "1. Identify the value or relationship of a known sector of the pie chart. 2. Set up a unitary method equation (e.g., 20% = 40 items, so 1% = 2 items). 3. Calculate the value of the missing or total sectors requested."
+      "rules": [
+        "Understand volume as the space occupied by a solid.",
+        "The volume of a cube is calculated by multiplying its side length by itself three times.",
+        "The volume of a cuboid is calculated by multiplying its length, width and height.",
+        "All dimensions must use compatible units.",
+        "For a cube, all edges have equal lengths.",
+        "For a cuboid, opposite faces have equal dimensions.",
+        "Use the given volume and known dimensions to find an unknown side or dimension.",
+        "Use the volume and the dimensions of a cube or cuboid to determine the area of one face where appropriate.",
+        "Understand that the area of one face is found by multiplying the two dimensions of that face.",
+        "Solve word problems involving the volume of cubes and cuboids.",
+        "Use cubic units for volume and square units for face area."
+      ],
+      "heuristics": [
+        "Length Times Width Times Height",
+        "Use Equal Sides of a Cube",
+        "Find the Missing Dimension",
+        "Use the Volume Relationship",
+        "Find the Area of One Face",
+        "Draw and Label the Solid",
+        "Work Backwards",
+        "Check Units"
+      ],
+      "vocabulary": [
+        "volume",
+        "cube",
+        "cuboid",
+        "side",
+        "length",
+        "width",
+        "height",
+        "dimension",
+        "face",
+        "area",
+        "square units",
+        "cubic units",
+        "cubic centimetres",
+        "cubic metres",
+        "unknown dimension"
+      ],
+      "solution_steps": [
+        "Identify whether the solid is a cube or cuboid.",
+        "Write down the given dimensions and volume.",
+        "For a cube, use the fact that all sides have equal lengths.",
+        "For a cuboid, identify the length, width and height.",
+        "Use the volume relationship to calculate the missing dimension when required.",
+        "For the area of one face, identify the two dimensions that form that face.",
+        "Multiply those two dimensions to calculate the face area.",
+        "For word problems, identify the required measurement and select the appropriate relationship.",
+        "Write the answer using cubic units for volume or square units for face area.",
+        "Check the result by substituting the calculated dimension back into the volume relationship."
+      ]
+    },
+    "average": {
+      "display_name": "Average",
+      "textbook_chapters": ["Chapter 7"],
+      "subtopics": [
+        {
+          "id": "finding_average",
+          "display_name": "Finding the Average"
+        },
+        {
+          "id": "finding_total_value_average",
+          "display_name": "Finding the Total Value Given the Average"
+        },
+        {
+          "id": "finding_number_of_data",
+          "display_name": "Finding the Number of Data Values"
+        },
+        {
+          "id": "average_word_problems",
+          "display_name": "Word Problems Involving Average"
+        }
+      ],
+      "rules": [
+        "Average is calculated by dividing the total value by the number of values.",
+        "Total value is calculated by multiplying the average by the number of values.",
+        "The number of values is calculated by dividing the total value by the average.",
+        "Use the relationship between average, total value and number of data values.",
+        "When a new value is added or removed, adjust the total and the number of values accordingly.",
+        "Distinguish between the average, total value and number of data values.",
+        "Solve word problems involving average using the appropriate relationship.",
+        "Use consistent units when calculating averages."
+      ],
+      "heuristics": [
+        "Average Equals Total Divided by Number",
+        "Find the Total First",
+        "Use the Average Relationship",
+        "Track Added or Removed Values",
+        "Draw a Table",
+        "Work Backwards",
+        "Check by Recalculating"
+      ],
+      "vocabulary": [
+        "average",
+        "mean",
+        "total value",
+        "number of data",
+        "data values",
+        "observation",
+        "sum",
+        "equal sharing",
+        "added value",
+        "removed value",
+        "difference"
+      ],
+      "solution_steps": [
+        "Identify whether the question asks for the average, total value or number of data values.",
+        "Write down the known information.",
+        "Use average = total value divided by number of values when finding the average.",
+        "Use total value = average multiplied by number of values when finding the total.",
+        "Use number of values = total value divided by average when finding the number of data values.",
+        "For word problems, adjust the total and number of values if data has been added or removed.",
+        "Calculate the required value.",
+        "Include the correct unit where appropriate.",
+        "Check the answer using the average relationship."
+      ]
+    },
+    "algebra": {
+      "display_name": "Algebra",
+      "textbook_chapters": ["Chapter 8"],
+      "subtopics": [
+        {
+          "id": "algebraic_expressions",
+          "display_name": "Understanding Algebraic Expressions"
+        },
+        {
+          "id": "simplifying_algebraic_expressions",
+          "display_name": "Simplifying Algebraic Expressions"
+        },
+        {
+          "id": "evaluating_algebraic_expressions",
+          "display_name": "Evaluating Algebraic Expressions"
+        },
+        {
+          "id": "solving_algebraic_equations",
+          "display_name": "Solving Algebraic Equations"
+        }
+      ],
+      "rules": [
+        "Understand that letters can represent unknown or changing numbers.",
+        "Recognise variables, constants, coefficients and terms in algebraic expressions.",
+        "Translate simple mathematical statements into algebraic expressions.",
+        "Combine like terms when simplifying algebraic expressions.",
+        "Like terms have the same variable raised to the same power.",
+        "Substitute given values for variables when evaluating expressions.",
+        "Follow the correct order of operations when evaluating expressions.",
+        "Understand an equation as a statement that two expressions are equal.",
+        "Solve algebraic equations by performing equivalent operations on both sides.",
+        "Maintain equality when adding, subtracting, multiplying or dividing both sides of an equation.",
+        "Check a solution by substituting the value back into the original equation."
+      ],
+      "heuristics": [
+        "Identify the Variable",
+        "Separate Like Terms",
+        "Collect Like Terms",
+        "Substitute and Evaluate",
+        "Balance Both Sides",
+        "Undo Operations",
+        "Work Backwards",
+        "Check by Substitution"
+      ],
+      "vocabulary": [
+        "algebra",
+        "algebraic expression",
+        "variable",
+        "constant",
+        "coefficient",
+        "term",
+        "like terms",
+        "simplify",
+        "evaluate",
+        "substitute",
+        "equation",
+        "unknown",
+        "solution",
+        "equal",
+        "balance"
+      ],
+      "solution_steps": [
+        "Read the expression or equation carefully.",
+        "Identify the variables, constants and coefficients.",
+        "For simplification, group terms with the same variable and combine their coefficients.",
+        "For evaluation, substitute the given values for the variables.",
+        "Follow the correct order of operations to calculate the value.",
+        "For equations, identify the operations applied to the unknown variable.",
+        "Use inverse operations to isolate the variable while maintaining equality on both sides.",
+        "Simplify each side of the equation where necessary.",
+        "State the value of the unknown variable.",
+        "Substitute the answer into the original equation to check that both sides are equal."
+      ]
     }
   }
 }

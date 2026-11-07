@@ -54,6 +54,13 @@ import re
 import base64
 import io
 import cairosvg
+import os
+import re
+import base64
+import tempfile
+import html
+from io import BytesIO
+from PIL import Image
 nltk.download('punkt', quiet=True)
 from nltk.tokenize import sent_tokenize
 load_dotenv()    # Load variables from .env
@@ -2026,7 +2033,45 @@ def generate_worksheet_Gemini():
             'practiceMode',
             ''
         )
+        methodology_guidelines = {
+            "Essential Problem Solving": """
+        [ESSENTIAL PROBLEM SOLVING GUIDELINES]
 
+        - Focus on building strong conceptual understanding.
+        - Use guided and structured problem-solving questions.
+        - Help students identify relevant information.
+        - Encourage appropriate basic strategies.
+        - Progress from understanding concepts to applying them.
+        - Use familiar, curriculum-appropriate contexts.
+        """,
+
+            "Conquer Problem Solving": """
+        [CONQUER PROBLEM SOLVING GUIDELINES]
+
+        - Focus on developing independent problem-solving skills.
+        - Include multi-step questions requiring connected reasoning.
+        - Encourage students to select and apply suitable heuristics.
+        - Combine relevant concepts within the selected syllabus scope.
+        - Require students to explain their approach and reasoning.
+        - Gradually increase problem-solving complexity.
+        """,
+
+            "Mastermind Challenge": """
+        [MASTERMIND CHALLENGE GUIDELINES]
+
+        - Focus on higher-order thinking and non-routine problems.
+        - Include working backwards where appropriate.
+        - Use trial and error where appropriate.
+        - Explore patterns, relationships and logical deduction.
+        - Encourage alternative strategies and approaches.
+        - Require students to analyse, investigate and justify solutions.
+        """
+        }
+
+        selected_methodology = methodology_guidelines.get(
+            practice_mode,
+            methodology_guidelines["Essential Problem Solving"]
+        )
         # ------------------------------------------------------------
         # Question types
         #
@@ -2037,9 +2082,7 @@ def generate_worksheet_Gemini():
         # Therefore getlist() is correct.
         # ------------------------------------------------------------
 
-        question_types = request.form.getlist(
-            'questionTypes' , "mix"
-        )
+        question_types = request.form.getlist("questionTypes") or ["Mix"]
 
         num_questions = request.form.get(
             'numQuestions',
@@ -2664,18 +2707,24 @@ Duration:
 Total Marks:
 {total_marks if total_marks else "Not specified"}
 
-
 ============================================================
-[PRACTICE MODE]
+[PROBLEM-SOLVING METHODOLOGY]
 ============================================================
 
-Practice Mode:
-{practice_mode if practice_mode else "Not specified"}
+Selected Methodology:
+{practice_mode}
 
-Use the selected Practice Mode as additional context
-when designing the worksheet.
+{selected_methodology}
 
-
+IMPORTANT:
+- The methodology determines HOW questions are designed.
+- Do not override the selected curriculum, topic, subtopics,
+  learning objectives or syllabus rules.
+- Do not confuse methodology with difficulty.
+- Follow the selected difficulty, question types and
+  requested number of questions independently.
+- Keep all questions within the selected curriculum scope.
+- Apply strategies appropriate to the subject.
 ============================================================
 [SETTINGS MODE]
 ============================================================
@@ -3037,73 +3086,8 @@ The final response MUST be valid JSON.
         )
 
         print(
-            "Curriculum:",
-            curriculum
-        )
-
-        print(
-            "Grade:",
-            grade
-        )
-
-        print(
-            "Subject:",
-            final_subject
-        )
-
-        print(
-            "Topic:",
-            topic_text
-        )
-
-        print(
-            "Subtopics:",
-            subtopics
-        )
-
-        print(
-            "Practice Focus:",
-            practice_focus
-        )
-
-        print(
-            "Practice Mode:",
-            practice_mode
-        )
-
-        print(
-            "Settings Mode:",
-            settings_mode
-        )
-
-        print(
-            "Question Types:",
-            question_types
-        )
-
-        print(
-            "Number of Questions:",
-            total_q
-        )
-
-        print(
-            "Difficulty:",
-            difficulty
-        )
-
-        print(
-            "Exam Type:",
-            exam_type
-        )
-
-        print(
-            "Duration:",
-            duration
-        )
-
-        print(
-            "Total Marks:",
-            total_marks
+            "prompt:",
+            prompt
         )
 
         print(
@@ -4095,14 +4079,6 @@ class PDFWithHeader(FPDF):
 #
 #     return pdf
 
-import os
-import re
-import base64
-import tempfile
-import html
-
-from io import BytesIO
-from PIL import Image
 
 try:
     import cairosvg
@@ -6898,8 +6874,6 @@ def proxy_image():
         return f"Error fetching image: {e}", 502
     except Exception as e:
         return f"Internal error: {e}", 500
-@app.route("/suggest", methods=["POST"])
-
 # ============================================================
 # SUGGEST SUBTOPICS
 # ============================================================
@@ -7267,169 +7241,364 @@ Return ONLY valid JSON.
         }), 500
 
 
-#
-# def suggest():
-#
-#     data = request.get_json()
-#
-#     grade = data.get("grade", "")
-#     subject = data.get("subject", "")
-#     topic = data.get("topic", "")
-#     curriculum = data.get("curriculum", "")
-#
-#     print("\n================ SUGGEST REQUEST ================")
-#     print("Grade:", grade)
-#     print("Subject:", subject)
-#     print("Topic:", topic)
-#     print("Curriculum:", curriculum)
-#     print("==================================================\n")
-#
-#     prompt = f"""
-# You are a worksheet intent analyzer for primary school students.
-#
-# Suggest exactly 4 suitable subtopics and exactly 4 suitable
-# practice-focus options for a {grade} student studying {subject}
-# on the topic "{topic}" for the {curriculum} curriculum.
-#
-# IMPORTANT:
-#
-# The main topic is "{topic}".
-#
-# Do NOT use the main topic itself as a subtopic.
-#
-# ================ SUBTOPICS ================
-#
-# For EACH subtopic, return:
-#
-# - label: short, teacher-friendly name
-# - ruleset_key: machine-friendly identifier
-# - question_type: recommended question type
-#
-# Rules for subtopics:
-#
-# - Suggestions must be directly related to the topic.
-# - Suggestions must be appropriate for the student's grade.
-# - Follow the {curriculum} curriculum level.
-# - Do not repeat the main topic.
-# - Use concise labels.
-# - If the topic is pronouns, the ruleset_key MUST start with "pronouns.".
-#
-# ================ PRACTICE FOCUS ================
-#
-# Suggest exactly 4 practice-focus options that make sense
-# for this subject, grade, curriculum and topic.
-#
-# Practice focus describes HOW the student should practise,
-# not WHAT the student should learn.
-#
-# Examples:
-#
-# Math:
-# - Word problems
-# - Reasoning
-# - Multi-step questions
-# - Visual / bar model
-#
-# Science:
-# - Concept understanding
-# - Application
-# - Reasoning
-# - Diagram labelling
-#
-# English:
-# - Grammar
-# - Vocabulary
-# - Sentence construction
-# - Reading comprehension
-#
-# IMPORTANT:
-# These are only examples. Choose practice-focus options
-# that are genuinely appropriate for the selected subject,
-# grade and topic.
-#
-# Do not use "Word problems" for subjects where it does not
-# make sense.
-#
-# ================ OUTPUT RULES ================
-#
-# - Return exactly 4 subtopics.
-# - Return exactly 4 practice-focus options.
-# - Output STRICT JSON only.
-# - No explanations.
-# - No markdown.
-# - No code fences.
-#
-# Output format:
-#
-# {{
-#   "subtopics": [
-#     {{
-#       "label": "",
-#       "ruleset_key": "",
-#       "question_type": ""
-#     }}
-#   ],
-#   "practice_focus": [
-#     ""
-#   ]
-# }}
-# """
-#
-#     try:
-#
-#         config = types.GenerateContentConfig(
-#             max_output_tokens=1500,
-#             response_mime_type="application/json",
-#             thinking_config=types.ThinkingConfig(
-#                 thinking_level="MINIMAL"
-#             )
-#         )
-#
-#         response = gemini_client.models.generate_content(
-#             model="gemini-3.6-flash",
-#             contents=prompt,
-#             config=config
-#         )
-#
-#         print("\n================ GEMINI RAW RESPONSE ================")
-#         print(response.text)
-#         print("======================================================\n")
-#
-#         result = json.loads(response.text)
-#
-#         print("\n================ PARSED SUGGESTIONS ================")
-#         print(result)
-#         print("=====================================================\n")
-#
-#         # Basic validation
-#         if not isinstance(result, dict):
-#             raise ValueError("Gemini response is not an object")
-#
-#         subtopics = result.get("subtopics", [])
-#         practice_focus = result.get("practice_focus", [])
-#
-#         if not isinstance(subtopics, list):
-#             raise ValueError("subtopics is not a list")
-#
-#         if not isinstance(practice_focus, list):
-#             raise ValueError("practice_focus is not a list")
-#
-#         # Keep maximum of 4
-#         subtopics = subtopics[:4]
-#         practice_focus = practice_focus[:4]
-#
-#     except Exception as e:
-#
-#         print("Gemini suggestion error:", e)
-#
-#         subtopics = []
-#         practice_focus = []
-#
-#     return jsonify({
-#         "subtopics": subtopics,
-#         "practice_focus": practice_focus
-#     })
+@app.route("/subtopics", methods=["POST"])
+def subtopics():
 
+    data = request.get_json() or {}
+
+    grade = data.get("grade", "")
+    subject = data.get("subject", "")
+    topic = data.get("topic", "")
+    curriculum = data.get("curriculum", "")
+
+    print("\n================================")
+    print("🔥 /suggest")
+    print("Curriculum:", curriculum)
+    print("Grade:", grade)
+    print("Subject:", subject)
+    print("Topic:", topic)
+    print("================================")
+
+    # ==================================================
+    # LOAD CURRICULUM
+    # ==================================================
+
+    curriculum_data = load_curriculum_json(
+        curriculum,
+        grade,
+        subject
+    )
+
+    if not curriculum_data:
+        return jsonify({
+            "error": "Curriculum knowledge could not be loaded."
+        }), 500
+
+    # ==================================================
+    # FIND TOPIC
+    # ==================================================
+
+    topics = curriculum_data.get("topics", {})
+
+    topic_input = topic.strip().lower()
+    topic_key = topic_input.replace(" ", "_")
+
+    curriculum_knowledge = topics.get(topic_key)
+
+    # --------------------------------------------------
+    # Match display_name
+    # --------------------------------------------------
+
+    if not curriculum_knowledge:
+
+        for key, value in topics.items():
+
+            display_name = value.get(
+                "display_name",
+                ""
+            ).strip().lower()
+
+            if display_name == topic_input:
+
+                topic_key = key
+                curriculum_knowledge = value
+                break
+
+    # --------------------------------------------------
+    # Match singular / plural
+    # --------------------------------------------------
+
+    if not curriculum_knowledge:
+
+        normalized_input = topic_input.rstrip("s")
+
+        for key, value in topics.items():
+
+            normalized_key = key.lower().rstrip("s")
+
+            display_name = value.get(
+                "display_name",
+                ""
+            ).strip().lower().rstrip("s")
+
+            if (
+                normalized_input == normalized_key
+                or normalized_input == display_name
+            ):
+
+                topic_key = key
+                curriculum_knowledge = value
+                break
+
+    # ==================================================
+    # TOPIC NOT FOUND → GEMINI FALLBACK
+    # ==================================================
+
+    if not curriculum_knowledge:
+
+        print("⚠️ Topic not found:", topic)
+        print("🤖 Using Gemini fallback...")
+
+        fallback_prompt = f"""
+You are a curriculum-aware worksheet intent analyzer.
+
+The parent selected:
+
+Curriculum: {curriculum}
+Grade: {grade}
+Subject: {subject}
+Topic: {topic}
+
+The topic was NOT found in the application's curriculum
+knowledge base.
+
+Determine whether this topic is reasonably appropriate
+for the selected curriculum, grade and subject.
+
+STRICT RULES:
+
+1. Respect the selected curriculum, grade and subject.
+2. Do not move the topic into another subject.
+3. Do not introduce advanced concepts inappropriate
+   for the selected grade.
+4. If relevant, generate exactly 4 useful subtopics.
+5. If unrelated, return empty arrays.
+6. Do not claim AI-generated topics are official
+   curriculum topics.
+7. Each subtopic must contain:
+   - label
+   - ruleset_key
+   - question_type
+8. ruleset_key must be an empty string because
+   the topic is not in the curriculum JSON.
+9. question_type must be one of:
+   "short_answer", "mcq", "fib".
+10. Generate exactly 4 practice-focus options
+    if the topic is relevant.
+11. Practice focus describes HOW to practise.
+
+Return ONLY valid JSON.
+
+For a relevant topic:
+
+{{
+    "subtopics": [
+        {{
+            "label": "...",
+            "ruleset_key": "",
+            "question_type": "short_answer"
+        }}
+    ],
+    "practice_focus": ["...", "...", "...", "..."],
+    "status": "ai_fallback",
+    "message": "Suggestions generated because this topic is not yet in the curriculum knowledge base."
+}}
+
+For an unrelated topic:
+
+{{
+    "subtopics": [],
+    "practice_focus": [],
+    "status": "unrelated",
+    "message": "The requested topic does not appear suitable for the selected subject and grade."
+}}
+"""
+
+        try:
+
+            response = gemini_client.models.generate_content(
+                model="gemini-3.6-flash",
+                contents=fallback_prompt,
+                config=types.GenerateContentConfig(
+                    max_output_tokens=1200,
+                    response_mime_type="application/json",
+                    thinking_config=types.ThinkingConfig(
+                        thinking_level="MINIMAL"
+                    )
+                )
+            )
+
+            print("🤖 Gemini fallback response:")
+            print(response.text)
+
+            result = json.loads(response.text)
+
+            return jsonify(result)
+
+        except Exception as e:
+
+            print("❌ Gemini fallback error:", e)
+
+            return jsonify({
+                "subtopics": [],
+                "practice_focus": [],
+                "status": "error",
+                "error": str(e)
+            }), 500
+
+    # ==================================================
+    # TOPIC FOUND → USE JSON SUBTOPICS DIRECTLY
+    # ==================================================
+
+    print("✅ Matched topic:", topic_key)
+
+    print(
+        "Curriculum knowledge:",
+        json.dumps(
+            curriculum_knowledge,
+            indent=2,
+            ensure_ascii=False
+        )
+    )
+
+    # --------------------------------------------------
+    # Extract subtopics directly from curriculum JSON
+    # --------------------------------------------------
+
+    json_subtopics = curriculum_knowledge.get("subtopics", [])
+
+    subtopics = []
+
+    for item in json_subtopics:
+
+        subtopic_id = item.get("id", "").strip()
+        subtopic_name = item.get("display_name", "").strip()
+
+        if not subtopic_id or not subtopic_name:
+            continue
+
+        subtopics.append({
+            "label": subtopic_name,
+            "ruleset_key": subtopic_id,
+            "question_type": item.get(
+                "question_type",
+                "short_answer"
+            )
+        })
+
+    if not subtopics:
+
+        print("⚠️ No valid subtopics found in JSON.")
+
+        return jsonify({
+            "subtopics": [],
+            "practice_focus": [],
+            "status": "error",
+            "message": "No subtopics were found for this topic in the curriculum knowledge base."
+        }), 500
+
+    print("✅ JSON subtopics:", len(subtopics))
+
+    # ==================================================
+    # GEMINI → GENERATE PRACTICE FOCUS ONLY
+    # ==================================================
+
+    prompt = f"""
+You are a Singapore MOE Primary worksheet practice-focus analyzer.
+
+The parent selected:
+
+Curriculum: {curriculum}
+Grade: {grade}
+Subject: {subject}
+Topic: {topic}
+
+The following curriculum knowledge is authoritative:
+
+{json.dumps(
+    curriculum_knowledge,
+    indent=2,
+    ensure_ascii=False
+)}
+
+The available subtopics are:
+
+{json.dumps(
+    subtopics,
+    indent=2,
+    ensure_ascii=False
+)}
+
+Your task is to generate exactly 4 useful practice-focus options.
+
+STRICT RULES:
+
+1. Follow the supplied curriculum knowledge strictly.
+2. Do not introduce concepts outside the supplied knowledge.
+3. Do not introduce concepts from another grade.
+4. Do not generate or modify subtopics.
+5. Practice focus describes HOW the student can practise
+   the selected topic.
+6. Keep each option short and parent-friendly.
+7. Make the four options meaningfully different.
+8. Avoid repeating the same practice approach.
+
+Examples of practice-focus styles:
+- Solve everyday word problems.
+- Practise step-by-step calculations.
+- Identify and correct common mistakes.
+- Apply the concept to visual examples.
+
+These are examples only. Choose approaches suitable
+for the selected topic.
+
+Return ONLY valid JSON in this format:
+
+{{
+    "practice_focus": [
+        "...",
+        "...",
+        "...",
+        "..."
+    ]
+}}
+"""
+
+    # ==================================================
+    # GEMINI CALL
+    # ==================================================
+
+    try:
+
+        response = gemini_client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                max_output_tokens=1200,
+                response_mime_type="application/json",
+                thinking_config=types.ThinkingConfig(
+                    thinking_level="MINIMAL"
+                )
+            )
+        )
+
+        print("\n🔥 Gemini practice-focus result:")
+        print(response.text)
+
+        result = json.loads(response.text)
+
+        practice_focus = result.get("practice_focus", [])
+
+        if not isinstance(practice_focus, list):
+            raise ValueError("Invalid practice_focus format.")
+
+        return jsonify({
+            "subtopics": subtopics,
+            "practice_focus": practice_focus,
+            "status": "curriculum",
+            "message": "Subtopics loaded from curriculum JSON and practice focus generated using AI."
+        })
+
+    except Exception as e:
+
+        print("❌ Gemini practice-focus error:", e)
+
+        return jsonify({
+            "subtopics": subtopics,
+            "practice_focus": [],
+            "status": "error",
+            "error": str(e)
+        }), 500
 
 @app.route("/rephrase_question", methods=["POST"])
 def rephrase_question():

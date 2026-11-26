@@ -1,0 +1,139 @@
+{
+    "header": "Grade 3 Math Worksheet: Solving Word Problems on Elapsed Time\n\nInstructions: Read each question carefully and solve the problems. Show your working clearly using the timeline strategy where helpful.",
+    "questions": [
+        {
+            "id": "Q1",
+            "text": "A school assembly started at 8:20 AM and lasted for 45 minutes. What time did the assembly end?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q2",
+            "text": "A train arrived at its destination at 4:10 PM. The journey took 1 hour 30 minutes. What time did the train depart?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q3",
+            "text": "Peter started painting his picture at 10:05 AM and finished at 11:35 AM. How long did Peter spend painting?",
+            "type": "MCQ",
+            "options": [
+                "A) 1 hour 20 minutes",
+                "B) 1 hour 30 minutes",
+                "C) 1 hour 35 minutes",
+                "D) 1 hour 40 minutes"
+            ],
+            "distractor_analysis": {
+                "A) 1 hour 20 minutes": "Possible error in calculating the minutes (e.g., 35 - 5 = 30, but then miscalculating the hour portion or making a subtraction error).",
+                "B) 1 hour 30 minutes": "Correct answer.",
+                "C) 1 hour 35 minutes": "Miscalculation of minutes (e.g., thinking 10:05 to 11:00 is 55 minutes, then 35 minutes, adding incorrectly).",
+                "D) 1 hour 40 minutes": "Error in adding or subtracting minutes, possibly counting 11:35 as 40 minutes past the hour from 11:00."
+            }
+        },
+        {
+            "id": "Q4",
+            "text": "Mdm Lim began baking a cake at 9:50 AM. The cake needed to bake for 1 hour 25 minutes. What time should Mdm Lim take the cake out of the oven?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q5",
+            "text": "A football match ended at 6:05 PM. The match had lasted for 1 hour 40 minutes. What time did the football match start?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q6",
+            "text": "A library reading session started at 3:15 PM and finished at 4:50 PM. What was the duration of the reading session?",
+            "type": "MCQ",
+            "options": [
+                "A) 1 hour 25 minutes",
+                "B) 1 hour 30 minutes",
+                "C) 1 hour 35 minutes",
+                "D) 1 hour 45 minutes"
+            ],
+            "distractor_analysis": {
+                "A) 1 hour 25 minutes": "Error in calculating minutes (e.g., 50 - 15 = 35, but might subtract 15 from 50 incorrectly to get 25).",
+                "B) 1 hour 30 minutes": "Common rounding error or miscalculation of minutes.",
+                "C) 1 hour 35 minutes": "Correct answer.",
+                "D) 1 hour 45 minutes": "Error in calculation, perhaps thinking 15 minutes to the hour, then 50 minutes past the hour (45 minutes total)."
+            }
+        },
+        {
+            "id": "Q7",
+            "text": "Jason started his piano practice at 2:40 PM. He practiced for 55 minutes. What time did he finish his piano practice?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q8",
+            "text": "A school concert ended at 9:10 PM. The concert had a duration of 2 hours 20 minutes. What time did the concert begin?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q9",
+            "text": "Mei Ling took 1 hour 10 minutes to complete her mathematics homework. She took 25 minutes less to complete her science homework. How long did Mei Ling take to complete her science homework?",
+            "type": "Short Answer",
+            "options": []
+        },
+        {
+            "id": "Q10",
+            "text": "Mr. Tan started driving from his home at 7:30 AM. He drove for 1 hour 45 minutes to reach a town, then stopped for a 30-minute break. After the break, he drove for another 50 minutes to reach his final destination. What time did Mr. Tan arrive at his final destination?",
+            "type": "Short Answer",
+            "options": []
+        }
+    ],
+    "answer_key": [
+        {
+            "id": "Q1",
+            "answer": "9:05 AM",
+            "step_by_step_solution": "1. Start time: 8:20 AM\n2. Duration: 45 minutes\n3. Use a timeline: \n   8:20 AM -- (+40 minutes) --> 9:00 AM\n   9:00 AM -- (+5 minutes) --> 9:05 AM\n4. The assembly ended at 9:05 AM."
+        },
+        {
+            "id": "Q2",
+            "answer": "2:40 PM",
+            "step_by_step_solution": "1. End time: 4:10 PM\n2. Duration: 1 hour 30 minutes\n3. Use a timeline (counting backward):\n   4:10 PM -- (-1 hour) --> 3:10 PM\n   3:10 PM -- (-10 minutes) --> 3:00 PM\n   3:00 PM -- (-20 minutes) --> 2:40 PM\n4. The train departed at 2:40 PM."
+        },
+        {
+            "id": "Q3",
+            "answer": "B) 1 hour 30 minutes",
+            "step_by_step_solution": "1. Start time: 10:05 AM\n2. End time: 11:35 AM\n3. Use a timeline to find the duration:\n   10:05 AM -- (+1 hour) --> 11:05 AM\n   11:05 AM -- (+30 minutes) --> 11:35 AM\n4. Total duration = 1 hour + 30 minutes = 1 hour 30 minutes."
+        },
+        {
+            "id": "Q4",
+            "answer": "11:15 AM",
+            "step_by_step_solution": "1. Start time: 9:50 AM\n2. Duration: 1 hour 25 minutes\n3. Use a timeline:\n   9:50 AM -- (+1 hour) --> 10:50 AM\n   10:50 AM -- (+10 minutes) --> 11:00 AM\n   11:00 AM -- (+15 minutes) --> 11:15 AM\n4. Mdm Lim should take the cake out at 11:15 AM."
+        },
+        {
+            "id": "Q5",
+            "answer": "4:25 PM",
+            "step_by_step_solution": "1. End time: 6:05 PM\n2. Duration: 1 hour 40 minutes\n3. Use a timeline (counting backward):\n   6:05 PM -- (-1 hour) --> 5:05 PM\n   5:05 PM -- (-5 minutes) --> 5:00 PM\n   5:00 PM -- (-35 minutes) --> 4:25 PM\n4. The football match started at 4:25 PM."
+        },
+        {
+            "id": "Q6",
+            "answer": "C) 1 hour 35 minutes",
+            "step_by_step_solution": "1. Start time: 3:15 PM\n2. End time: 4:50 PM\n3. Use a timeline to find the duration:\n   3:15 PM -- (+1 hour) --> 4:15 PM\n   4:15 PM -- (+35 minutes) --> 4:50 PM\n4. Total duration = 1 hour + 35 minutes = 1 hour 35 minutes."
+        },
+        {
+            "id": "Q7",
+            "answer": "3:35 PM",
+            "step_by_step_solution": "1. Start time: 2:40 PM\n2. Duration: 55 minutes\n3. Use a timeline:\n   2:40 PM -- (+20 minutes) --> 3:00 PM\n   3:00 PM -- (+35 minutes) --> 3:35 PM\n4. Jason finished his piano practice at 3:35 PM."
+        },
+        {
+            "id": "Q8",
+            "answer": "6:50 PM",
+            "step_by_step_solution": "1. End time: 9:10 PM\n2. Duration: 2 hours 20 minutes\n3. Use a timeline (counting backward):\n   9:10 PM -- (-2 hours) --> 7:10 PM\n   7:10 PM -- (-10 minutes) --> 7:00 PM\n   7:00 PM -- (-10 minutes) --> 6:50 PM\n4. The concert began at 6:50 PM."
+        },
+        {
+            "id": "Q9",
+            "answer": "45 minutes",
+            "step_by_step_solution": "1. Time for Math homework: 1 hour 10 minutes.\n2. Convert 1 hour 10 minutes to minutes: 1 hour = 60 minutes. So, 60 + 10 = 70 minutes.\n3. Time for Science homework: 25 minutes less than Math homework.\n4. Calculation: 70 minutes - 25 minutes = 45 minutes.\n5. Mei Ling took 45 minutes to complete her science homework."
+        },
+        {
+            "id": "Q10",
+            "answer": "10:35 AM",
+            "step_by_step_solution": "1. Start driving: 7:30 AM\n2. First drive duration: 1 hour 45 minutes\n   7:30 AM -- (+1 hour) --> 8:30 AM\n   8:30 AM -- (+30 minutes) --> 9:00 AM\n   9:00 AM -- (+15 minutes) --> 9:15 AM (Arrived at town)\n3. Break duration: 30 minutes\n   9:15 AM -- (+30 minutes) --> 9:45 AM (Finished break)\n4. Second drive duration: 50 minutes\n   9:45 AM -- (+15 minutes) --> 10:00 AM\n   10:00 AM -- (+35 minutes) --> 10:35 AM (Arrived at final destination)\n5. Mr. Tan arrived at his final destination at 10:35 AM."
+        }
+    ]
+}

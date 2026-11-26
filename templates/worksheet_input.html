@@ -414,25 +414,25 @@
 
                                 <!-- English -->
 
-                                <label class="choice-card">
+<!--                                <label class="choice-card">-->
 
-                                    <input type="radio"
-                                           name="subject"
-                                           value="English">
+<!--                                    <input type="radio"-->
+<!--                                           name="subject"-->
+<!--                                           value="English">-->
 
-                                    <div class="choice-icon">
-                                        📖
-                                    </div>
+<!--                                    <div class="choice-icon">-->
+<!--                                        📖-->
+<!--                                    </div>-->
 
-                                    <div class="choice-title">
-                                        English
-                                    </div>
+<!--                                    <div class="choice-title">-->
+<!--                                        English-->
+<!--                                    </div>-->
 
-                                    <span class="selected-check">
-                                        ✓
-                                    </span>
+<!--                                    <span class="selected-check">-->
+<!--                                        ✓-->
+<!--                                    </span>-->
 
-                                </label>
+<!--                                </label>-->
 
                             </div>
 
@@ -519,11 +519,7 @@
                                         </span>
                                 </div>
 
-                                <span class="required">
-                                    *
-                                </span>
-
-                            </div>
+                                                         </div>
 
 
                             <div class="topic-box">
@@ -540,7 +536,7 @@
                                         name="textContent"
                                         placeholder="Search or type a topic..."
                                         autocomplete="off"
-                                        required
+
                                     >
 
                                 </div>
@@ -570,8 +566,9 @@
 
         <div class="suggested-topics-label">
             Suggested topics
-        </div>
-
+                  <p id="topic-limit-message" class="topic-limit-message" hidden>
+    You can select up to 3 topics. Remove a selected topic to choose another.
+</p>
         <div
             id="topic-suggestions"
             class="topic-suggestions"
@@ -744,6 +741,122 @@
 
     </div>
                                 <!-- =================================================
+                                     PRACTICE MODE
+                                ================================================== -->
+
+                                <div class="form-section">
+
+                        <div class="section-label">
+                            <span class="section-number"> 6 </span>
+                            Choose your problem-solving approach
+                        </div>
+
+                        <div class="practice-grid">
+
+                            <!-- Essential Problem Solving -->
+                            <label class="practice-card practice-green">
+                                <input type="radio"
+                                       name="practiceMode"
+                                       value="Essential Problem Solving"
+                                       checked>
+
+                                <div class="practice-icon">🟢</div>
+
+                                <div class="practice-title">
+                                    Essential Problem Solving
+                                </div>
+
+                                <div class="practice-description">
+                                    Build strong foundations through guided questions,
+                                    clear concepts and step-by-step problem solving.
+                                </div>
+                            </label>
+
+
+                            <!-- Conquer Problem Solving -->
+                            <label class="practice-card practice-purple">
+                                <input type="radio"
+                                       name="practiceMode"
+                                       value="Conquer Problem Solving">
+
+                                <div class="practice-icon">🟣</div>
+
+                                <div class="practice-title">
+                                    Conquer Problem Solving
+                                </div>
+
+                                <div class="practice-description">
+                                    Develop confidence with multi-step problems,
+                                    mathematical strategies and heuristic applications.
+                                </div>
+                            </label>
+
+
+                            <!-- Mastermind Challenge -->
+                            <label class="practice-card practice-orange">
+                                <input type="radio"
+                                       name="practiceMode"
+                                       value="Mastermind Challenge">
+
+                                <div class="practice-icon">🟠</div>
+
+                                <div class="practice-title">
+                                    Mastermind Challenge
+                                </div>
+
+                                <div class="practice-description">
+                                    Stretch your thinking with non-routine problems,
+                                    logical reasoning and creative problem-solving strategies.
+                                </div>
+                            </label>
+
+                        </div>
+
+                    </div>
+                        </div>
+
+
+                        <!-- =====================================================
+                             STEP 2 ACTIONS
+                        ====================================================== -->
+
+
+
+                    </div></section>
+
+    <!-- =========================================================
+         STEP 3 — SETTINGS
+    ========================================================= -->
+
+
+
+                    <div class="worksheet-step" data-step="3">
+
+    <div class="step-heading">
+
+        <div class="step-icon">
+            <i class="fa-solid fa-sliders"></i>
+        </div>
+
+        <div>
+            <span class="step-eyebrow">
+                STEP 3
+            </span>
+
+            <h2>
+                Customise your worksheet
+            </h2>
+
+            <p>
+                Choose how you want your child to practise.
+            </p>
+        </div>
+
+    </div>
+
+<!-- 5. PROBLEM-SOLVING METHODOLOGY -->
+
+                                <!-- =================================================
                                      PRACTICE FOCUS
                                 ================================================== -->
  <div class="section-label-content">
@@ -751,7 +864,7 @@
                             <div class="section-label">
 
                                 <span class="section-number">
-                                    6
+                                   7
                                 </span>
 
                                 <div class="section-label-content">
@@ -808,127 +921,75 @@
 
                             </div>
 
-                        </div>
+<!--<div class="form-section">-->
+
+<!--    <div class="section-label">-->
+<!--        <span class="section-number">7</span>-->
+<!--        Choose your problem-solving approach-->
+<!--    </div>-->
+
+<!--    <div class="practice-grid">-->
+
+<!--        &lt;!&ndash; Essential Problem Solving &ndash;&gt;-->
+<!--        <label class="practice-card practice-green">-->
+<!--            <input type="radio"-->
+<!--                   name="practiceMode"-->
+<!--                   value="Essential Problem Solving"-->
+<!--                   checked>-->
+
+<!--            <div class="practice-icon">🟢</div>-->
+
+<!--            <div class="practice-title">-->
+<!--                Essential Problem Solving-->
+<!--            </div>-->
+
+<!--            <div class="practice-description">-->
+<!--                Build strong foundations through guided questions,-->
+<!--                clear concepts and step-by-step problem solving.-->
+<!--            </div>-->
+<!--        </label>-->
 
 
-                        <!-- =====================================================
-                             STEP 2 ACTIONS
-                        ====================================================== -->
+<!--        &lt;!&ndash; Conquer Problem Solving &ndash;&gt;-->
+<!--        <label class="practice-card practice-purple">-->
+<!--            <input type="radio"-->
+<!--                   name="practiceMode"-->
+<!--                   value="Conquer Problem Solving">-->
+
+<!--            <div class="practice-icon">🟣</div>-->
+
+<!--            <div class="practice-title">-->
+<!--                Conquer Problem Solving-->
+<!--            </div>-->
+
+<!--            <div class="practice-description">-->
+<!--                Develop confidence with multi-step problems,-->
+<!--                mathematical strategies and heuristic applications.-->
+<!--            </div>-->
+<!--        </label>-->
 
 
+<!--        &lt;!&ndash; Mastermind Challenge &ndash;&gt;-->
+<!--        <label class="practice-card practice-orange">-->
+<!--            <input type="radio"-->
+<!--                   name="practiceMode"-->
+<!--                   value="Mastermind Challenge">-->
 
-                    </div></section>
+<!--            <div class="practice-icon">🟠</div>-->
 
-    <!-- =========================================================
-         STEP 3 — SETTINGS
-    ========================================================= -->
+<!--            <div class="practice-title">-->
+<!--                Mastermind Challenge-->
+<!--            </div>-->
 
+<!--            <div class="practice-description">-->
+<!--                Stretch your thinking with non-routine problems,-->
+<!--                logical reasoning and creative problem-solving strategies.-->
+<!--            </div>-->
+<!--        </label>-->
 
+<!--    </div>-->
 
-                    <div class="worksheet-step" data-step="3">
-
-    <div class="step-heading">
-
-        <div class="step-icon">
-            <i class="fa-solid fa-sliders"></i>
-        </div>
-
-        <div>
-            <span class="step-eyebrow">
-                STEP 3
-            </span>
-
-            <h2>
-                Customise your worksheet
-            </h2>
-
-            <p>
-                Choose how you want your child to practise.
-            </p>
-        </div>
-
-    </div>
-
-
-    <!--                    <div class="step-header">-->
-    <!--                        <div class="step-badge"> Step 3</div>-->
-    <!--                        <div>-->
-    <!--                            <h3>Settings</h3>-->
-    <!--                            <p>Choose how you want the worksheet to feel.</p>-->
-    <!--                        </div>-->
-    <!--                    </div>-->
-
-
-<!-- 5. PROBLEM-SOLVING METHODOLOGY -->
-<div class="form-section">
-
-    <div class="section-label">
-        <span class="section-number">7</span>
-        Choose your problem-solving approach
-    </div>
-
-    <div class="practice-grid">
-
-        <!-- Essential Problem Solving -->
-        <label class="practice-card practice-green">
-            <input type="radio"
-                   name="practiceMode"
-                   value="Essential Problem Solving"
-                   checked>
-
-            <div class="practice-icon">🟢</div>
-
-            <div class="practice-title">
-                Essential Problem Solving
-            </div>
-
-            <div class="practice-description">
-                Build strong foundations through guided questions,
-                clear concepts and step-by-step problem solving.
-            </div>
-        </label>
-
-
-        <!-- Conquer Problem Solving -->
-        <label class="practice-card practice-purple">
-            <input type="radio"
-                   name="practiceMode"
-                   value="Conquer Problem Solving">
-
-            <div class="practice-icon">🟣</div>
-
-            <div class="practice-title">
-                Conquer Problem Solving
-            </div>
-
-            <div class="practice-description">
-                Develop confidence with multi-step problems,
-                mathematical strategies and heuristic applications.
-            </div>
-        </label>
-
-
-        <!-- Mastermind Challenge -->
-        <label class="practice-card practice-orange">
-            <input type="radio"
-                   name="practiceMode"
-                   value="Mastermind Challenge">
-
-            <div class="practice-icon">🟠</div>
-
-            <div class="practice-title">
-                Mastermind Challenge
-            </div>
-
-            <div class="practice-description">
-                Stretch your thinking with non-routine problems,
-                logical reasoning and creative problem-solving strategies.
-            </div>
-        </label>
-
-    </div>
-
-</div>
+<!--</div>-->
 
 
                         <!-- 6. WORKSHEET SETTINGS -->
@@ -1058,34 +1119,34 @@
                                     </div>
 
 
-                                    <div class="custom-field">
+<!--                                    <div class="custom-field">-->
 
-                                        <label class="custom-label">
-                                            Difficulty
-                                        </label>
+<!--                                        <label class="custom-label">-->
+<!--                                            Difficulty-->
+<!--                                        </label>-->
 
-                                        <select name="difficulty"
-                                                class="custom-select">
+<!--                                        <select name="difficulty"-->
+<!--                                                class="custom-select">-->
 
-                                            <option value="ai">
-                                                Let AI decide
-                                            </option>
+<!--                                            <option value="ai">-->
+<!--                                                Let AI decide-->
+<!--                                            </option>-->
 
-                                            <option value="easy">
-                                                Easy
-                                            </option>
+<!--                                            <option value="easy">-->
+<!--                                                Easy-->
+<!--                                            </option>-->
 
-                                            <option value="medium">
-                                                Medium
-                                            </option>
+<!--                                            <option value="medium">-->
+<!--                                                Medium-->
+<!--                                            </option>-->
 
-                                            <option value="hard">
-                                                Hard
-                                            </option>
+<!--                                            <option value="hard">-->
+<!--                                                Hard-->
+<!--                                            </option>-->
 
-                                        </select>
+<!--                                        </select>-->
 
-                                    </div>
+<!--                                    </div>-->
 
                                 </div>
 

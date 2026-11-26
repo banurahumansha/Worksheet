@@ -3606,3 +3606,348 @@ background: linear-gradient(
         flex-wrap: wrap;
     }
 }
+
+
+/* ==========================================
+   PROBLEM-SOLVING APPROACH
+========================================== */
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.practice-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 225px;
+    padding: 25px 22px;
+    border: 2px solid #e8e8f0;
+    border-radius: 20px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    overflow: hidden;
+}
+
+/* Hide native radio */
+.practice-card input[type="radio"] {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 20px;
+    height: 20px;
+    accent-color: #7547d8;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.practice-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(40, 35, 80, 0.09);
+}
+
+/* Icon */
+.practice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+/* Title */
+.practice-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #25243a;
+}
+
+/* Description */
+.practice-description {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #6b6b80;
+}
+
+/* ==========================================
+   INDIVIDUAL CARD COLOURS
+========================================== */
+
+/* Essential - Green */
+.practice-green {
+    background: linear-gradient(145deg, #f3fbf5, #ffffff 75%);
+    border-color: #d8efdf;
+}
+
+.practice-green .practice-icon {
+    background: #dff5e5;
+}
+
+/* Conquer - Purple */
+.practice-purple {
+    background: linear-gradient(145deg, #f5f1ff, #ffffff 75%);
+    border-color: #e3d9ff;
+}
+
+.practice-purple .practice-icon {
+    background: #e9dfff;
+}
+
+/* Mastermind - Orange */
+.practice-orange {
+    background: linear-gradient(145deg, #fff7ed, #ffffff 75%);
+    border-color: #f8e2c7;
+}
+
+.practice-orange .practice-icon {
+    background: #ffead2;
+}
+
+/* ==========================================
+   SELECTED CARD STATES
+========================================== */
+
+.practice-card:has(input[type="radio"]:checked) {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(60, 45, 110, 0.12);
+}
+
+.practice-green:has(input:checked) {
+    border-color: #36a66a;
+    background: linear-gradient(145deg, #e8f8ed, #ffffff);
+}
+
+.practice-purple:has(input:checked) {
+    border-color: #8256d9;
+    background: linear-gradient(145deg, #eee7ff, #ffffff);
+}
+
+.practice-orange:has(input:checked) {
+    border-color: #ed963d;
+    background: linear-gradient(145deg, #fff0dc, #ffffff);
+}
+
+/* Keyboard accessibility */
+.practice-card:focus-within {
+    outline: 3px solid rgba(117, 71, 216, 0.18);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+    .practice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .practice-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .practice-card {
+        min-height: auto;
+        padding: 21px;
+    }
+
+    .practice-title {
+        font-size: 18px;
+    }
+}
+
+
+/* ==========================================
+   PRACTICE FOCUS SECTION
+========================================== */
+
+.section-label-content {
+    width: 100%;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-label .section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #eee8ff;
+    color: #7045c5;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.section-label-content strong {
+    display: block;
+    color: #29263b;
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.section-description {
+    display: block;
+    margin-top: 3px;
+    color: #77768a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.section-label .required {
+    color: #e45b65;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+/* ==========================================
+   PRACTICE FOCUS CONTAINER
+========================================== */
+
+.practice-focus-section {
+    margin-top: 18px;
+    padding: 22px 24px;
+    border: 1px solid #e7defb;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f8f5ff, #ffffff 85%);
+    animation: focusFadeIn 0.3s ease;
+}
+
+@keyframes focusFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   PRACTICE FOCUS HEADING
+========================================== */
+
+.practice-focus-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.practice-focus-heading > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.practice-focus-title {
+    color: #49317e;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.practice-focus-optional {
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #eee8fb;
+    color: #7656ae;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.practice-focus-hint {
+    color: #777489;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   GENERATED PRACTICE FOCUS OPTIONS
+========================================== */
+
+.practice-focus-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+/* Supports label-based selectable options */
+.practice-focus-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1.5px solid #e3dcf3;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #51476c;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.practice-focus-options label:hover {
+    border-color: #9b7be0;
+    background: #f5f0ff;
+    transform: translateY(-2px);
+}
+
+.practice-focus-options input[type="checkbox"],
+.practice-focus-options input[type="radio"] {
+    accent-color: #7952cc;
+    cursor: pointer;
+}
+
+/* Selected option */
+.practice-focus-options label:has(input:checked) {
+    border-color: #8055d6;
+    background: #eee7ff;
+    color: #5736a1;
+    box-shadow: 0 3px 10px rgba(112, 69, 197, 0.10);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    .practice-focus-section {
+        padding: 18px 15px;
+    }
+
+    .practice-focus-options {
+        gap: 9px;
+    }
+
+    .practice-focus-options label {
+        width: 100%;
+        padding: 12px 14px;
+    }
+}

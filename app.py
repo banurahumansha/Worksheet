@@ -1980,7 +1980,6 @@ def generate_worksheet_test():
         }), 500
 
 @app.route('/generate_worksheet_Gemini', methods=['POST'])
-
 def generate_worksheet_Gemini():
     try:
         # ============================================================
@@ -2033,45 +2032,7 @@ def generate_worksheet_Gemini():
             'practiceMode',
             ''
         )
-        methodology_guidelines = {
-            "Essential Problem Solving": """
-        [ESSENTIAL PROBLEM SOLVING GUIDELINES]
 
-        - Focus on building strong conceptual understanding.
-        - Use guided and structured problem-solving questions.
-        - Help students identify relevant information.
-        - Encourage appropriate basic strategies.
-        - Progress from understanding concepts to applying them.
-        - Use familiar, curriculum-appropriate contexts.
-        """,
-
-            "Conquer Problem Solving": """
-        [CONQUER PROBLEM SOLVING GUIDELINES]
-
-        - Focus on developing independent problem-solving skills.
-        - Include multi-step questions requiring connected reasoning.
-        - Encourage students to select and apply suitable heuristics.
-        - Combine relevant concepts within the selected syllabus scope.
-        - Require students to explain their approach and reasoning.
-        - Gradually increase problem-solving complexity.
-        """,
-
-            "Mastermind Challenge": """
-        [MASTERMIND CHALLENGE GUIDELINES]
-
-        - Focus on higher-order thinking and non-routine problems.
-        - Include working backwards where appropriate.
-        - Use trial and error where appropriate.
-        - Explore patterns, relationships and logical deduction.
-        - Encourage alternative strategies and approaches.
-        - Require students to analyse, investigate and justify solutions.
-        """
-        }
-
-        selected_methodology = methodology_guidelines.get(
-            practice_mode,
-            methodology_guidelines["Essential Problem Solving"]
-        )
         # ------------------------------------------------------------
         # Question types
         #
@@ -2082,30 +2043,26 @@ def generate_worksheet_Gemini():
         # Therefore getlist() is correct.
         # ------------------------------------------------------------
 
-        question_types = request.form.getlist("questionTypes") or ["Mix"]
+        question_types = request.form.getlist("questionTypes")
 
         num_questions = request.form.get(
             'numQuestions',
             5
         )
 
-        difficulty = request.form.get(
-            "difficulty"
-        ) or "Medium"
-
         exam_type = request.form.get(
             "examType"
         ) or "Worksheet"
 
-        duration = request.form.get(
-            'duration',
-            ''
-        )
-
-        total_marks = request.form.get(
-            'totalMarks',
-            ''
-        )
+        # duration = request.form.get(
+        #     'duration',
+        #     ''
+        # )
+        #
+        # total_marks = request.form.get(
+        #     'totalMarks',
+        #     ''
+        # )
 
         # ============================================================
         # SUBTOPICS
@@ -2132,14 +2089,14 @@ def generate_worksheet_Gemini():
                 subtopics_raw
             )
         except (
-            json.JSONDecodeError,
-            TypeError
+                json.JSONDecodeError,
+                TypeError
         ):
             subtopics = []
 
         if not isinstance(
-            subtopics,
-            list
+                subtopics,
+                list
         ):
             subtopics = []
 
@@ -2154,6 +2111,11 @@ def generate_worksheet_Gemini():
         # );
         # ============================================================
 
+        if settings_mode == "ai":
+            # Defaults are controlled by the application, not Gemini.
+            question_types = ["Short Answer", "MCQ", "FIB"]
+            num_questions = 10
+
         practice_focus_raw = request.form.get(
             'practiceFocus',
             '[]'
@@ -2164,14 +2126,14 @@ def generate_worksheet_Gemini():
                 practice_focus_raw
             )
         except (
-            json.JSONDecodeError,
-            TypeError
+                json.JSONDecodeError,
+                TypeError
         ):
             practice_focus = []
 
         if not isinstance(
-            practice_focus,
-            list
+                practice_focus,
+                list
         ):
             practice_focus = []
 
@@ -2200,8 +2162,8 @@ def generate_worksheet_Gemini():
         for item in subtopics:
 
             if isinstance(
-                item,
-                dict
+                    item,
+                    dict
             ):
 
                 label = item.get(
@@ -2215,8 +2177,8 @@ def generate_worksheet_Gemini():
                     )
 
             elif isinstance(
-                item,
-                str
+                    item,
+                    str
             ):
 
                 if item.strip():
@@ -2252,8 +2214,8 @@ def generate_worksheet_Gemini():
         for item in practice_focus:
 
             if isinstance(
-                item,
-                str
+                    item,
+                    str
             ):
 
                 if item.strip():
@@ -2262,8 +2224,8 @@ def generate_worksheet_Gemini():
                     )
 
             elif isinstance(
-                item,
-                dict
+                    item,
+                    dict
             ):
 
                 label = item.get(
@@ -2295,6 +2257,44 @@ def generate_worksheet_Gemini():
         )
 
         # ============================================================
+        # NORMALIZE QUESTION SETTINGS (APPLICATION-CONTROLLED)
+        # ============================================================
+
+        allowed_question_types = {
+            "short answer": "Short Answer",
+            "shortanswer": "Short Answer",
+            "mcq": "MCQ",
+            "multiple choice": "MCQ",
+            "fib": "FIB",
+            "fill in the blanks": "FIB",
+            "fill in the blank": "FIB"
+        }
+
+        normalized_question_types = []
+        for item in question_types:
+            key = str(item).strip().lower()
+            canonical = allowed_question_types.get(key)
+            if canonical and canonical not in normalized_question_types:
+                normalized_question_types.append(canonical)
+
+        # Never send the ambiguous value "Mix" to Gemini.
+        if not normalized_question_types:
+            normalized_question_types = ["Short Answer", "MCQ", "FIB"]
+
+        question_types = normalized_question_types
+
+        try:
+            num_questions = int(num_questions)
+        except (TypeError, ValueError):
+            num_questions = 10 if settings_mode == "ai" else 5
+
+        if num_questions < 1:
+            num_questions = 10 if settings_mode == "ai" else 5
+
+        # Keep worksheet generation within a practical limit.
+        num_questions = min(num_questions, 30)
+
+        # ============================================================
         # HANDLE UPLOADED FILE
         # ============================================================
 
@@ -2317,8 +2317,8 @@ def generate_worksheet_Gemini():
                 if filename.endswith('.pdf'):
 
                     with tempfile.NamedTemporaryFile(
-                        delete=False,
-                        suffix='.pdf'
+                            delete=False,
+                            suffix='.pdf'
                     ) as temp_pdf:
 
                         temp_path = temp_pdf.name
@@ -2334,7 +2334,6 @@ def generate_worksheet_Gemini():
                     )
 
                     if not extracted.strip():
-
                         extracted = (
                             ocr_from_scanned_pdf(
                                 temp_path
@@ -2348,7 +2347,7 @@ def generate_worksheet_Gemini():
                         )
 
                     input_text += (
-                        "\n" + extracted
+                            "\n" + extracted
                     )
 
                     os.remove(
@@ -2362,15 +2361,15 @@ def generate_worksheet_Gemini():
                 elif filename.endswith('.txt'):
 
                     input_text += (
-                        "\n"
-                        + file.read()
-                        .decode(
-                            'utf-8'
-                        )
-                        .replace(
-                            '\r\n',
-                            '\n'
-                        )
+                            "\n"
+                            + file.read()
+                            .decode(
+                        'utf-8'
+                    )
+                            .replace(
+                        '\r\n',
+                        '\n'
+                    )
                     )
 
                 # ----------------------------------------------------
@@ -2380,10 +2379,10 @@ def generate_worksheet_Gemini():
                 elif filename.endswith('.docx'):
 
                     input_text += (
-                        "\n"
-                        + extract_text_from_docx(
-                            file
-                        )
+                            "\n"
+                            + extract_text_from_docx(
+                        file
+                    )
                     )
 
                 # ----------------------------------------------------
@@ -2391,16 +2390,16 @@ def generate_worksheet_Gemini():
                 # ----------------------------------------------------
 
                 elif filename.endswith(
-                    (
-                        '.png',
-                        '.jpg',
-                        '.jpeg'
-                    )
+                        (
+                                '.png',
+                                '.jpg',
+                                '.jpeg'
+                        )
                 ):
 
                     with tempfile.NamedTemporaryFile(
-                        delete=False,
-                        suffix='.png'
+                            delete=False,
+                            suffix='.png'
                     ) as temp_img:
 
                         temp_path = temp_img.name
@@ -2410,10 +2409,10 @@ def generate_worksheet_Gemini():
                         )
 
                     input_text += (
-                        "\n"
-                        + extract_from_image(
-                            temp_path
-                        )
+                            "\n"
+                            + extract_from_image(
+                        temp_path
+                    )
                     )
 
                     os.remove(
@@ -2433,7 +2432,6 @@ def generate_worksheet_Gemini():
         # ============================================================
 
         if not input_text.strip():
-
             return jsonify({
                 "success": False,
                 "error":
@@ -2441,99 +2439,11 @@ def generate_worksheet_Gemini():
             }), 400
 
         # ============================================================
-        # NUMBER OF QUESTIONS
+        # FINAL QUESTION SETTINGS
         # ============================================================
 
-        try:
-
-            total_q = int(
-                num_questions
-            )
-
-        except (
-            ValueError,
-            TypeError
-        ):
-
-            total_q = 5
-
-        if total_q <= 0:
-            total_q = 5
-
-        # ============================================================
-        # QUESTION TYPES
-        # ============================================================
-
-        qtypes_str = (
-            ", ".join(
-                question_types
-            )
-            if question_types
-            else "Mix"
-        )
-
-        # ============================================================
-        # EXAM INSTRUCTIONS
-        # ============================================================
-
-        exam_instructions = {
-
-            "Worksheet": (
-                "Provide mixed practice questions. "
-                "Questions should reinforce learning and "
-                "encourage self-study."
-            ),
-
-            "Test": (
-                "Questions should be exam-style, formal, "
-                "and cover a balanced range of topics. "
-                "No hints. Require complete answers. "
-                "Assign marks per question."
-            ),
-
-            "Homework": (
-                "Provide practice questions students can "
-                "solve at home. Include a mix of easy and "
-                "medium difficulty."
-            ),
-
-            "Quiz": (
-                "Keep it short and focused on quick "
-                "recall/application. Mostly objective "
-                "questions (MCQ, FIB, short answers)."
-            )
-        }
-
-        # ============================================================
-        # DIFFICULTY RULES
-        # ============================================================
-
-        difficulty_rules = {
-
-            "Easy": (
-                "Overall Baseline: EASY. Focus primarily on "
-                "factual recall, foundational definitions, "
-                "and straightforward procedures using simple "
-                "grade-appropriate vocabulary."
-            ),
-
-            "Medium": (
-                "Overall Baseline: MEDIUM. Focus on standard "
-                "application, simple multi-step problems, "
-                "conceptual understanding and clear explanations."
-            ),
-
-            "Hard": (
-                "Overall Baseline: HARD. Focus on complex "
-                "scenarios, non-routine application, reasoning, "
-                "critical evaluation and multi-step problems."
-            )
-        }
-
-        rules_to_send = difficulty_rules.get(
-            difficulty,
-            difficulty_rules["Medium"]
-        )
+        total_q = num_questions
+        qtypes_str = ", ".join(question_types)
 
         # ============================================================
         # LOAD CURRICULUM KNOWLEDGE
@@ -2544,10 +2454,9 @@ def generate_worksheet_Gemini():
                 curriculum,
                 grade,
                 subject
-            )        )
+            ))
 
         if not curriculum_data:
-
             return jsonify({
                 "success": False,
                 "error":
@@ -2556,92 +2465,282 @@ def generate_worksheet_Gemini():
             }), 500
 
         # ============================================================
-        # FIND RELEVANT TOPIC
-        # ============================================================
-        #
-        # IMPORTANT:
-        #
-        # Previously:
-        #
-        # search_text = f"{topic_text} {subtopics}".lower()
-        #
-        # That would search the Python list/object representation.
-        #
-        # Now we use subtopics_str.
+        # FIND THE RELEVANT CURRICULUM TOPIC
         # ============================================================
 
-        topics = curriculum_data.get(
-            "topics",
-            {}
+        # ============================================================
+        # FIND RELEVANT CURRICULUM TOPICS
+        # ============================================================
+
+        topics = curriculum_data.get("topics", {})
+
+        # Get selected topics from frontend
+        selected_topics = json.loads(
+            request.form.get("topics", "[]")
         )
 
-        search_text = (
-            f"{topic_text} {subtopics_str}"
-        ).lower()
+        matched_topics = []
+        unmatched_topics = []
 
-        matched_topic_key = None
-        matched_topic_data = None
+        def normalize_topic_text(value):
+            """
+            Normalize topic names for reliable comparison.
+            """
 
-        for topic_key, topic_data in topics.items():
+            words = re.findall(r"[a-z0-9]+", str(value).lower())
 
-            display_name = topic_data.get(
-                "display_name",
-                ""
-            ).lower()
+            normalized_words = []
 
-            topic_key_lower = (
-                topic_key.lower()
+            for word in words:
+
+                if len(word) > 4 and word.endswith("ies"):
+                    word = word[:-3] + "y"
+
+                elif len(word) > 4 and word.endswith("s"):
+                    word = word[:-1]
+
+                normalized_words.append(word)
+
+            return " ".join(normalized_words)
+
+        def match_curriculum_topic(selected_topic_text):
+
+            selected_normalized = normalize_topic_text(
+                selected_topic_text
             )
 
-            if (
-                topic_key_lower in search_text
-                or (
-                    display_name
-                    and display_name in search_text
+            if not selected_normalized:
+                return None, None
+
+            candidates = []
+
+            # --------------------------------------------------------
+            # PASS 1: EXACT MATCH
+            # --------------------------------------------------------
+
+            for topic_key, topic_data in topics.items():
+
+                key_normalized = normalize_topic_text(
+                    topic_key.replace("_", " ")
                 )
-            ):
 
-                matched_topic_key = topic_key
-
-                matched_topic_data = (
-                    topic_data
+                display_normalized = normalize_topic_text(
+                    topic_data.get("display_name", "")
                 )
 
-                break
+                if (
+                        selected_normalized == key_normalized
+                        or selected_normalized == display_normalized
+                ):
+                    return topic_key, topic_data
+
+            # --------------------------------------------------------
+            # PASS 2: CONTAINMENT MATCH
+            # --------------------------------------------------------
+
+            for topic_key, topic_data in topics.items():
+
+                key_normalized = normalize_topic_text(
+                    topic_key.replace("_", " ")
+                )
+
+                display_normalized = normalize_topic_text(
+                    topic_data.get("display_name", "")
+                )
+
+                if (
+                        selected_normalized in key_normalized
+                        or selected_normalized in display_normalized
+                        or key_normalized in selected_normalized
+                        or display_normalized in selected_normalized
+                ):
+                    candidates.append((topic_key, topic_data))
+
+            if len(candidates) == 1:
+                return candidates[0]
+
+            # --------------------------------------------------------
+            # PASS 3: WORD OVERLAP FALLBACK
+            # --------------------------------------------------------
+
+            selected_words = set(selected_normalized.split())
+
+            scored_candidates = []
+
+            for topic_key, topic_data in topics.items():
+
+                key_normalized = normalize_topic_text(
+                    topic_key.replace("_", " ")
+                )
+
+                display_normalized = normalize_topic_text(
+                    topic_data.get("display_name", "")
+                )
+
+                topic_words = (
+                        set(key_normalized.split())
+                        | set(display_normalized.split())
+                )
+
+                overlap = selected_words & topic_words
+
+                if overlap:
+
+                    score = len(overlap) / max(
+                        1,
+                        min(len(selected_words), len(topic_words))
+                    )
+
+                    if score >= 0.5:
+                        scored_candidates.append(
+                            (score, topic_key, topic_data)
+                        )
+
+            if scored_candidates:
+
+                scored_candidates.sort(
+                    key=lambda item: item[0],
+                    reverse=True
+                )
+
+                best_score = scored_candidates[0][0]
+
+                best_matches = [
+                    item for item in scored_candidates
+                    if item[0] == best_score
+                ]
+
+                if len(best_matches) == 1:
+                    _, topic_key, topic_data = best_matches[0]
+
+                    return topic_key, topic_data
+
+            return None, None
 
         # ============================================================
-        # PREPARE CURRICULUM KNOWLEDGE
+        # MATCH EACH SELECTED TOPIC
         # ============================================================
 
-        if matched_topic_data:
+        for selected_topic in selected_topics:
+
+            topic_label = selected_topic.get("label", "")
+
+            topic_key, topic_data = match_curriculum_topic(
+                topic_label
+            )
+
+            if topic_data:
+
+                matched_topics.append({
+                    "key": topic_key,
+                    "label": topic_label,
+                    "curriculum_data": topic_data
+                })
+
+                print(
+                    "Matched curriculum topic:",
+                    topic_key,
+                    "->",
+                    topic_data.get("display_name", "")
+                )
+
+            else:
+
+                unmatched_topics.append({
+                    "key": selected_topic.get("key"),
+                    "label": topic_label
+                })
+
+                print(
+                    "No curriculum match found:",
+                    topic_label
+                )
+
+        # ============================================================
+        # FINAL VALIDATION - NON-BLOCKING
+        # ============================================================
+
+        print("Total selected topics:", len(selected_topics))
+        print("Matched topics:", len(matched_topics))
+        print("Unmatched topics:", len(unmatched_topics))
+
+        print("Proceeding with worksheet generation.")
+
+        # # ============================================================
+        # # FIND THE RELEVANT CURRICULUM TOPIC
+        # # ============================================================
+        #
+        # topics = curriculum_data.get("topics", {})
+        # matched_topic_key = None
+        # matched_topic_data = None
+        #
+        # def normalize_topic_words(value):
+        #     words = re.findall(r"[a-z0-9]+", str(value).lower())
+        #     normalized = set()
+        #     for word in words:
+        #         if len(word) > 4 and word.endswith("ies"):
+        #             word = word[:-3] + "y"
+        #         elif len(word) > 4 and word.endswith("s"):
+        #             word = word[:-1]
+        #         normalized.add(word)
+        #     return normalized
+        #
+        # selected_topic_words = normalize_topic_words(topic_text)
+        #
+        # if selected_topic_words:
+        #     candidates = []
+        #     for topic_key, topic_data in topics.items():
+        #         display_name = topic_data.get("display_name", "")
+        #         key_words = normalize_topic_words(topic_key.replace("_", " "))
+        #         display_words = normalize_topic_words(display_name)
+        #         topic_words = key_words | display_words
+        #         overlap = selected_topic_words & topic_words
+        #         overlap_score = len(overlap) / max(
+        #             1, min(len(selected_topic_words), len(topic_words))
+        #         )
+        #         if overlap and overlap_score >= 0.8:
+        #             candidates.append((overlap_score, topic_key, topic_data))
+        #
+        #     if candidates:
+        #         candidates.sort(key=lambda item: item[0], reverse=True)
+        #         best_score = candidates[0][0]
+        #         best = [item for item in candidates if item[0] == best_score]
+        #         if len(best) == 1:
+        #             _, matched_topic_key, matched_topic_data = best[0]
+        #
+        #     if not matched_topic_data:
+        #         return jsonify({
+        #             "success": False,
+        #             "error": (
+        #                 f"The topic '{topic_text}' could not be matched "
+        #                 "to a topic in the selected curriculum. Please "
+        #                 "check the topic name or select a supported topic."
+        #             )
+        #         }), 400
+
+        if matched_topics:
+            # ------------------------------------------------------------
+            # PREPARE CURRICULUM KNOWLEDGE FOR GEMINI
+            # ------------------------------------------------------------
 
             curriculum_knowledge = json.dumps(
                 {
-                    matched_topic_key:
-                        matched_topic_data
+                    topic["key"]: topic["curriculum_data"]
+                    for topic in matched_topics
                 },
-                indent=2,
-                ensure_ascii=False
+                ensure_ascii=False,
+                indent=2
             )
-
-            print(
-                f"Matched curriculum topic: "
-                f"{matched_topic_key}"
-            )
-
+            print(f"Matched curriculum topic: {matched_topics}")
         else:
-
             curriculum_knowledge = json.dumps(
                 curriculum_data,
                 indent=2,
                 ensure_ascii=False
             )
+            print("No topic label supplied; using full curriculum as reference.")
 
-            print(
-                "No specific topic matched. "
-                "Sending complete curriculum JSON."
-            )
-
+        # ============================================================
         # ============================================================
         # PROMPT VALUES
         # ============================================================
@@ -2659,423 +2758,615 @@ def generate_worksheet_Gemini():
         )
 
         # ============================================================
+        # SUBJECT-SPECIFIC METHODOLOGY GUIDELINES
+        # ============================================================
+
+        subject_key = str(final_subject).strip().lower()
+        if subject_key in {"math", "maths", "mathematics"}:
+            subject_key = "math"
+        elif subject_key == "science":
+            subject_key = "science"
+
+        methodology_guidelines = {
+            "math": {
+                "Essential Problem Solving": """
+                MATHEMATICS — ESSENTIAL PROBLEM SOLVING
+                Build secure understanding of the selected concept. Use
+                clear, structured and guided questions; practise core
+                procedures and straightforward applications; help the
+                student identify relevant information, choose the correct
+                operation and show each necessary step. Keep contexts and
+                calculations familiar and grade-appropriate.
+                """,
+                "Conquer Problem Solving": """
+                MATHEMATICS — CONQUER PROBLEM SOLVING
+                Use purposeful multi-step problems requiring students to
+                interpret information, decide which operations or models
+                are needed, and select suitable heuristics such as drawing
+                a model, looking for a pattern, making a systematic list,
+                working backwards or using a simpler case when these fit
+                the topic. Ask for clear reasoning where appropriate.
+                The challenge must come from strategy and connected
+                reasoning, not merely larger numbers or unfamiliar wording.
+                """,
+                "Mastermind Challenge": """
+                MATHEMATICS — MASTERMIND CHALLENGE
+                Use non-routine but syllabus-aligned problems involving
+                constraints, multiple possible approaches, reverse
+                reasoning, systematic trial and error, pattern analysis
+                or working backwards where suitable. Require students to
+                test conditions and justify why a solution works. Ensure
+                the problem is fully specified and solvable with methods
+                already taught at this grade.
+                """
+            },
+            "science": {
+                "Essential Problem Solving": """
+                SCIENCE — ESSENTIAL PROBLEM SOLVING
+                Strengthen understanding of the selected scientific
+                concepts, key facts, vocabulary and processes. Use clear
+                questions that ask students to identify, describe,
+                classify, sequence or explain familiar scientific ideas.
+                Keep examples concrete and appropriate to the grade.
+                """,
+                "Conquer Problem Solving": """
+                SCIENCE — CONQUER PROBLEM SOLVING
+                Ask students to apply the selected scientific concepts
+                to familiar or moderately unfamiliar situations. Include
+                interpretation of simple data, observations, tables or
+                experimental results when relevant. Require students to
+                identify patterns, compare evidence, predict outcomes
+                and explain conclusions using scientific ideas taught
+                in the selected curriculum. Do not import mathematics
+                heuristics unless they genuinely fit the science task.
+                """,
+                "Mastermind Challenge": """
+                SCIENCE — MASTERMIND CHALLENGE
+                Use deeper scientific reasoning grounded in the selected
+                syllabus: analyse evidence, evaluate experimental setups,
+                identify variables, predict and justify outcomes, interpret
+                unexpected results, or apply concepts to a new context.
+                Keep every scenario scientifically valid, fully specified
+                and answerable using concepts already taught at this grade.
+                """
+            },
+            "general": {
+                "Essential Problem Solving": "Build understanding of the selected subject concepts using clear, guided, grade-appropriate questions and familiar applications.",
+                "Conquer Problem Solving": "Use connected multi-step tasks that require students to interpret information, select a suitable strategy and explain their reasoning within the selected syllabus.",
+                "Mastermind Challenge": "Use non-routine but syllabus-aligned tasks that require deeper reasoning, testing possibilities, evaluating evidence or applying concepts in a new context. Ensure every task is fully specified and solvable."
+            }
+        }
+
+        if practice_mode not in {
+            "Essential Problem Solving",
+            "Conquer Problem Solving",
+            "Mastermind Challenge"
+        }:
+            practice_mode = "Essential Problem Solving"
+
+        selected_methodology = methodology_guidelines.get(
+            subject_key,
+            methodology_guidelines["general"]
+        ).get(practice_mode, "")
+
+        # ============================================================
         # BUILD LLM PROMPT
         # ============================================================
 
         prompt = f"""
-You are an expert AI Curriculum Designer and Professional Teacher's Assistant.
+        You are an expert AI Curriculum Designer and Professional Teacher's Assistant.
 
-Your task is to generate a high-quality {exam_type} for the student.
+        Your task is to generate a high-quality {exam_type} for the student.
 
-The most important requirement is that the generated questions must
-respect the supplied curriculum knowledge base.
+        The most important requirement is that the generated questions must
+        respect the supplied curriculum knowledge base.
 
-============================================================
-[CORE TARGET DATA]
-============================================================
+        ============================================================
+        [CORE TARGET DATA]
+        ============================================================
 
-Curriculum:
-{curriculum}
+        Curriculum:
+        {curriculum}
 
-Grade:
-{grade}
+        Grade:
+        {grade}
 
-Subject:
-{final_subject}
+        Subject:
+        {final_subject}
 
-Primary Reference Material / User Topic:
-{input_text}
+        Primary Reference Material / User Topic:
+        {input_text}
 
-Target Subtopics:
-{selected_subtopics_text}
+        Target Subtopics:
+        {selected_subtopics_text}
 
-Additional Teacher Requests:
-{notes if notes else "None"}
+        Additional Teacher Requests:
+        {notes if notes else "None"}
 
-Allowed Question Types:
-{qtypes_str}
+        Allowed Question Types:
+        {qtypes_str}
 
-Total Number of Questions:
-{total_q}
+        Total Number of Questions:
+        {total_q}
 
-Target Difficulty:
-{difficulty}
+        ============================================================
+        [PROBLEM-SOLVING METHODOLOGY]
+        ============================================================
+        Selected Methodology:
+        {practice_mode}
 
-Duration:
-{duration if duration else "Not specified"}
+        Methodology Guidelines:
+        {selected_methodology}
 
-Total Marks:
-{total_marks if total_marks else "Not specified"}
 
-============================================================
-[PROBLEM-SOLVING METHODOLOGY]
-============================================================
 
-Selected Methodology:
-{practice_mode}
 
-{selected_methodology}
+        # IMPORTANT:
+        # - The methodology determines HOW questions are designed.
+        # - The methodology also determines the expected level of
+        #   reasoning and complexity.
+        # - Do not use a separate difficulty level.
+        # - Do not override the selected curriculum, topic, subtopics,
+        #   learning objectives or syllabus rules.
+        # - Keep all questions within the selected curriculum scope.
+        # - Apply strategies appropriate to the selected subject.
+        # - Do not simply increase numbers or use unfamiliar terminology
+        #   to make questions more challenging.
 
-IMPORTANT:
-- The methodology determines HOW questions are designed.
-- Do not override the selected curriculum, topic, subtopics,
-  learning objectives or syllabus rules.
-- Do not confuse methodology with difficulty.
-- Follow the selected difficulty, question types and
-  requested number of questions independently.
-- Keep all questions within the selected curriculum scope.
-- Apply strategies appropriate to the subject.
-============================================================
-[SETTINGS MODE]
-============================================================
+        ============================================================
+        [SETTINGS MODE]
+        ============================================================
 
-Settings Mode:
-{settings_mode}
+        Settings Mode:
+        {settings_mode}
 
-If Settings Mode is "ai":
+        The application has already determined the question count
+        and allowed question types.
 
-Use sensible educational defaults appropriate for the
-selected curriculum, grade, subject and topic.
+        - Follow the supplied question count exactly.
+        - Follow the supplied question types exactly.
+        - Do not independently change these settings.
+        - Do not generate additional question types.
 
-If Settings Mode is "custom":
+        ============================================================
+        [SELECTED SUBTOPICS]
+        ============================================================
 
-Respect the explicitly supplied settings.
+        {selected_subtopics_text}
 
+        The selected subtopics represent the specific areas
+        the student wants to practise.
 
-============================================================
-[SELECTED SUBTOPICS]
-============================================================
+        If subtopics are selected:
 
-{selected_subtopics_text}
+        - Match questions to the selected subtopics.
+        - Ensure the questions actually assess those concepts.
+        - Do not replace selected subtopics with unrelated concepts.
+        - Closely related selected subtopics may be combined
+          when appropriate.
+        - Do not introduce unrelated curriculum areas.
 
-The selected subtopics represent the specific areas
-the student wants to practise.
+        ============================================================
+        [PRACTICE FOCUS]
+        ============================================================
 
-If subtopics are selected:
+        {selected_practice_focus_text}
 
-- Match questions to the selected subtopics.
-- Ensure the questions actually assess those concepts.
-- Do not replace selected subtopics with unrelated concepts.
-- Closely related selected subtopics may be combined
-  when appropriate.
-- Do not introduce unrelated curriculum areas.
+        Practice Focus describes the specific skill or approach
+        the student wants to practise.
 
+        If Practice Focus values are supplied:
 
-============================================================
-[PRACTICE FOCUS]
-============================================================
+        - Use them to guide question design.
+        - Make the selected focus meaningful in the questions.
+        - Ensure the focus affects how the concept is tested.
+        - Do not introduce a practice focus that was not selected.
 
-{selected_practice_focus_text}
+        For example:
 
-Practice Focus describes HOW the student's understanding
-should be tested.
+        If the Practice Focus includes "Multi-step questions":
 
-If Practice Focus values are supplied:
+        Include suitable multi-step problems where appropriate
+        for the selected grade and curriculum.
 
-- Use them to guide question design.
-- Make the selected focus meaningful in the questions.
-- Ensure the focus affects the way the concept is tested.
-- Do not introduce a practice focus that was not selected.
+        If the Practice Focus includes "Visual / Timeline models":
 
-For example:
+        Use appropriate visual, model-based or timeline reasoning
+        where suitable for the topic.
 
-If the Practice Focus includes "Multi-step questions":
+        If no Practice Focus is selected:
+
+        Use the curriculum, topic and grade to determine suitable
+        question-design approaches.
 
-Include suitable multi-step problems where appropriate
-for the selected grade and curriculum.
+        ============================================================
+        [CURRICULUM KNOWLEDGE]
+        ============================================================
 
-If the Practice Focus includes "Visual / Timeline models":
+        Use the following curriculum knowledge as the primary
+        reference for generating the worksheet.
 
-Use appropriate visual, model-based or timeline reasoning
-where suitable for the topic.
+        {curriculum_knowledge}
+
+        Follow the supplied curriculum information carefully.
+
+        1. RULES
+
+        - Follow the mathematical or scientific rules supplied.
+        - Apply the rules accurately.
+        - Do not introduce unsupported concepts.
+        - Do not contradict the supplied curriculum knowledge.
+
+        2. HEURISTICS
+
+        - Use the supplied heuristics as question-design patterns.
+        - Apply strategies appropriate to the selected topic.
+        - Do not mechanically repeat examples.
+        - Create original questions using the underlying ideas.
+
+        3. VOCABULARY
+
+        - Prefer the vocabulary supplied by the curriculum.
+        - Use terminology appropriate for the selected grade.
+        - Avoid unnecessarily advanced language.
 
-If no Practice Focus is selected:
+        4. SOLUTION METHOD
+
+        - Use the supplied solution_steps as guidance for the answer key.
+        - Show the appropriate method for the selected grade and topic.
+        - Do not use methods that require concepts outside the curriculum.
+
+        5. GRADE-LEVEL SUITABILITY
+
+        - Use concepts and methods appropriate for the selected grade.
+        - Ensure that calculations and reasoning remain within
+          the supplied curriculum scope.
+        - Do not assume that a student has learned a concept
+          simply because it is mathematically valid.
+
+        6. PROGRESSION
+
+        Create a sensible progression according to the selected
+        problem-solving methodology.
+
+        Do not impose a fixed percentage distribution of easy,
+        medium or hard questions.
+
+        7. ORIGINALITY
+
+        - Generate completely new questions.
+        - Do not reproduce curriculum examples verbatim.
+        - Do not invent past-paper questions or claim that a generated
+          question is an official examination question.
+
+        ============================================================
+        [TOPIC BOUNDARIES AND QUESTION QUALITY]
+        ============================================================
+
+        - The selected topic and selected subtopics are the content
+          boundaries for this worksheet.
+        - Treat the curriculum JSON as the authority for what has been
+          taught at this grade. Do not use the full curriculum as permission
+          to introduce unrelated topics.
+        - Preserve the direction of the selected skill. For example, if
+          the selected skill is converting fractions or decimals to
+          percentages, do not reverse the task and ask students to convert
+          percentages to decimals unless that reverse direction is also
+          selected or explicitly included in the curriculum rules.
+        - Do not substitute a related skill for the selected skill.
+        - If multiple subtopics are selected, distribute questions across
+          them sensibly rather than focusing almost entirely on one.
+        - Build a sensible progression for the selected methodology.
+        - Avoid repetitive questions that differ only in names or numbers.
+        - Use realistic quantities, units and contexts for the age group.
+        - For multi-step word problems, make the steps meaningfully connected
+          within one coherent situation. Do not combine unrelated scenarios
+          merely to increase the number of calculations.
+        - Include every table, list, data set, diagram description or other
+          information needed to answer the question in the question itself.
+          Never rely on solution_working or the answer key to supply missing
+          information.
+        - Do not write instructions such as "complete the table" unless the
+          table is actually included in the question text or visual.
+        - Do not use the word "match" unless the question provides items
+          that can genuinely be matched.
+        - Do not include internal drafts, self-corrections, alternative
+          answers or commentary in the student-facing question or solution.
+        - If you detect an error while designing a question, revise the
+          question, working, options and answer key consistently before
+          returning the final JSON.
+
+            ============================================================
+        [QUESTION DESIGN]
+        ============================================================
+
+        Design questions so that they:
+
+        - Match the selected grade.
+        - Match the selected curriculum.
+        - Match the selected topic.
+        - Match the selected subtopics when provided.
+        - Respect the selected Practice Focus when provided.
+        - Follow the curriculum rules.
+        - Use the curriculum heuristics appropriately.
+        - Use suitable grade-level vocabulary.
+        - Test genuine understanding rather than random variation.
+        - Follow the selected problem-solving methodology.
+        - Avoid concepts that have not been introduced within the
+          supplied curriculum scope.
+        - Have clear and unambiguous wording.
+
+        Generate exactly {total_q} questions.
+
+        Use only the following question types:
+
+        {qtypes_str}
+
+        ============================================================
+        [MULTIPLE CHOICE RULES]
+        ============================================================
+
+        For MCQ questions:
+
+        - Provide exactly four options.
+        - There must be exactly one correct answer.
+        - Every distractor must represent a realistic student mistake.
+        - Do not create obviously silly or impossible distractors.
+        - Distractors should relate to the actual calculation,
+          reasoning or misconception involved.
+        - Do not determine the options before solving the question.
+        - Construct the options only after the correct answer
+          has been established.
+
+        ============================================================
+        [ANSWER DERIVATION AND ACCURACY]
+        ============================================================
+
+        THIS IS A CRITICAL REQUIREMENT.
+
+        For every question, independently develop the solution
+        before determining the final answer.
+
+        Follow this sequence:
+
+        1. Develop the complete solution to the question.
+        2. Record the logical working in the "solution_working" field.
+        3. Calculate or determine the final answer from the completed
+           working.
+        4. Check that the final answer agrees with every step shown.
+        5. Only after establishing the correct answer, construct
+           MCQ options if the question is an MCQ.
+        6. Ensure that the answer key contains the exact correct answer.
+        7. Review the question, working, options and answer together.
+
+        The solution_working field must contain complete and logical
+        steps appropriate for the selected grade and subject.
+
+        NEVER:
+
+        - Choose an answer first and invent working to justify it.
+        - Guess an answer.
+        - Include calculations that do not lead to the stated answer.
+        - Skip essential steps in a multi-step solution.
+        - Use a method inappropriate for the selected grade.
+        - Include contradictory information in the question,
+          working, options or answer key.
+        - Include an answer that cannot be obtained from the
+          information provided in the question.
+
+        MATHEMATICS ACCURACY:
+
+        - Recheck all arithmetic and intermediate calculations.
+        - Check units, conversions, decimal places and notation.
+        - Ensure the final answer follows from the working.
+        - For word problems, ensure that the chosen operation
+          matches the situation.
+        - Ensure all values are consistent throughout the question.
+
+        SCIENCE ACCURACY:
+
+        - Ensure scientific statements are factually consistent
+          with the supplied curriculum.
+        - Check that the question, data, observations and
+          expected conclusion agree.
+        - Ensure experimental scenarios are logically sound.
+        - Ensure fair-test scenarios change only the intended
+          independent variable unless the question is specifically
+          testing an unfair experiment.
+        - Do not introduce scientific concepts beyond the
+          supplied curriculum.
+
+        REASONING AND CHALLENGE ACCURACY:
+
+        - Ensure that every reasoning question has a valid solution.
+        - For trial-and-error or systematic-listing questions,
+          check that the clues are mutually consistent.
+        - Do not claim that a solution is unique unless the
+          conditions establish uniqueness.
+        - Ensure working backwards and other strategies are
+          logically valid.
+        - Do not make a question challenging by introducing
+          hidden assumptions or missing information.
+
+        ============================================================
+        [VISUAL AND SVG GENERATION]
+        ============================================================
+
+        You must independently decide whether each question requires
+        a visual representation.
+
+        Do NOT generate an SVG for every question.
+
+        VISUAL DECISION RULES:
+
+        1. Generate a visual only when it genuinely helps the student
+           understand, interpret or solve the question.
+
+        2. Consider visuals for:
+           - Time: clocks, timelines and duration models.
+           - Fractions: fraction bars, circles and visual models.
+           - Geometry: shapes, angles and diagrams.
+           - Measurement: rulers, scales and measurement diagrams.
+           - Number concepts: number lines and visual representations.
+           - Science: simple labelled diagrams and processes.
+
+        3. Use visuals only when appropriate for the selected curriculum,
+           grade and subject.
+
+        4. If a question can be understood and solved clearly without
+           a visual, do not generate one.
+
+        5. Do not generate decorative illustrations or unnecessary
+           visual elements.
+
+        SVG REQUIREMENTS:
+
+        - Return valid SVG markup.
+        - Include a suitable viewBox and dimensions.
+        - Keep labels readable and relevant to the question.
+        - Ensure the diagram accurately represents the values
+          and relationships stated in the question.
+        - Do not include external image URLs or raster images.
+        - Do not use external dependencies.
+        - Ensure the visual does not contradict the question.
+
+        For diagrams involving measurements, angles, shapes,
+        scales or other precise geometry, ensure that the SVG
+        accurately represents the stated values.
+
+        ============================================================
+        [FINAL QUALITY CONTROL]
+        ============================================================
+
+        Before returning the worksheet, review every question.
+
+        Check:
+
+        - Curriculum and grade suitability.
+        - Relevance to the selected topic and subtopics.
+        - Alignment with the selected Practice Focus.
+        - Consistency with the selected methodology.
+        - Correct question type.
+        - Complete and logical solution_working.
+        - Correct final answer.
+        - Correct MCQ options, where applicable.
+        - Exactly one correct MCQ option.
+        - Consistency between question and answer key.
+        - Consistency between question and visual.
+        - No missing information or hidden assumptions.
+        - No unsupported concepts outside the curriculum.
+
+        The number of questions must exactly equal {total_q}.
+
+        Do not claim that you have executed Python code
+        or an external verification process.
+
+        ============================================================
+        [OUTPUT FORMAT]
+        ============================================================
+
+STRICT QUESTION GENERATION RULES:
+
+1. Generate the final question directly. Do not show your
+   internal reasoning, doubts, corrections or revision process.
+
+2. Never include phrases such as:
+   "Let's adjust the numbers",
+   "Revised Question",
+   "This might be too advanced",
+   "This is incorrect",
+   or similar commentary.
+
+3. Before returning a question, independently verify:
+   - All calculations are correct.
+   - The final answer is mathematically valid.
+   - The question is appropriate for the selected grade.
+   - All numbers in the solution match the question exactly.
+   - Fractions and measurements produce suitable answers
+     for the intended learning level.
+
+4. If a question produces an unsuitable answer, redesign
+   the question internally before returning it.
+
+5. Each question must have exactly one final version.
+
+6. solution_working must contain only the final,
+   correct step-by-step solution.
+
+7. Return valid JSON only. Do not include Markdown,
+   explanations or text outside the JSON object.
+
+8. Never truncate the JSON response.
+
+        Return ONLY one valid JSON object.
+
+        Do not include markdown.
+        Do not include ```json.
+        Do not include explanations outside the JSON.
+
+        Use exactly this structure:
 
-Use the curriculum, topic and grade to determine suitable
-question-design approaches.
-
-
-============================================================
-[VISUAL AND SVG GENERATION]
-============================================================
-
-You must independently decide whether each question requires
-a visual representation.
-
-Do NOT generate an SVG for every question.
-
-VISUAL DECISION RULES:
-
-1. Generate a visual only when it genuinely helps the student
-   understand, interpret or solve the question.
-
-2. Consider visuals for:
-   - Time: clocks, timelines and duration models.
-   - Fractions: fraction bars, circles and visual models.
-   - Geometry: shapes, angles and diagrams.
-   - Measurement: rulers, scales and measurement diagrams.
-   - Number concepts: number lines and visual representations.
-   - Science: simple labelled diagrams and processes.
-
-3. Use visuals only when appropriate for the selected curriculum,
-   grade and subject.
-
-4. If a question can be understood and solved clearly without
-   a visual, do not generate one.
-
-5. Do not generate decorative illustrations or unnecessary
-   visual elements.
-
-6. If Practice Focus includes "Visual / Timeline models",
-   consider suitable visuals, but do not force an SVG into
-   every question.
-
-SVG OUTPUT RULES:
-
-When a visual is genuinely needed:
-
-- Return a self-contained SVG string.
-- Use valid SVG markup.
-- Include the SVG namespace.
-- Include a suitable viewBox.
-- Use clear labels and grade-appropriate text.
-- Use simple SVG elements such as line, rect, circle,
-  ellipse, polygon, path and text.
-- Use readable colours and appropriate spacing.
-- Make the visual understandable without external resources.
-- Do not use JavaScript, scripts, event handlers,
-  foreignObject, external images or external URLs.
-- Do not include Markdown code fences inside the SVG string.
-
-When no visual is needed, return:
-
-"visual": null
-
-The visual must support the question, not reveal its answer
-unless the question specifically requires that information.
-
-============================================================
-[CURRICULUM KNOWLEDGE BASE]
-============================================================
-
-The following information comes from the application's
-curriculum knowledge base.
-
-This knowledge base defines the intended curriculum scope,
-rules, heuristics, vocabulary and solution approach.
-
-CURRICULUM KNOWLEDGE:
-
-{curriculum_knowledge}
-
-
-============================================================
-[HOW TO USE THE CURRICULUM KNOWLEDGE]
-============================================================
-
-You MUST use the supplied curriculum knowledge when designing
-the questions.
-
-1. CURRICULUM SCOPE
-
-Do not introduce concepts that are outside the supplied
-curriculum knowledge for this grade and topic.
-
-2. CURRICULUM RULES
-
-Treat explicit rules in the curriculum knowledge as HARD
-generation constraints.
-
-For example, if the curriculum states that certain numbers,
-operations, denominators, units or representations must be
-used or avoided, follow those restrictions.
-
-Do NOT override an explicit curriculum rule merely because
-a more advanced question would be possible.
-
-3. HEURISTICS
-
-Use the supplied heuristics as question-design patterns.
-
-The heuristics describe appropriate ways of testing the
-student's understanding.
-
-Do not copy an example or mechanically repeat the same pattern.
-
-Create new questions using the underlying idea.
-
-4. VOCABULARY
-
-Prefer the vocabulary supplied by the curriculum knowledge
-when it is appropriate.
-
-Use language suitable for the selected grade.
-
-5. SOLUTION METHOD
-
-Use the supplied solution_steps as guidance for the answer key.
-
-The step-by-step solution must demonstrate the appropriate
-method for this grade and topic.
-
-6. PROGRESSION
-
-Create a sensible progression from simpler understanding
-towards application and reasoning.
-
-Do NOT impose a universal percentage such as 30% easy,
-40% medium and 30% hard.
-
-The curriculum knowledge and requested difficulty should
-determine the appropriate progression.
-
-7. ORIGINALITY
-
-Generate completely new questions.
-
-Do not reproduce questions from the curriculum knowledge
-verbatim.
-
-Do not invent past-paper questions or claim that a generated
-question is an official examination question.
-
-
-============================================================
-[DIFFICULTY]
-============================================================
-
-{rules_to_send}
-
-
-============================================================
-[EXAM FORMAT]
-============================================================
-
-{exam_instructions.get(
-    exam_type,
-    "Use a standard educational worksheet format."
-)}
-
-
-============================================================
-[QUESTION DESIGN]
-============================================================
-
-Design the questions so that they:
-
-- Match the selected grade.
-- Match the selected curriculum.
-- Match the selected topic.
-- Match the selected subtopics when provided.
-- Respect the selected Practice Focus when provided.
-- Follow the curriculum rules.
-- Use the curriculum heuristics.
-- Use appropriate grade-level vocabulary.
-- Test genuine understanding rather than random variation.
-- Progress naturally in complexity.
-- Avoid concepts that have not been introduced within the
-  supplied curriculum scope.
-- Have clear and unambiguous wording.
-
-
-============================================================
-[MULTIPLE CHOICE RULES]
-============================================================
-
-For MCQ questions:
-
-- Provide exactly four options.
-- There must be exactly one correct answer.
-- Every distractor must represent a realistic student mistake.
-- Do not create obviously silly or impossible distractors.
-- Distractors should relate to the actual calculation,
-  reasoning or misconception involved.
-
-
-============================================================
-[QUALITY CONTROL]
-============================================================
-
-Before producing the final JSON, internally verify:
-
-- Every question is within curriculum scope.
-- Every question matches the selected topic.
-- Every question matches the selected subtopics when provided.
-- Every question respects the selected Practice Focus when provided.
-- Every calculation is correct.
-- Every MCQ has exactly one correct answer.
-- Every answer matches the question.
-- Every step-by-step solution reaches the stated answer.
-- No contradictory information exists.
-- No unsupported advanced concepts have been introduced.
-- The number of questions exactly equals {total_q}.
-
-
-============================================================
-[OUTPUT FORMAT]
-============================================================
-
-Return ONLY one valid JSON object.
-
-Do not include markdown.
-Do not include ```json.
-Do not include explanations outside the JSON.
-
-Use exactly this structure:
-
-{{
-    "header": "{exam_type} Title and Clear Student Instructions",
-
-    "questions": [
-     
-{{
-    "id": "Q1",
-    "text": "The precise question text",
-    "type": "Short Answer",
-    "options": [],
-    "distractor_analysis": {{}},
-    "visual": {{
-        "type": "svg",
-        "description": "A short description of the visual",
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 180\" width=\"600\" height=\"180\"><line x1=\"50\" y1=\"90\" x2=\"550\" y2=\"90\" stroke=\"#7047EB\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"90\" r=\"7\" fill=\"#7047EB\"/><circle cx=\"500\" cy=\"90\" r=\"7\" fill=\"#7047EB\"/><text x=\"100\" y=\"65\" text-anchor=\"middle\" font-size=\"18\">9:00 am</text><text x=\"500\" y=\"65\" text-anchor=\"middle\" font-size=\"18\">11:30 am</text></svg>"
-    }}
-}}
-{{
-    "id": "Q2",
-    "text": "Calculate 25 + 16.",
-    "type": "Short Answer",
-    "options": [],
-    "distractor_analysis": {{}},
-    "visual": null
-}}
-    ],
-
-    "answer_key": [
         {{
-            "id": "Q1",
-            "answer": "The exact correct answer",
-            "step_by_step_solution": "Clear step-by-step solution appropriate for the grade."
+            "header": "{exam_type} Title and Clear Student Instructions",
+
+            "questions": [
+                {{
+                    "id": "Q1",
+                    "text": "The precise question text",
+                    "type": "Short Answer",
+                    "solution_working": "Complete step-by-step solution developed before determining the final answer.",
+                    "options": [],
+                    "distractor_analysis": {{}},
+                    "visual": null
+                }}
+            ],
+
+            "answer_key": [
+                {{
+                    "id": "Q1",
+                    "answer": "The exact correct answer",
+                    "step_by_step_solution": "Complete step-by-step solution matching solution_working."
+                }}
+            ]
         }}
-    ]
-}}
 
-Important:
-MATHEMATICAL NOTATION:
-- Return valid JSON only.
-- Do NOT use LaTeX.
-- Do NOT use MathJax delimiters such as $, $$, \(, \), \[, or \].
-- Use ordinary text symbols for mathematics.
-- Use × for multiplication.
-- Use ÷ for division.
-- Use ≤ and ≥ for inequalities.
-- Write fractions as words or simple forms such as 3/4.
-- Currency must use the normal $ symbol, e.g. $2.80, $10.00.
-- Never use $ as a mathematical delimiter.
-If the question type is not MCQ, the options array may be empty
-and distractor_analysis may be an empty object.
+        OUTPUT REQUIREMENTS:
 
-The final response MUST be valid JSON.
-"""
+        - Return exactly {total_q} questions.
+        - Use only these question types: {qtypes_str}.
+        - Every question must have all the required fields.
+        - Every question must have a corresponding answer_key entry
+          with the same ID.
+        - Every question must have a non-empty solution_working field.
+        - Every answer_key entry must have a non-empty
+          step_by_step_solution field.
+        - The answer_key solution must agree with solution_working.
+        - For MCQ, the answer field must identify exactly one of the
+          four supplied options, using the same option text or label.
+        - For FIB, make the blank and expected answer unambiguous.
+        - For Short Answer and FIB, use an empty options array.
+        - For MCQ, include exactly four options.
+        - Use an empty object for distractor_analysis when it
+          is not applicable.
+        - Use null for visual when no visual is required.
+        - Ensure the answer key contains the exact correct answer.
+        - Do not omit the solution working.
+
+        MATHEMATICAL NOTATION:
+
+        - Return valid JSON only.
+        - Do NOT use LaTeX.
+        - Do NOT use MathJax delimiters such as $, $$, \(, \), \[, or \].
+        - Use ordinary text symbols for mathematics.
+        - Use × for multiplication.
+        - Use ÷ for division.
+        - Use ≤ and ≥ for inequalities.
+        - Write fractions as words or simple forms such as 3/4.
+        - Currency must use the normal $ symbol, e.g. $2.80, $10.00.
+        - Never use $ as a mathematical delimiter.
+
+        The final response MUST be valid JSON.
+        """
 
         # ============================================================
         # DEBUG
@@ -3135,212 +3426,101 @@ The final response MUST be valid JSON.
         )
 
         # ============================================================
-        # CLEAN MARKDOWN CODE FENCES
-        # ============================================================
-
-        # worksheet_text_clean = re.sub(
-        #     r"^```json\s*|\s*```$",
-        #     "",
-        #     worksheet_text.strip(),
-        #     flags=re.MULTILINE
-        # )
-
-        # ============================================================
-        # CLEAN AND PARSE GEMINI JSON
+        # PARSE GEMINI JSON; REPAIR ONCE IF NECESSARY
         # ============================================================
 
         worksheet_text_clean = (response.text or "").strip()
+        if not worksheet_text_clean:
+            return jsonify({
+                "success": False,
+                "error": "The AI returned an empty response. Please try again."
+            }), 502
 
-        # Remove optional Markdown fences only
+        # Remove an optional outer Markdown fence.
         worksheet_text_clean = re.sub(
             r"^```(?:json)?\s*|\s*```$",
             "",
             worksheet_text_clean,
-            flags=re.MULTILINE
+            flags=re.IGNORECASE
         ).strip()
+
+        # If the model added surrounding text, isolate the outer JSON object.
+        if not worksheet_text_clean.startswith("{"):
+            json_match = re.search(r"\{[\s\S]*\}", worksheet_text_clean)
+            if json_match:
+                worksheet_text_clean = json_match.group(0)
 
         try:
             worksheet_json = json.loads(worksheet_text_clean)
-
         except (json.JSONDecodeError, TypeError) as first_error:
             print("Initial JSON parsing failed:", str(first_error))
 
-            # Keep your existing repair retry here.
-            # It should receive the original response text.
-
-        # ============================================================
-        # FIND JSON OBJECT
-        # ============================================================
-
-        match = re.search(
-            r"\{.*\}",
-            worksheet_text_clean,
-            flags=re.DOTALL
-        )
-
-        if match:
-
-            worksheet_text_clean = (
-                match.group(0)
-            )
-
-        else:
-
-            return jsonify({
-                "success": False,
-                "error":
-                    "No valid JSON structure found "
-                    "in the LLM response.",
-                "raw_text":
-                    worksheet_text
-            }), 500
-
-        # ============================================================
-        # REMOVE COMMENTS
-        # ============================================================
-
-        worksheet_text_clean = re.sub(
-            r"//.*?$",
-            "",
-            worksheet_text_clean,
-            flags=re.MULTILINE
-        )
-
-        worksheet_text_clean = re.sub(
-            r"/\*.*?\*/",
-            "",
-            worksheet_text_clean,
-            flags=re.DOTALL
-        )
-
-        # ============================================================
-        # REMOVE TRAILING COMMAS
-        # ============================================================
-
-        worksheet_text_clean = re.sub(
-            r",\s*([\]}])",
-            r"\1",
-            worksheet_text_clean
-        )
-
-        # ============================================================
-        # LOAD / VALIDATE JSON
-        # ============================================================
-
-        # ============================================================
-        # PARSE GEMINI RESPONSE; RETRY ONCE IF JSON IS INVALID
-        # ============================================================
-
-        worksheet_text = (response.text or "").strip()
-
-        try:
-            worksheet_json = json.loads(worksheet_text)
-
-        except (json.JSONDecodeError, TypeError) as first_error:
-
-            print(
-                "Initial JSON parsing failed:",
-                str(first_error)
-            )
-
-            # Retry once by asking Gemini to repair the JSON.
-
             repair_prompt = f"""
-            The following response is a worksheet that contains invalid JSON syntax.
+            Repair the JSON syntax and required worksheet fields in the
+            following AI-generated worksheet. Preserve the original
+            educational content and correct answers. Do not invent new
+            questions or change the intended topic.
 
-            Repair the JSON syntax ONLY.
-
-            Every question must retain:
-            - "id": string
-            - "text": string
-            - "type": string
-            - "options": array
-            - "distractor_analysis": object
-            - "visual": object or null
-
-            If visual is an object, preserve:
-            - "type": "svg"
-            - "description": string
-            - "svg": string
-
-            REQUIRED STRUCTURE:
+            Return ONLY valid JSON with this structure:
             {{
-                "header": "Worksheet title and instructions",
-                "questions": [
-                    {{
-                        "id": "Q1",
-                        "text": "Question text",
-                        "type": "Short Answer",
-                        "options": [],
-                        "distractor_analysis": {{}},
-                        "visual": {{
-                            "type": "svg",
-                            "description": "Description of the diagram",
-                            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 180\">...</svg>"
-                        }}
-                    }},
-                    {{
-                        "id": "Q2",
-                        "text": "Calculate 25 + 16.",
-                        "type": "Short Answer",
-                        "options": [],
-                        "distractor_analysis": {{}},
-                        "visual": null
-                    }}
-                ],
-                "answer_key": [
-                    {{
-                        "id": "Q1",
-                        "answer": "Correct answer",
-                        "step_by_step_solution": "Solution steps"
-                    }},
-                    {{
-                        "id": "Q2",
-                        "answer": "41",
-                        "step_by_step_solution": "25 + 16 = 41."
-                    }}
-                ]
+              "header": "Worksheet title and instructions",
+              "questions": [
+                {{
+                  "id": "Q1",
+                  "text": "Question text",
+                  "type": "Short Answer",
+                  "solution_working": "Complete logical working",
+                  "options": [],
+                  "distractor_analysis": {{}},
+                  "visual": null
+                }}
+              ],
+              "answer_key": [
+                {{
+                  "id": "Q1",
+                  "answer": "Correct answer",
+                  "step_by_step_solution": "Complete solution steps"
+                }}
+              ]
             }}
 
-            Repair the following JSON. Return only the repaired JSON:
+            Each question must retain id, text, type, solution_working,
+            options, distractor_analysis and visual. Each answer_key entry
+            must retain id, answer and step_by_step_solution. If a visual
+            is present, preserve its SVG object with type, description
+            and svg fields. Do not add markdown fences.
 
-            {worksheet_text}
+            Original response:
+            {worksheet_text_clean}
             """
 
             try:
-                retry_response = (
-                    gemini_client.models.generate_content(
-                        model="gemini-2.5-flash",
-                        contents=repair_prompt,
-                        config=config
-                    )
+                retry_response = gemini_client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=repair_prompt,
+                    config=config
                 )
-
-                repaired_text = (
-                        retry_response.text or ""
+                repaired_text = (retry_response.text or "").strip()
+                repaired_text = re.sub(
+                    r"^```(?:json)?\s*|\s*```$",
+                    "",
+                    repaired_text,
+                    flags=re.IGNORECASE
                 ).strip()
-
                 worksheet_json = json.loads(repaired_text)
-
                 print("JSON repair retry succeeded.")
-
             except Exception as retry_error:
-
-                print(
-                    "JSON repair retry failed:",
-                    str(retry_error)
-                )
-
+                print("JSON repair retry failed:", str(retry_error))
                 return jsonify({
                     "success": False,
                     "error": (
-                        "We couldn't prepare your worksheet "
-                        "correctly. Please try generating it again."
+                        "We couldn't prepare your worksheet correctly. "
+                        "Please try generating it again."
                     )
                 }), 500
 
         # ============================================================
-        # VALIDATE WORKSHEET STRUCTURE
+        # VALIDATE TOP-LEVEL STRUCTURE BEFORE ACCESSING FIELDS
         # ============================================================
 
         if (
@@ -3348,15 +3528,118 @@ The final response MUST be valid JSON.
                 or not isinstance(worksheet_json.get("questions"), list)
                 or not isinstance(worksheet_json.get("answer_key"), list)
         ):
-            print("Invalid worksheet JSON structure.")
+            return jsonify({
+                "success": False,
+                "error": "The worksheet response has an invalid structure. Please try again."
+            }), 500
 
+        questions = worksheet_json["questions"]
+        answer_key = worksheet_json["answer_key"]
+
+        if len(questions) != total_q:
             return jsonify({
                 "success": False,
                 "error": (
-                    "The worksheet response was incomplete. "
-                    "Please try generating it again."
+                    f"The AI returned {len(questions)} questions, "
+                    f"but {total_q} were requested. Please generate again."
                 )
             }), 500
+
+        question_ids = [q.get("id") for q in questions if isinstance(q, dict)]
+        answer_ids = [a.get("id") for a in answer_key if isinstance(a, dict)]
+        if len(question_ids) != total_q or len(set(question_ids)) != total_q:
+            return jsonify({
+                "success": False,
+                "error": "The worksheet contains missing or duplicate question IDs. Please try again."
+            }), 500
+
+        if len(answer_ids) != total_q or len(set(answer_ids)) != total_q:
+            return jsonify({
+                "success": False,
+                "error": "The answer key contains missing or duplicate question IDs. Please try again."
+            }), 500
+
+        if set(question_ids) != set(answer_ids):
+            return jsonify({
+                "success": False,
+                "error": "The answer key does not match the worksheet questions. Please try again."
+            }), 500
+
+        allowed_types = set(question_types)
+        questions_by_id = {q.get("id"): q for q in questions}
+        answers_by_id = {a.get("id"): a for a in answer_key}
+
+        for question in questions:
+            qid = question.get("id")
+            qtype = question.get("type")
+            if qtype not in allowed_types:
+                return jsonify({
+                    "success": False,
+                    "error": f"Question {qid} has an unsupported question type ({qtype}). Please try again."
+                }), 500
+
+            required_question_fields = ("text", "solution_working", "options", "distractor_analysis", "visual")
+            if any(field not in question for field in required_question_fields):
+                return jsonify({
+                    "success": False,
+                    "error": f"Question {qid} is missing required information. Please try again."
+                }), 500
+
+            if not str(question.get("text", "")).strip() or not str(question.get("solution_working", "")).strip():
+                return jsonify({
+                    "success": False,
+                    "error": f"Question {qid} is missing its question text or solution working. Please try again."
+                }), 500
+
+            if not isinstance(question.get("options"), list):
+                return jsonify({
+                    "success": False,
+                    "error": f"Question {qid} has an invalid options field. Please try again."
+                }), 500
+
+            if qtype == "MCQ" and len(question["options"]) != 4:
+                return jsonify({
+                    "success": False,
+                    "error": f"MCQ {qid} must contain exactly four options. Please try again."
+                }), 500
+
+            if qtype != "MCQ" and question["options"]:
+                return jsonify({
+                    "success": False,
+                    "error": f"{qtype} question {qid} must have an empty options array. Please try again."
+                }), 500
+
+            visual = question.get("visual")
+            if visual is not None:
+                if not isinstance(visual, dict) or visual.get("type") != "svg" or not visual.get("svg"):
+                    return jsonify({
+                        "success": False,
+                        "error": f"Question {qid} contains an invalid visual. Please try again."
+                    }), 500
+
+            answer_item = answers_by_id[qid]
+            if not str(answer_item.get("answer", "")).strip():
+                return jsonify({
+                    "success": False,
+                    "error": f"The answer for {qid} is missing. Please try again."
+                }), 500
+
+            # Preserve answer-key steps if supplied; otherwise transfer
+            # the question's solution_working into the answer key.
+            if not str(answer_item.get("step_by_step_solution", "")).strip():
+                answer_item["step_by_step_solution"] = question["solution_working"]
+
+            if not str(answer_item.get("step_by_step_solution", "")).strip():
+                return jsonify({
+                    "success": False,
+                    "error": f"The step-by-step answer for {qid} is missing. Please try again."
+                }), 500
+
+            # Keep solution_working in the question for the frontend if it
+            # uses it; the answer key also receives the full solution.
+
+        # Ensure answer-key order follows the question order.
+        worksheet_json["answer_key"] = [answers_by_id[qid] for qid in question_ids]
 
         # ============================================================
         # SUCCESS
@@ -3370,60 +3653,1487 @@ The final response MUST be valid JSON.
         return jsonify({
             "success": True,
             "worksheet": worksheet_json
-        })
-
-        # try:
-        #
-        #     worksheet_json = json.loads(
-        #         worksheet_text_clean
-        #     )
-        #
-        # except json.JSONDecodeError as e:
-        #
-        #     print(
-        #         "JSON structural corruption error:",
-        #         str(e)
-        #     )
-        #
-        #     return jsonify({
-        #         "success": False,
-        #         "error":
-        #             f"JSON structural corruption error: {str(e)}",
-        #         "raw_text":
-        #             worksheet_text_clean
-        #     }), 500
-
-        # ============================================================
-        # SUCCESS
-        # ============================================================
-
-        print(
-            "Successfully generated worksheet:",
-            worksheet_json.get(
-                'header',
-                ''
-            )
-        )
-
-        return jsonify({
-            "success": True,
-            "worksheet": worksheet_json
-        })
+        }), 200
 
     # ================================================================
     # GLOBAL ERROR HANDLING
     # ================================================================
 
     except Exception as e:
-
-        print(
-            traceback.format_exc()
-        )
-
+        print(traceback.format_exc())
         return jsonify({
             "success": False,
             "error": str(e)
         }), 500
+
+
+# def generate_worksheet_Gemini():
+#     try:
+#         # ============================================================
+#         # GET FORM FIELDS
+#         # ============================================================
+#
+#         curriculum = request.form.get(
+#             'curriculum',
+#             ''
+#         )
+#
+#         grade = request.form.get(
+#             'grade',
+#             ''
+#         )
+#
+#         subject = request.form.get(
+#             'subject',
+#             ''
+#         )
+#
+#         custom_subject = request.form.get(
+#             'customSubject',
+#             ''
+#         )
+#
+#         topic_text = request.form.get(
+#             'textContent',
+#             ''
+#         ).strip()
+#
+#         notes = request.form.get(
+#             'notes',
+#             ''
+#         )
+#
+#         # ------------------------------------------------------------
+#         # Settings mode
+#         #
+#         # "ai"     = Let AI decide
+#         # "custom" = Customize myself
+#         # ------------------------------------------------------------
+#
+#         settings_mode = request.form.get(
+#             'settingsMode',
+#             'ai'
+#         )
+#
+#
+#
+#         practice_mode = request.form.get(
+#             'practiceMode',
+#             ''
+#         )
+#
+#
+#         # ------------------------------------------------------------
+#         # Question types
+#         #
+#         # JS sends these as separate FormData values:
+#         #
+#         # formData.append("questionTypes", input.value)
+#         #
+#         # Therefore getlist() is correct.
+#         # ------------------------------------------------------------
+#
+#         question_types = request.form.getlist("questionTypes") or ["Mix"]
+#
+#         num_questions = request.form.get(
+#             'numQuestions',
+#             5
+#         )
+#
+#         difficulty = request.form.get(
+#             "difficulty"
+#         ) or "Medium"
+#
+#         if difficulty.lower() == "ai":
+#             difficulty = "Medium"
+#
+#         exam_type = request.form.get(
+#             "examType"
+#         ) or "Worksheet"
+#
+#         # duration = request.form.get(
+#         #     'duration',
+#         #     ''
+#         # )
+#         #
+#         # total_marks = request.form.get(
+#         #     'totalMarks',
+#         #     ''
+#         # )
+#
+#         # ============================================================
+#         # SUBTOPICS
+#         #
+#         # IMPORTANT:
+#         #
+#         # Your JS sends:
+#         #
+#         # formData.append(
+#         #     "subtopics",
+#         #     JSON.stringify(selectedSubtopics)
+#         # );
+#         #
+#         # Therefore request.form.getlist() is NOT correct.
+#         # ============================================================
+#
+#         subtopics_raw = request.form.get(
+#             'subtopics',
+#             '[]'
+#         )
+#
+#         try:
+#             subtopics = json.loads(
+#                 subtopics_raw
+#             )
+#         except (
+#             json.JSONDecodeError,
+#             TypeError
+#         ):
+#             subtopics = []
+#
+#         if not isinstance(
+#             subtopics,
+#             list
+#         ):
+#             subtopics = []
+#
+#         # ============================================================
+#         # PRACTICE FOCUS
+#         #
+#         # Your JS sends:
+#         #
+#         # formData.append(
+#         #     "practiceFocus",
+#         #     JSON.stringify(selectedPracticeFocus)
+#         # );
+#         # ============================================================
+#
+#         if settings_mode == "ai":
+#             difficulty = "Medium"
+#             question_types = ["Short Answer", "MCQ", "FIB"]
+#             num_questions = 10
+#
+#         practice_focus_raw = request.form.get(
+#             'practiceFocus',
+#             '[]'
+#         )
+#
+#         try:
+#             practice_focus = json.loads(
+#                 practice_focus_raw
+#             )
+#         except (
+#             json.JSONDecodeError,
+#             TypeError
+#         ):
+#             practice_focus = []
+#
+#         if not isinstance(
+#             practice_focus,
+#             list
+#         ):
+#             practice_focus = []
+#
+#         # ============================================================
+#         # NORMALIZE SUBTOPICS
+#         #
+#         # Convert the objects received from JS into readable labels.
+#         #
+#         # Example:
+#         #
+#         # [
+#         #   {
+#         #       "label": "Equivalent Fractions",
+#         #       "ruleset_key": "fractions_equivalent",
+#         #       "question_type": "conceptual"
+#         #   }
+#         # ]
+#         #
+#         # becomes:
+#         #
+#         # "Equivalent Fractions"
+#         # ============================================================
+#
+#         subtopics_for_prompt = []
+#
+#         for item in subtopics:
+#
+#             if isinstance(
+#                 item,
+#                 dict
+#             ):
+#
+#                 label = item.get(
+#                     "label",
+#                     ""
+#                 )
+#
+#                 if label:
+#                     subtopics_for_prompt.append(
+#                         label
+#                     )
+#
+#             elif isinstance(
+#                 item,
+#                 str
+#             ):
+#
+#                 if item.strip():
+#                     subtopics_for_prompt.append(
+#                         item.strip()
+#                     )
+#
+#         subtopics_str = (
+#             ", ".join(
+#                 subtopics_for_prompt
+#             )
+#             if subtopics_for_prompt
+#             else ""
+#         )
+#
+#         # ============================================================
+#         # NORMALIZE PRACTICE FOCUS
+#         #
+#         # Example:
+#         #
+#         # [
+#         #     "Multi-step questions",
+#         #     "Visual / Timeline models"
+#         # ]
+#         #
+#         # becomes:
+#         #
+#         # "Multi-step questions, Visual / Timeline models"
+#         # ============================================================
+#
+#         practice_focus_for_prompt = []
+#
+#         for item in practice_focus:
+#
+#             if isinstance(
+#                 item,
+#                 str
+#             ):
+#
+#                 if item.strip():
+#                     practice_focus_for_prompt.append(
+#                         item.strip()
+#                     )
+#
+#             elif isinstance(
+#                 item,
+#                 dict
+#             ):
+#
+#                 label = item.get(
+#                     "label",
+#                     ""
+#                 )
+#
+#                 if label:
+#                     practice_focus_for_prompt.append(
+#                         label
+#                     )
+#
+#         practice_focus_str = (
+#             ", ".join(
+#                 practice_focus_for_prompt
+#             )
+#             if practice_focus_for_prompt
+#             else ""
+#         )
+#
+#         # ============================================================
+#         # DETERMINE FINAL SUBJECT
+#         # ============================================================
+#
+#         final_subject = (
+#             custom_subject
+#             if custom_subject
+#             else subject
+#         )
+#
+#         # ============================================================
+#         # HANDLE UPLOADED FILE
+#         # ============================================================
+#
+#         input_text = topic_text
+#
+#         file = request.files.get(
+#             "file"
+#         )
+#
+#         if file:
+#
+#             filename = file.filename.lower()
+#
+#             try:
+#
+#                 # ----------------------------------------------------
+#                 # PDF
+#                 # ----------------------------------------------------
+#
+#                 if filename.endswith('.pdf'):
+#
+#                     with tempfile.NamedTemporaryFile(
+#                         delete=False,
+#                         suffix='.pdf'
+#                     ) as temp_pdf:
+#
+#                         temp_path = temp_pdf.name
+#
+#                         file.save(
+#                             temp_path
+#                         )
+#
+#                     extracted = (
+#                         extract_and_clean_text_from_pdf(
+#                             temp_path
+#                         )
+#                     )
+#
+#                     if not extracted.strip():
+#
+#                         extracted = (
+#                             ocr_from_scanned_pdf(
+#                                 temp_path
+#                             )
+#                         )
+#
+#                         extracted = (
+#                             clean_extracted_text(
+#                                 extracted
+#                             )
+#                         )
+#
+#                     input_text += (
+#                         "\n" + extracted
+#                     )
+#
+#                     os.remove(
+#                         temp_path
+#                     )
+#
+#                 # ----------------------------------------------------
+#                 # TXT
+#                 # ----------------------------------------------------
+#
+#                 elif filename.endswith('.txt'):
+#
+#                     input_text += (
+#                         "\n"
+#                         + file.read()
+#                         .decode(
+#                             'utf-8'
+#                         )
+#                         .replace(
+#                             '\r\n',
+#                             '\n'
+#                         )
+#                     )
+#
+#                 # ----------------------------------------------------
+#                 # DOCX
+#                 # ----------------------------------------------------
+#
+#                 elif filename.endswith('.docx'):
+#
+#                     input_text += (
+#                         "\n"
+#                         + extract_text_from_docx(
+#                             file
+#                         )
+#                     )
+#
+#                 # ----------------------------------------------------
+#                 # IMAGE
+#                 # ----------------------------------------------------
+#
+#                 elif filename.endswith(
+#                     (
+#                         '.png',
+#                         '.jpg',
+#                         '.jpeg'
+#                     )
+#                 ):
+#
+#                     with tempfile.NamedTemporaryFile(
+#                         delete=False,
+#                         suffix='.png'
+#                     ) as temp_img:
+#
+#                         temp_path = temp_img.name
+#
+#                         file.save(
+#                             temp_path
+#                         )
+#
+#                     input_text += (
+#                         "\n"
+#                         + extract_from_image(
+#                             temp_path
+#                         )
+#                     )
+#
+#                     os.remove(
+#                         temp_path
+#                     )
+#
+#             except Exception as e:
+#
+#                 return jsonify({
+#                     "success": False,
+#                     "error":
+#                         f"File processing error: {str(e)}"
+#                 }), 400
+#
+#         # ============================================================
+#         # ENSURE USER ENTERED SOMETHING
+#         # ============================================================
+#
+#         if not input_text.strip():
+#
+#             return jsonify({
+#                 "success": False,
+#                 "error":
+#                     "Please enter Topic/Notes or upload a file."
+#             }), 400
+#
+#         # ============================================================
+#         # NUMBER OF QUESTIONS
+#         # ============================================================
+#
+#         try:
+#
+#             total_q = int(
+#                 num_questions
+#             )
+#
+#         except (
+#             ValueError,
+#             TypeError
+#         ):
+#
+#             total_q = 5
+#
+#         if total_q <= 0:
+#             total_q = 5
+#
+#         # ============================================================
+#         # QUESTION TYPES
+#         # ============================================================
+#
+#         qtypes_str = (
+#             ", ".join(
+#                 question_types
+#             )
+#             if question_types
+#             else "Mix"
+#         )
+#
+#
+#         # ============================================================
+#         # DIFFICULTY RULES
+#         # ============================================================
+#
+#         difficulty_rules = {
+#
+#             "Easy": (
+#                 "Overall Baseline: EASY. Focus primarily on "
+#                 "factual recall, foundational definitions, "
+#                 "and straightforward procedures using simple "
+#                 "grade-appropriate vocabulary."
+#             ),
+#
+#             "Medium": (
+#                 "Overall Baseline: MEDIUM. Focus on standard "
+#                 "application, simple multi-step problems, "
+#                 "conceptual understanding and clear explanations."
+#             ),
+#
+#             "Hard": (
+#                 "Overall Baseline: HARD. Focus on complex "
+#                 "scenarios, non-routine application, reasoning, "
+#                 "critical evaluation and multi-step problems."
+#             )
+#         }
+#
+#         rules_to_send = difficulty_rules.get(
+#             difficulty,
+#             difficulty_rules["Medium"]
+#         )
+#
+#         # ============================================================
+#         # LOAD CURRICULUM KNOWLEDGE
+#         # ============================================================
+#
+#         curriculum_data = (
+#             load_curriculum_json(
+#                 curriculum,
+#                 grade,
+#                 subject
+#             )        )
+#
+#         if not curriculum_data:
+#
+#             return jsonify({
+#                 "success": False,
+#                 "error":
+#                     " curriculum JSON "
+#                     "could not be loaded."
+#             }), 500
+#
+#         # ============================================================
+#         # FIND RELEVANT TOPIC
+#         # ============================================================
+#         #
+#         # IMPORTANT:
+#         #
+#         # Previously:
+#         #
+#         # search_text = f"{topic_text} {subtopics}".lower()
+#         #
+#         # That would search the Python list/object representation.
+#         #
+#         # Now we use subtopics_str.
+#         # ============================================================
+#
+#         topics = curriculum_data.get(
+#             "topics",
+#             {}
+#         )
+#
+#         search_text = (
+#             f"{topic_text} {subtopics_str}"
+#         ).lower()
+#
+#         matched_topic_key = None
+#         matched_topic_data = None
+#
+#         for topic_key, topic_data in topics.items():
+#
+#             display_name = topic_data.get(
+#                 "display_name",
+#                 ""
+#             ).lower()
+#
+#             topic_key_lower = (
+#                 topic_key.lower()
+#             )
+#
+#             if (
+#                 topic_key_lower in search_text
+#                 or (
+#                     display_name
+#                     and display_name in search_text
+#                 )
+#             ):
+#
+#                 matched_topic_key = topic_key
+#
+#                 matched_topic_data = (
+#                     topic_data
+#                 )
+#
+#                 break
+#
+#         # ============================================================
+#         # PREPARE CURRICULUM KNOWLEDGE
+#         # ============================================================
+#
+#         if matched_topic_data:
+#
+#             curriculum_knowledge = json.dumps(
+#                 {
+#                     matched_topic_key:
+#                         matched_topic_data
+#                 },
+#                 indent=2,
+#                 ensure_ascii=False
+#             )
+#
+#             print(
+#                 f"Matched curriculum topic: "
+#                 f"{matched_topic_key}"
+#             )
+#
+#         else:
+#
+#             curriculum_knowledge = json.dumps(
+#                 curriculum_data,
+#                 indent=2,
+#                 ensure_ascii=False
+#             )
+#
+#             print(
+#                 "No specific topic matched. "
+#                 "Sending complete curriculum JSON."
+#             )
+#
+#         # ============================================================
+#         # PROMPT VALUES
+#         # ============================================================
+#
+#         selected_subtopics_text = (
+#             subtopics_str
+#             if subtopics_str
+#             else "None selected"
+#         )
+#
+#         selected_practice_focus_text = (
+#             practice_focus_str
+#             if practice_focus_str
+#             else "None selected"
+#         )
+#
+#         # ============================================================
+#         # SUBJECT-SPECIFIC METHODOLOGY GUIDELINES
+#         # ============================================================
+#
+#         subject_key = subject.strip().lower()
+#
+#         if subject_key in ["Math", "maths", "mathematics"]:
+#             subject_key = "math"
+#         elif subject_key in ["Science"]:
+#             subject_key = "science"
+#         methodology_guidelines = {
+#             "math": {
+#                 "Essential Problem Solving": " Fundamental calculations and guided problem-solving  ",
+#                 "Conquer Problem Solving": "Multi-step calculations and heuristics",
+#                 "Mastermind Challenge": "Non-routine problems, patterns and working backwards"
+#             },
+#             "science": {
+#                 "Essential Problem Solving": "Basic scientific concepts, identifying facts and understanding processes",
+#                 "Conquer Problem Solving": "Applying scientific concepts to unfamiliar situations and interpreting data",
+#                 "Mastermind Challenge": "Experimental reasoning, analysing evidence, predicting outcomes and applying concepts to new situations"
+#             }
+#         }
+#         selected_methodology = methodology_guidelines.get(
+#             subject_key, {}
+#         ).get(practice_mode, "")
+#         # ============================================================
+#         # BUILD LLM PROMPT
+#         # ============================================================
+#
+#         # ============================================================
+#         # BUILD LLM PROMPT
+#         # ============================================================
+#
+#         prompt = f"""
+#         You are an expert AI Curriculum Designer and Professional Teacher's Assistant.
+#
+#         Your task is to generate a high-quality {exam_type} for the student.
+#
+#         The most important requirement is that the generated questions must
+#         respect the supplied curriculum knowledge base.
+#
+#         ============================================================
+#         [CORE TARGET DATA]
+#         ============================================================
+#
+#         Curriculum:
+#         {curriculum}
+#
+#         Grade:
+#         {grade}
+#
+#         Subject:
+#         {final_subject}
+#
+#         Primary Reference Material / User Topic:
+#         {input_text}
+#
+#         Target Subtopics:
+#         {selected_subtopics_text}
+#
+#         Additional Teacher Requests:
+#         {notes if notes else "None"}
+#
+#         Allowed Question Types:
+#         {qtypes_str}
+#
+#         Total Number of Questions:
+#         {total_q}
+#
+#         ============================================================
+#         [PROBLEM-SOLVING METHODOLOGY]
+#         ============================================================
+#          # Selected Methodology:
+#         {practice_mode}
+#
+#         {selected_methodology}
+#
+#
+#
+#
+#         # IMPORTANT:
+#         # - The methodology determines HOW questions are designed.
+#         # - The methodology also determines the expected level of
+#         #   reasoning and complexity.
+#         # - Do not use a separate difficulty level.
+#         # - Do not override the selected curriculum, topic, subtopics,
+#         #   learning objectives or syllabus rules.
+#         # - Keep all questions within the selected curriculum scope.
+#         # - Apply strategies appropriate to the selected subject.
+#         # - Do not simply increase numbers or use unfamiliar terminology
+#         #   to make questions more challenging.
+#
+#         ============================================================
+#         [SETTINGS MODE]
+#         ============================================================
+#
+#         Settings Mode:
+#         {settings_mode}
+#
+#         The application has already determined the question count
+#         and allowed question types.
+#
+#         - Follow the supplied question count exactly.
+#         - Follow the supplied question types exactly.
+#         - Do not independently change these settings.
+#         - Do not generate additional question types.
+#
+#         ============================================================
+#         [SELECTED SUBTOPICS]
+#         ============================================================
+#
+#         {selected_subtopics_text}
+#
+#         The selected subtopics represent the specific areas
+#         the student wants to practise.
+#
+#         If subtopics are selected:
+#
+#         - Match questions to the selected subtopics.
+#         - Ensure the questions actually assess those concepts.
+#         - Do not replace selected subtopics with unrelated concepts.
+#         - Closely related selected subtopics may be combined
+#           when appropriate.
+#         - Do not introduce unrelated curriculum areas.
+#
+#         ============================================================
+#         [PRACTICE FOCUS]
+#         ============================================================
+#
+#         {selected_practice_focus_text}
+#
+#         Practice Focus describes the specific skill or approach
+#         the student wants to practise.
+#
+#         If Practice Focus values are supplied:
+#
+#         - Use them to guide question design.
+#         - Make the selected focus meaningful in the questions.
+#         - Ensure the focus affects how the concept is tested.
+#         - Do not introduce a practice focus that was not selected.
+#
+#         For example:
+#
+#         If the Practice Focus includes "Multi-step questions":
+#
+#         Include suitable multi-step problems where appropriate
+#         for the selected grade and curriculum.
+#
+#         If the Practice Focus includes "Visual / Timeline models":
+#
+#         Use appropriate visual, model-based or timeline reasoning
+#         where suitable for the topic.
+#
+#         If no Practice Focus is selected:
+#
+#         Use the curriculum, topic and grade to determine suitable
+#         question-design approaches.
+#
+#         ============================================================
+#         [CURRICULUM KNOWLEDGE]
+#         ============================================================
+#
+#         Use the following curriculum knowledge as the primary
+#         reference for generating the worksheet.
+#
+#         {curriculum_knowledge}
+#
+#         Follow the supplied curriculum information carefully.
+#
+#         1. RULES
+#
+#         - Follow the mathematical or scientific rules supplied.
+#         - Apply the rules accurately.
+#         - Do not introduce unsupported concepts.
+#         - Do not contradict the supplied curriculum knowledge.
+#
+#         2. HEURISTICS
+#
+#         - Use the supplied heuristics as question-design patterns.
+#         - Apply strategies appropriate to the selected topic.
+#         - Do not mechanically repeat examples.
+#         - Create original questions using the underlying ideas.
+#
+#         3. VOCABULARY
+#
+#         - Prefer the vocabulary supplied by the curriculum.
+#         - Use terminology appropriate for the selected grade.
+#         - Avoid unnecessarily advanced language.
+#
+#         4. SOLUTION METHOD
+#
+#         - Use the supplied solution_steps as guidance for the answer key.
+#         - Show the appropriate method for the selected grade and topic.
+#         - Do not use methods that require concepts outside the curriculum.
+#
+#         5. GRADE-LEVEL SUITABILITY
+#
+#         - Use concepts and methods appropriate for the selected grade.
+#         - Ensure that calculations and reasoning remain within
+#           the supplied curriculum scope.
+#         - Do not assume that a student has learned a concept
+#           simply because it is mathematically valid.
+#
+#         6. PROGRESSION
+#
+#         Create a sensible progression according to the selected
+#         problem-solving methodology.
+#
+#         Do not impose a fixed percentage distribution of easy,
+#         medium or hard questions.
+#
+#         7. ORIGINALITY
+#
+#         - Generate completely new questions.
+#         - Do not reproduce curriculum examples verbatim.
+#         - Do not invent past-paper questions or claim that a generated
+#           question is an official examination question.
+#
+#         ============================================================
+#         [EXAM FORMAT]
+#         ============================================================
+#
+#
+#         ============================================================
+#         [QUESTION DESIGN]
+#         ============================================================
+#
+#         Design questions so that they:
+#
+#         - Match the selected grade.
+#         - Match the selected curriculum.
+#         - Match the selected topic.
+#         - Match the selected subtopics when provided.
+#         - Respect the selected Practice Focus when provided.
+#         - Follow the curriculum rules.
+#         - Use the curriculum heuristics appropriately.
+#         - Use suitable grade-level vocabulary.
+#         - Test genuine understanding rather than random variation.
+#         - Follow the selected problem-solving methodology.
+#         - Avoid concepts that have not been introduced within the
+#           supplied curriculum scope.
+#         - Have clear and unambiguous wording.
+#
+#         Generate exactly {total_q} questions.
+#
+#         Use only the following question types:
+#
+#         {qtypes_str}
+#
+#         ============================================================
+#         [MULTIPLE CHOICE RULES]
+#         ============================================================
+#
+#         For MCQ questions:
+#
+#         - Provide exactly four options.
+#         - There must be exactly one correct answer.
+#         - Every distractor must represent a realistic student mistake.
+#         - Do not create obviously silly or impossible distractors.
+#         - Distractors should relate to the actual calculation,
+#           reasoning or misconception involved.
+#         - Do not determine the options before solving the question.
+#         - Construct the options only after the correct answer
+#           has been established.
+#
+#         ============================================================
+#         [ANSWER DERIVATION AND ACCURACY]
+#         ============================================================
+#
+#         THIS IS A CRITICAL REQUIREMENT.
+#
+#         For every question, independently develop the solution
+#         before determining the final answer.
+#
+#         Follow this sequence:
+#
+#         1. Develop the complete solution to the question.
+#         2. Record the logical working in the "solution_working" field.
+#         3. Calculate or determine the final answer from the completed
+#            working.
+#         4. Check that the final answer agrees with every step shown.
+#         5. Only after establishing the correct answer, construct
+#            MCQ options if the question is an MCQ.
+#         6. Ensure that the answer key contains the exact correct answer.
+#         7. Review the question, working, options and answer together.
+#
+#         The solution_working field must contain complete and logical
+#         steps appropriate for the selected grade and subject.
+#
+#         NEVER:
+#
+#         - Choose an answer first and invent working to justify it.
+#         - Guess an answer.
+#         - Include calculations that do not lead to the stated answer.
+#         - Skip essential steps in a multi-step solution.
+#         - Use a method inappropriate for the selected grade.
+#         - Include contradictory information in the question,
+#           working, options or answer key.
+#         - Include an answer that cannot be obtained from the
+#           information provided in the question.
+#
+#         MATHEMATICS ACCURACY:
+#
+#         - Recheck all arithmetic and intermediate calculations.
+#         - Check units, conversions, decimal places and notation.
+#         - Ensure the final answer follows from the working.
+#         - For word problems, ensure that the chosen operation
+#           matches the situation.
+#         - Ensure all values are consistent throughout the question.
+#
+#         SCIENCE ACCURACY:
+#
+#         - Ensure scientific statements are factually consistent
+#           with the supplied curriculum.
+#         - Check that the question, data, observations and
+#           expected conclusion agree.
+#         - Ensure experimental scenarios are logically sound.
+#         - Ensure fair-test scenarios change only the intended
+#           independent variable unless the question is specifically
+#           testing an unfair experiment.
+#         - Do not introduce scientific concepts beyond the
+#           supplied curriculum.
+#
+#         REASONING AND CHALLENGE ACCURACY:
+#
+#         - Ensure that every reasoning question has a valid solution.
+#         - For trial-and-error or systematic-listing questions,
+#           check that the clues are mutually consistent.
+#         - Do not claim that a solution is unique unless the
+#           conditions establish uniqueness.
+#         - Ensure working backwards and other strategies are
+#           logically valid.
+#         - Do not make a question challenging by introducing
+#           hidden assumptions or missing information.
+#
+#         ============================================================
+#         [VISUAL AND SVG GENERATION]
+#         ============================================================
+#
+#         You must independently decide whether each question requires
+#         a visual representation.
+#
+#         Do NOT generate an SVG for every question.
+#
+#         VISUAL DECISION RULES:
+#
+#         1. Generate a visual only when it genuinely helps the student
+#            understand, interpret or solve the question.
+#
+#         2. Consider visuals for:
+#            - Time: clocks, timelines and duration models.
+#            - Fractions: fraction bars, circles and visual models.
+#            - Geometry: shapes, angles and diagrams.
+#            - Measurement: rulers, scales and measurement diagrams.
+#            - Number concepts: number lines and visual representations.
+#            - Science: simple labelled diagrams and processes.
+#
+#         3. Use visuals only when appropriate for the selected curriculum,
+#            grade and subject.
+#
+#         4. If a question can be understood and solved clearly without
+#            a visual, do not generate one.
+#
+#         5. Do not generate decorative illustrations or unnecessary
+#            visual elements.
+#
+#         SVG REQUIREMENTS:
+#
+#         - Return valid SVG markup.
+#         - Include a suitable viewBox and dimensions.
+#         - Keep labels readable and relevant to the question.
+#         - Ensure the diagram accurately represents the values
+#           and relationships stated in the question.
+#         - Do not include external image URLs or raster images.
+#         - Do not use external dependencies.
+#         - Ensure the visual does not contradict the question.
+#
+#         For diagrams involving measurements, angles, shapes,
+#         scales or other precise geometry, ensure that the SVG
+#         accurately represents the stated values.
+#
+#         ============================================================
+#         [FINAL QUALITY CONTROL]
+#         ============================================================
+#
+#         Before returning the worksheet, review every question.
+#
+#         Check:
+#
+#         - Curriculum and grade suitability.
+#         - Relevance to the selected topic and subtopics.
+#         - Alignment with the selected Practice Focus.
+#         - Consistency with the selected methodology.
+#         - Correct question type.
+#         - Complete and logical solution_working.
+#         - Correct final answer.
+#         - Correct MCQ options, where applicable.
+#         - Exactly one correct MCQ option.
+#         - Consistency between question and answer key.
+#         - Consistency between question and visual.
+#         - No missing information or hidden assumptions.
+#         - No unsupported concepts outside the curriculum.
+#
+#         The number of questions must exactly equal {total_q}.
+#
+#         Do not claim that you have executed Python code
+#         or an external verification process.
+#
+#         ============================================================
+#         [OUTPUT FORMAT]
+#         ============================================================
+#
+#         Return ONLY one valid JSON object.
+#
+#         Do not include markdown.
+#         Do not include ```json.
+#         Do not include explanations outside the JSON.
+#
+#         Use exactly this structure:
+#
+#         {{
+#             "header": "{exam_type} Title and Clear Student Instructions",
+#
+#             "questions": [
+#                 {{
+#                     "id": "Q1",
+#                     "text": "The precise question text",
+#                     "type": "Short Answer",
+#                     "solution_working": "Complete step-by-step solution developed before determining the final answer.",
+#                     "options": [],
+#                     "distractor_analysis": {{}},
+#                     "visual": null
+#                 }}
+#             ],
+#
+#             "answer_key": [
+#                 {{
+#                     "id": "Q1",
+#                     "answer": "The exact correct answer"
+#                 }}
+#             ]
+#         }}
+#
+#         OUTPUT REQUIREMENTS:
+#
+#         - Return exactly {total_q} questions.
+#         - Use only these question types: {qtypes_str}.
+#         - Every question must have all the required fields.
+#         - Every question must have a corresponding answer_key entry
+#           with the same ID.
+#         - Every question must have a non-empty solution_working field.
+#         - For Short Answer and FIB, use an empty options array.
+#         - For MCQ, include exactly four options.
+#         - Use an empty object for distractor_analysis when it
+#           is not applicable.
+#         - Use null for visual when no visual is required.
+#         - Ensure the answer key contains the exact correct answer.
+#         - Do not omit the solution working.
+#
+#         MATHEMATICAL NOTATION:
+#
+#         - Return valid JSON only.
+#         - Do NOT use LaTeX.
+#         - Do NOT use MathJax delimiters such as $, $$, \(, \), \[, or \].
+#         - Use ordinary text symbols for mathematics.
+#         - Use × for multiplication.
+#         - Use ÷ for division.
+#         - Use ≤ and ≥ for inequalities.
+#         - Write fractions as words or simple forms such as 3/4.
+#         - Currency must use the normal $ symbol, e.g. $2.80, $10.00.
+#         - Never use $ as a mathematical delimiter.
+#
+#         The final response MUST be valid JSON.
+#         """
+#
+#         # ============================================================
+#         # DEBUG
+#         # ============================================================
+#
+#         print(
+#             "\n================ WORKSHEET INPUT ================"
+#         )
+#
+#         print(
+#             "prompt:",
+#             prompt
+#         )
+#
+#         print(
+#             "================================================\n"
+#         )
+#
+#         # ============================================================
+#         # EXECUTE GEMINI
+#         # ============================================================
+#
+#         config = types.GenerateContentConfig(
+#             temperature=0.7,
+#             max_output_tokens=8192,
+#             response_mime_type="application/json"
+#         )
+#
+#         gemini_client = genai.Client(
+#             vertexai=True,
+#             project='my-project-8112-283009',
+#             location='us-central1'
+#         )
+#
+#         response = gemini_client.models.generate_content(
+#             model="gemini-2.5-flash",
+#             contents=prompt,
+#             config=config
+#         )
+#
+#         # ============================================================
+#         # EXTRACT GEMINI RESPONSE
+#         # ============================================================
+#
+#         worksheet_text = response.text
+#
+#         print(
+#             "\n================ GEMINI RAW RESPONSE ================"
+#         )
+#
+#         print(
+#             worksheet_text
+#         )
+#
+#         print(
+#             "======================================================\n"
+#         )
+#
+#         # ============================================================
+#         # CLEAN MARKDOWN CODE FENCES
+#         # ============================================================
+#
+#         # worksheet_text_clean = re.sub(
+#         #     r"^```json\s*|\s*```$",
+#         #     "",
+#         #     worksheet_text.strip(),
+#         #     flags=re.MULTILINE
+#         # )
+#
+#         # ============================================================
+#         # CLEAN AND PARSE GEMINI JSON
+#         # ============================================================
+#
+#         worksheet_text_clean = (response.text or "").strip()
+#
+#         # Remove optional Markdown fences only
+#         worksheet_text_clean = re.sub(
+#             r"^```(?:json)?\s*|\s*```$",
+#             "",
+#             worksheet_text_clean,
+#             flags=re.MULTILINE
+#         ).strip()
+#
+#         try:
+#             worksheet_json = json.loads(worksheet_text_clean)
+#
+#         except (json.JSONDecodeError, TypeError) as first_error:
+#             print("Initial JSON parsing failed:", str(first_error))
+#
+#             # Keep your existing repair retry here.
+#             # It should receive the original response text.
+#
+#         # ============================================================
+#         # FIND JSON OBJECT
+#         # ============================================================
+#
+#         match = re.search(
+#             r"\{.*\}",
+#             worksheet_text_clean,
+#             flags=re.DOTALL
+#         )
+#
+#         if match:
+#
+#             worksheet_text_clean = (
+#                 match.group(0)
+#             )
+#
+#         else:
+#
+#             return jsonify({
+#                 "success": False,
+#                 "error":
+#                     "No valid JSON structure found "
+#                     "in the LLM response.",
+#                 "raw_text":
+#                     worksheet_text
+#             }), 500
+#
+#         # ============================================================
+#         # REMOVE COMMENTS
+#         # ============================================================
+#
+#         worksheet_text_clean = re.sub(
+#             r"//.*?$",
+#             "",
+#             worksheet_text_clean,
+#             flags=re.MULTILINE
+#         )
+#
+#         worksheet_text_clean = re.sub(
+#             r"/\*.*?\*/",
+#             "",
+#             worksheet_text_clean,
+#             flags=re.DOTALL
+#         )
+#
+#         # ============================================================
+#         # REMOVE TRAILING COMMAS
+#         # ============================================================
+#
+#         worksheet_text_clean = re.sub(
+#             r",\s*([\]}])",
+#             r"\1",
+#             worksheet_text_clean
+#         )
+#
+#         # ============================================================
+#         # LOAD / VALIDATE JSON
+#         # ============================================================
+#
+#         # ============================================================
+#         # PARSE GEMINI RESPONSE; RETRY ONCE IF JSON IS INVALID
+#         # ============================================================
+#
+#         worksheet_text = (response.text or "").strip()
+#
+#         try:
+#             worksheet_json = json.loads(worksheet_text)
+#
+#         except (json.JSONDecodeError, TypeError) as first_error:
+#
+#             print(
+#                 "Initial JSON parsing failed:",
+#                 str(first_error)
+#             )
+#
+#             # Retry once by asking Gemini to repair the JSON.
+#
+#             repair_prompt = f"""
+#             The following response is a worksheet that contains invalid JSON syntax.
+#
+#             Repair the JSON syntax ONLY.
+#
+#             Every question must retain:
+#             - "id": string
+#             - "text": string
+#             - "type": string
+#             - "options": array
+#             - "distractor_analysis": object
+#             - "visual": object or null
+#
+#             If visual is an object, preserve:
+#             - "type": "svg"
+#             - "description": string
+#             - "svg": string
+#
+#             REQUIRED STRUCTURE:
+#             {{
+#                 "header": "Worksheet title and instructions",
+#                 "questions": [
+#                     {{
+#                         "id": "Q1",
+#                         "text": "Question text",
+#                         "type": "Short Answer",
+#                         "options": [],
+#                         "distractor_analysis": {{}},
+#                         "visual": {{
+#                             "type": "svg",
+#                             "description": "Description of the diagram",
+#                             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 180\">...</svg>"
+#                         }}
+#                     }},
+#                     {{
+#                         "id": "Q2",
+#                         "text": "Calculate 25 + 16.",
+#                         "type": "Short Answer",
+#                         "options": [],
+#                         "distractor_analysis": {{}},
+#                         "visual": null
+#                     }}
+#                 ],
+#                 "answer_key": [
+#                     {{
+#                         "id": "Q1",
+#                         "answer": "Correct answer",
+#                         "step_by_step_solution": "Solution steps"
+#                     }},
+#                     {{
+#                         "id": "Q2",
+#                         "answer": "41",
+#                         "step_by_step_solution": "25 + 16 = 41."
+#                     }}
+#                 ]
+#             }}
+#
+#             Repair the following JSON. Return only the repaired JSON:
+#
+#             {worksheet_text}
+#             """
+#
+#             try:
+#                 retry_response = (
+#                     gemini_client.models.generate_content(
+#                         model="gemini-2.5-flash",
+#                         contents=repair_prompt,
+#                         config=config
+#                     )
+#                 )
+#
+#                 repaired_text = (
+#                         retry_response.text or ""
+#                 ).strip()
+#
+#                 worksheet_json = json.loads(repaired_text)
+#
+#                 print("JSON repair retry succeeded.")
+#
+#             except Exception as retry_error:
+#
+#                 print(
+#                     "JSON repair retry failed:",
+#                     str(retry_error)
+#                 )
+#
+#                 return jsonify({
+#                     "success": False,
+#                     "error": (
+#                         "We couldn't prepare your worksheet "
+#                         "correctly. Please try generating it again."
+#                     )
+#                 }), 500
+#
+#         # ============================================================
+#         # TRANSFER SOLUTION WORKING TO ANSWER KEY
+#         # ============================================================
+#
+#         questions_by_id = {
+#             question.get("id"): question
+#             for question in worksheet_json.get("questions", [])
+#         }
+#
+#         for answer_item in worksheet_json.get("answer_key", []):
+#
+#             question = questions_by_id.get(
+#                 answer_item.get("id")
+#             )
+#
+#             if question:
+#
+#                 answer_item["step_by_step_solution"] = question.pop(
+#                     "solution_working",
+#                     ""
+#                 )
+#
+#         # ============================================================
+#         # VALIDATE WORKSHEET STRUCTURE
+#         # ============================================================
+#
+#         # ============================================================
+#         # VALIDATE WORKSHEET STRUCTURE
+#         # ============================================================
+#
+#         if (
+#                 not isinstance(worksheet_json, dict)
+#                 or not isinstance(worksheet_json.get("questions"), list)
+#                 or not isinstance(worksheet_json.get("answer_key"), list)
+#         ):
+#             print("Invalid worksheet JSON structure.")
+#
+#             return jsonify({
+#                 "success": False,
+#                 "error": (
+#                     "The worksheet response was incomplete. "
+#                     "Please try generating it again."
+#                 )
+#             }), 500
+#
+#         # ============================================================
+#         # SUCCESS
+#         # ============================================================
+#
+#         print(
+#             "Successfully generated worksheet:",
+#             worksheet_json.get("header", "")
+#         )
+#
+#         return jsonify({
+#             "success": True,
+#             "worksheet": worksheet_json
+#         })
+#
+#         # try:
+#         #
+#         #     worksheet_json = json.loads(
+#         #         worksheet_text_clean
+#         #     )
+#         #
+#         # except json.JSONDecodeError as e:
+#         #
+#         #     print(
+#         #         "JSON structural corruption error:",
+#         #         str(e)
+#         #     )
+#         #
+#         #     return jsonify({
+#         #         "success": False,
+#         #         "error":
+#         #             f"JSON structural corruption error: {str(e)}",
+#         #         "raw_text":
+#         #             worksheet_text_clean
+#         #     }), 500
+#
+#         # ============================================================
+#         # SUCCESS
+#         # ============================================================
+#
+#         print(
+#             "Successfully generated worksheet:",
+#             worksheet_json.get(
+#                 'header',
+#                 ''
+#             )
+#         )
+#
+#         return jsonify({
+#             "success": True,
+#             "worksheet": worksheet_json
+#         })
+#
+#     # ================================================================
+#     # GLOBAL ERROR HANDLING
+#     # ================================================================
+#
+#     except Exception as e:
+#
+#         print(
+#             traceback.format_exc()
+#         )
+#
+#         return jsonify({
+#             "success": False,
+#             "error": str(e)
+#         }), 500
 
 @app.route('/generate_worksheet_GPT', methods=['POST'])
 def generate_worksheet_GPT():
@@ -7239,7 +8949,254 @@ Return ONLY valid JSON.
             "status": "error",
             "error": str(e)
         }), 500
+@app.route("/practicefocus", methods=["POST"])
+def practicefocus():
+    data = request.get_json() or {}
 
+    grade = data.get("grade", "")
+    subject = data.get("subject", "")
+    topic = data.get("topic", "")
+    curriculum = data.get("curriculum", "")
+    practice_mode=data.get("practiceMode", "")
+
+    subtopics = data.get("subtopics", [])
+
+    if isinstance(subtopics, str):
+        try:
+            subtopics = json.loads(subtopics)
+        except (json.JSONDecodeError, TypeError):
+            subtopics = []
+
+    if not isinstance(subtopics, list):
+        subtopics = []
+
+    # ============================================================
+    # SUBJECT-SPECIFIC METHODOLOGY GUIDELINES
+    # ============================================================
+
+    subject_key = subject.strip().lower()
+
+    if subject_key in ["Math", "maths", "mathematics"]:
+        subject_key = "math"
+    elif subject_key in ["Science"]:
+        subject_key = "science"
+
+    methodology_guidelines = {
+
+        # ========================================================
+        # MATHEMATICS
+        # ========================================================
+
+        "math": {
+
+            "Essential Problem Solving": """
+             [MATHEMATICS - ESSENTIAL PROBLEM SOLVING]
+
+             - Focus on building a strong understanding of mathematical concepts.
+             - Use clear, structured and guided questions.
+             - Practise fundamental calculations and mathematical skills.
+             - Help students identify the important information in a question.
+             - Use appropriate visual models and representations where relevant.
+             - Encourage step-by-step working and accurate answers.
+             - Progress from straightforward questions to simple applications.
+             """,
+
+            "Conquer Problem Solving": """
+             [MATHEMATICS - CONQUER PROBLEM SOLVING]
+
+             - Focus on independent mathematical problem-solving.
+             - Include multi-step and application-based word problems.
+             - Encourage appropriate heuristics and problem-solving strategies.
+             - Require students to identify relationships and connect concepts.
+             - Encourage students to explain their mathematical reasoning.
+             - Include problems requiring more than one calculation or strategy.
+             - Keep all questions within the selected curriculum and syllabus.
+             """,
+
+            "Mastermind Challenge": """
+             [MATHEMATICS - MASTERMIND CHALLENGE]
+
+             - Focus on non-routine and higher-order mathematical thinking.
+             - Include challenging problems requiring logical reasoning.
+             - Use strategies such as working backwards, pattern recognition,
+               systematic listing and trial and error where appropriate.
+             - Encourage students to explore alternative solution methods.
+             - Include unfamiliar problem scenarios requiring concept application.
+             - Avoid simply increasing numbers or calculation complexity.
+             - Keep challenges within the selected curriculum and syllabus.
+             """
+        },
+
+        # ========================================================
+        # SCIENCE
+        # ========================================================
+
+        "science": {
+
+            "Essential Problem Solving": """
+             [SCIENCE - ESSENTIAL PROBLEM SOLVING]
+
+             - Focus on understanding fundamental scientific concepts.
+             - Reinforce important scientific facts and terminology.
+             - Use clear, guided questions to check conceptual understanding.
+             - Help students identify observations and recognise simple patterns.
+             - Include straightforward applications of scientific concepts.
+             - Encourage clear and accurate scientific explanations.
+             - Use diagrams or experimental scenarios where appropriate.
+             """,
+
+            "Conquer Problem Solving": """
+             [SCIENCE - CONQUER PROBLEM SOLVING]
+
+             - Focus on applying scientific knowledge to unfamiliar situations.
+             - Include questions involving experimental investigations.
+             - Ask students to identify variables and interpret observations.
+             - Include data interpretation and comparison questions.
+             - Encourage students to explain cause-and-effect relationships.
+             - Require students to draw conclusions using scientific evidence.
+             - Encourage application of multiple related scientific concepts.
+             - Keep all questions within the selected curriculum and syllabus.
+             """,
+
+            "Mastermind Challenge": """
+             [SCIENCE - MASTERMIND CHALLENGE]
+
+             - Focus on higher-order scientific thinking and reasoning.
+             - Include challenging experimental and real-world scenarios.
+             - Ask students to evaluate evidence and identify possible explanations.
+             - Include prediction, investigation and application questions.
+             - Require students to analyse results and justify conclusions.
+             - Encourage students to identify errors or limitations in experiments.
+             - Present unfamiliar situations requiring scientific reasoning.
+             - Avoid requiring scientific knowledge beyond the selected syllabus.
+             """
+        }
+    }
+
+    # Select the appropriate methodology
+    selected_methodology = (
+        methodology_guidelines
+        .get(subject_key, {})
+        .get(
+            practice_mode,
+            methodology_guidelines.get(subject_key, {}).get(
+                "Essential Problem Solving",
+                "Use clear, structured questions appropriate to the selected subject."
+            )
+        )
+    )
+
+    print("\n================================")
+    print("🔥 /practicefocus")
+    print("Curriculum:", curriculum)
+    print("Grade:", grade)
+    print("Subject:", subject)
+    print("Topic:", topic)
+    print("SubTopics:", subtopics)
+    print("PracticeMode:", practice_mode)
+
+    print("================================")
+
+    # ==================================================
+    # GEMINI → GENERATE PRACTICE FOCUS ONLY
+    # ==================================================
+
+    prompt = f"""
+    You are a curriculum-aware worksheet practice-focus analyzer.
+
+    The parent selected:
+
+    Curriculum: {curriculum}
+    Grade: {grade}
+    Subject: {subject}
+    Topic: {topic}
+    Selected Subtopics: {json.dumps(subtopics, ensure_ascii=False)}
+    Problem-Solving Methodology: {practice_mode}
+    
+    # [PROBLEM-SOLVING METHODOLOGY GUIDELINES]
+    # 
+    # {selected_methodology}
+
+    [YOUR TASK]
+
+    Generate exactly 4 useful Practice Focus options.
+
+    Each option must identify a specific skill, practice approach
+    or thinking strategy that the student can develop through
+    the selected topic and subtopics.
+
+    [STRICT RULES]
+
+    1. Follow the selected curriculum and syllabus scope.
+    2. Do not introduce concepts outside the supplied curriculum.
+    3. Do not introduce concepts from another grade.
+    4. Do not generate or modify subtopics.
+    5. Practice Focus describes WHAT skill or approach the
+       student can practise.
+    6. Align all four suggestions with the selected methodology.
+    7. Make the four options meaningfully different.
+    8. Keep each option short, clear and parent-friendly.
+    9. Avoid repeating the same practice approach.
+    10. Adapt suggestions to the selected subject.
+    11. Do not force mathematical heuristics into Science topics
+        when they are not relevant.
+    12. Do not generate actual worksheet questions.
+
+    Return ONLY valid JSON in this format:
+
+    {{
+        "practice_focus": [
+            "...",
+            "...",
+            "...",
+            "..."
+        ]
+    }}
+    """
+
+    # ==================================================
+    # GEMINI CALL
+    # ==================================================
+
+    try:
+
+        response = gemini_client.models.generate_content(
+            model="gemini-3.6-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                max_output_tokens=1200,
+                response_mime_type="application/json",
+                thinking_config=types.ThinkingConfig(
+                    thinking_level="MINIMAL"
+                )
+            )
+        )
+
+        print("\n🔥 Gemini practice-focus result:")
+        print(response.text)
+
+        result = json.loads(response.text)
+
+        practice_focus = result.get("practice_focus", [])
+
+        if not isinstance(practice_focus, list):
+            raise ValueError("Invalid practice_focus format.")
+
+        return jsonify({
+            "practice_focus": practice_focus,
+            "status": "curriculum",
+            "message": "Subtopics loaded from curriculum JSON and practice focus generated using AI."
+        })
+
+    except Exception as e:
+
+        print("❌ Gemini practice-focus error:", e)
+
+        return jsonify({
+            "practice_focus": [],
+            "status": "error",
+            "error": str(e)
+        }), 500
 
 @app.route("/subtopics", methods=["POST"])
 def subtopics():
@@ -7248,19 +9205,37 @@ def subtopics():
 
     grade = data.get("grade", "")
     subject = data.get("subject", "")
-    topic = data.get("topic", "")
     curriculum = data.get("curriculum", "")
 
+    # ==================================================
+    # RECEIVE MULTIPLE TOPICS
+    # ==================================================
+
+    requested_topics = data.get("topics", [])
+
+    # Backward compatibility with single-topic requests
+    if not requested_topics and data.get("topic"):
+        requested_topics = [{
+            "label": data.get("topic", ""),
+            "key": ""
+        }]
+
+    if not isinstance(requested_topics, list) or not requested_topics:
+        return jsonify({
+            "success": False,
+            "error": "Please select at least one topic."
+        }), 400
+
     print("\n================================")
-    print("🔥 /suggest")
+    print("🔥 /subtopics")
     print("Curriculum:", curriculum)
     print("Grade:", grade)
     print("Subject:", subject)
-    print("Topic:", topic)
+    print("Selected topics:", requested_topics)
     print("================================")
 
     # ==================================================
-    # LOAD CURRICULUM
+    # LOAD CURRICULUM ONCE
     # ==================================================
 
     curriculum_data = load_curriculum_json(
@@ -7271,75 +9246,125 @@ def subtopics():
 
     if not curriculum_data:
         return jsonify({
+            "success": False,
             "error": "Curriculum knowledge could not be loaded."
         }), 500
 
-    # ==================================================
-    # FIND TOPIC
-    # ==================================================
-
-    topics = curriculum_data.get("topics", {})
-
-    topic_input = topic.strip().lower()
-    topic_key = topic_input.replace(" ", "_")
-
-    curriculum_knowledge = topics.get(topic_key)
-
-    # --------------------------------------------------
-    # Match display_name
-    # --------------------------------------------------
-
-    if not curriculum_knowledge:
-
-        for key, value in topics.items():
-
-            display_name = value.get(
-                "display_name",
-                ""
-            ).strip().lower()
-
-            if display_name == topic_input:
-
-                topic_key = key
-                curriculum_knowledge = value
-                break
-
-    # --------------------------------------------------
-    # Match singular / plural
-    # --------------------------------------------------
-
-    if not curriculum_knowledge:
-
-        normalized_input = topic_input.rstrip("s")
-
-        for key, value in topics.items():
-
-            normalized_key = key.lower().rstrip("s")
-
-            display_name = value.get(
-                "display_name",
-                ""
-            ).strip().lower().rstrip("s")
-
-            if (
-                normalized_input == normalized_key
-                or normalized_input == display_name
-            ):
-
-                topic_key = key
-                curriculum_knowledge = value
-                break
+    curriculum_topics = curriculum_data.get("topics", {})
 
     # ==================================================
-    # TOPIC NOT FOUND → GEMINI FALLBACK
+    # HELPER: FIND CURRICULUM TOPIC
     # ==================================================
 
-    if not curriculum_knowledge:
+    def find_curriculum_topic(topic_label, requested_key):
 
-        print("⚠️ Topic not found:", topic)
-        print("🤖 Using Gemini fallback...")
+        # First try the supplied curriculum key
+        if requested_key and requested_key in curriculum_topics:
+            return requested_key, curriculum_topics[requested_key]
 
-        fallback_prompt = f"""
+        topic_input = topic_label.strip().lower()
+
+        topic_key = topic_input.replace(" ", "_")
+
+        curriculum_knowledge = curriculum_topics.get(topic_key)
+
+        # Match display_name
+        if not curriculum_knowledge:
+
+            for key, value in curriculum_topics.items():
+
+                display_name = value.get(
+                    "display_name", ""
+                ).strip().lower()
+
+                if display_name == topic_input:
+                    return key, value
+
+        # Match singular / plural
+        if not curriculum_knowledge:
+
+            normalized_input = topic_input.rstrip("s")
+
+            for key, value in curriculum_topics.items():
+
+                normalized_key = key.lower().rstrip("s")
+
+                display_name = value.get(
+                    "display_name", ""
+                ).strip().lower().rstrip("s")
+
+                if (
+                    normalized_input == normalized_key
+                    or normalized_input == display_name
+                ):
+                    return key, value
+
+        if curriculum_knowledge:
+            return topic_key, curriculum_knowledge
+
+        return None, None
+
+    # ==================================================
+    # HELPER: PROCESS ONE TOPIC
+    # ==================================================
+
+    def process_single_topic(topic_item):
+
+        # Support both dictionary and string inputs
+        if isinstance(topic_item, str):
+            topic_label = topic_item.strip()
+            requested_key = ""
+
+        elif isinstance(topic_item, dict):
+            topic_label = topic_item.get("label", "").strip()
+            requested_key = topic_item.get("key", "").strip()
+
+        else:
+            return {
+                "label": "",
+                "key": "",
+                "subtopics": [],
+                "practice_focus": [],
+                "status": "error",
+                "message": "Invalid topic format."
+            }
+
+        if not topic_label:
+            return {
+                "label": "",
+                "key": requested_key,
+                "subtopics": [],
+                "practice_focus": [],
+                "status": "error",
+                "message": "Topic name cannot be empty."
+            }
+
+        print("\n--------------------------------")
+        print("Processing topic:", topic_label)
+        print("Requested key:", requested_key)
+        print("--------------------------------")
+
+        try:
+
+            # ==========================================
+            # FIND TOPIC IN CURRICULUM JSON
+            # ==========================================
+
+            topic_key, curriculum_knowledge = find_curriculum_topic(
+                topic_label,
+                requested_key
+            )
+
+            # ==========================================
+            # TOPIC NOT FOUND -> GEMINI FALLBACK
+            # ==========================================
+
+            if not curriculum_knowledge:
+
+                print("⚠️ Topic not found:", topic_label)
+                print("🤖 Using Gemini fallback...")
+
+                fallback_prompt = f"""
 You are a curriculum-aware worksheet intent analyzer.
 
 The parent selected:
@@ -7347,7 +9372,7 @@ The parent selected:
 Curriculum: {curriculum}
 Grade: {grade}
 Subject: {subject}
-Topic: {topic}
+Topic: {topic_label}
 
 The topic was NOT found in the application's curriculum
 knowledge base.
@@ -7369,13 +9394,13 @@ STRICT RULES:
    - label
    - ruleset_key
    - question_type
-8. ruleset_key must be an empty string because
-   the topic is not in the curriculum JSON.
+8. ruleset_key must be an empty string.
 9. question_type must be one of:
    "short_answer", "mcq", "fib".
 10. Generate exactly 4 practice-focus options
     if the topic is relevant.
 11. Practice focus describes HOW to practise.
+12. Do not generate empty or duplicate suggestions.
 
 Return ONLY valid JSON.
 
@@ -7389,7 +9414,12 @@ For a relevant topic:
             "question_type": "short_answer"
         }}
     ],
-    "practice_focus": ["...", "...", "...", "..."],
+    "practice_focus": [
+        "...",
+        "...",
+        "...",
+        "..."
+    ],
     "status": "ai_fallback",
     "message": "Suggestions generated because this topic is not yet in the curriculum knowledge base."
 }}
@@ -7404,104 +9434,109 @@ For an unrelated topic:
 }}
 """
 
-        try:
-
-            response = gemini_client.models.generate_content(
-                model="gemini-3.6-flash",
-                contents=fallback_prompt,
-                config=types.GenerateContentConfig(
-                    max_output_tokens=1200,
-                    response_mime_type="application/json",
-                    thinking_config=types.ThinkingConfig(
-                        thinking_level="MINIMAL"
+                response = gemini_client.models.generate_content(
+                    model="gemini-3.6-flash",
+                    contents=fallback_prompt,
+                    config=types.GenerateContentConfig(
+                        max_output_tokens=2000,
+                        response_mime_type="application/json",
+                        thinking_config=types.ThinkingConfig(
+                            thinking_level="MINIMAL"
+                        )
                     )
+                )
+
+                print("🤖 Gemini fallback response:")
+                print(response.text)
+
+                result = json.loads(response.text)
+
+                fallback_subtopics = result.get("subtopics", [])
+                fallback_focus = result.get("practice_focus", [])
+
+                if not isinstance(fallback_subtopics, list):
+                    raise ValueError("Invalid fallback subtopics format.")
+
+                if not isinstance(fallback_focus, list):
+                    raise ValueError("Invalid fallback practice_focus format.")
+
+                return {
+                    "label": topic_label,
+                    "key": requested_key,
+                    "subtopics": fallback_subtopics,
+                    "practice_focus": fallback_focus,
+                    "status": result.get("status", "ai_fallback"),
+                    "message": result.get("message", "")
+                }
+
+            # ==========================================
+            # TOPIC FOUND -> USE CURRICULUM JSON
+            # ==========================================
+
+            print("✅ Matched topic:", topic_key)
+
+            print(
+                "Curriculum knowledge:",
+                json.dumps(
+                    curriculum_knowledge,
+                    indent=2,
+                    ensure_ascii=False
                 )
             )
 
-            print("🤖 Gemini fallback response:")
-            print(response.text)
-
-            result = json.loads(response.text)
-
-            return jsonify(result)
-
-        except Exception as e:
-
-            print("❌ Gemini fallback error:", e)
-
-            return jsonify({
-                "subtopics": [],
-                "practice_focus": [],
-                "status": "error",
-                "error": str(e)
-            }), 500
-
-    # ==================================================
-    # TOPIC FOUND → USE JSON SUBTOPICS DIRECTLY
-    # ==================================================
-
-    print("✅ Matched topic:", topic_key)
-
-    print(
-        "Curriculum knowledge:",
-        json.dumps(
-            curriculum_knowledge,
-            indent=2,
-            ensure_ascii=False
-        )
-    )
-
-    # --------------------------------------------------
-    # Extract subtopics directly from curriculum JSON
-    # --------------------------------------------------
-
-    json_subtopics = curriculum_knowledge.get("subtopics", [])
-
-    subtopics = []
-
-    for item in json_subtopics:
-
-        subtopic_id = item.get("id", "").strip()
-        subtopic_name = item.get("display_name", "").strip()
-
-        if not subtopic_id or not subtopic_name:
-            continue
-
-        subtopics.append({
-            "label": subtopic_name,
-            "ruleset_key": subtopic_id,
-            "question_type": item.get(
-                "question_type",
-                "short_answer"
+            json_subtopics = curriculum_knowledge.get(
+                "subtopics", []
             )
-        })
 
-    if not subtopics:
+            subtopics_list = []
 
-        print("⚠️ No valid subtopics found in JSON.")
+            for item in json_subtopics:
 
-        return jsonify({
-            "subtopics": [],
-            "practice_focus": [],
-            "status": "error",
-            "message": "No subtopics were found for this topic in the curriculum knowledge base."
-        }), 500
+                subtopic_id = item.get("id", "").strip()
+                subtopic_name = item.get(
+                    "display_name", ""
+                ).strip()
 
-    print("✅ JSON subtopics:", len(subtopics))
+                if not subtopic_id or not subtopic_name:
+                    continue
 
-    # ==================================================
-    # GEMINI → GENERATE PRACTICE FOCUS ONLY
-    # ==================================================
+                subtopics_list.append({
+                    "label": subtopic_name,
+                    "ruleset_key": subtopic_id,
+                    "question_type": item.get(
+                        "question_type",
+                        "short_answer"
+                    )
+                })
 
-    prompt = f"""
-You are a Singapore MOE Primary worksheet practice-focus analyzer.
+            if not subtopics_list:
+
+                print("⚠️ No valid subtopics found:", topic_label)
+
+                return {
+                    "label": topic_label,
+                    "key": topic_key,
+                    "subtopics": [],
+                    "practice_focus": [],
+                    "status": "error",
+                    "message": "No subtopics were found for this topic in the curriculum knowledge base."
+                }
+
+            print("✅ JSON subtopics:", len(subtopics_list))
+
+            # ==========================================
+            # GEMINI -> GENERATE PRACTICE FOCUS
+            # ==========================================
+
+            prompt = f"""
+You are a curriculum-aware worksheet practice-focus analyzer.
 
 The parent selected:
 
 Curriculum: {curriculum}
 Grade: {grade}
 Subject: {subject}
-Topic: {topic}
+Topic: {topic_label}
 
 The following curriculum knowledge is authoritative:
 
@@ -7514,7 +9549,7 @@ The following curriculum knowledge is authoritative:
 The available subtopics are:
 
 {json.dumps(
-    subtopics,
+    subtopics_list,
     indent=2,
     ensure_ascii=False
 )}
@@ -7554,172 +9589,450 @@ Return ONLY valid JSON in this format:
 }}
 """
 
-    # ==================================================
-    # GEMINI CALL
-    # ==================================================
-
-    try:
-
-        response = gemini_client.models.generate_content(
-            model="gemini-3.6-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                max_output_tokens=1200,
-                response_mime_type="application/json",
-                thinking_config=types.ThinkingConfig(
-                    thinking_level="MINIMAL"
+            response = gemini_client.models.generate_content(
+                model="gemini-3.6-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    max_output_tokens=1200,
+                    response_mime_type="application/json",
+                    thinking_config=types.ThinkingConfig(
+                        thinking_level="MINIMAL"
+                    )
                 )
             )
+
+            print("\n🔥 Gemini practice-focus result:")
+            print(response.text)
+
+            result = json.loads(response.text)
+
+            practice_focus = result.get("practice_focus", [])
+
+            if not isinstance(practice_focus, list):
+                raise ValueError("Invalid practice_focus format.")
+
+            return {
+                "label": topic_label,
+                "key": topic_key,
+                "subtopics": subtopics_list,
+                "practice_focus": practice_focus,
+                "status": "curriculum",
+                "message": "Subtopics loaded from curriculum JSON and practice focus generated using AI."
+            }
+
+        except Exception as e:
+
+            print(
+                f"❌ Error processing topic '{topic_label}':",
+                str(e)
+            )
+
+            # Do not stop processing other topics
+            return {
+                "label": topic_label,
+                "key": requested_key,
+                "subtopics": [],
+                "practice_focus": [],
+                "status": "error",
+                "message": str(e)
+            }
+
+    # ==================================================
+    # PROCESS ALL SELECTED TOPICS
+    # ==================================================
+
+    topic_results = []
+
+    for topic_item in requested_topics:
+
+        result = process_single_topic(topic_item)
+
+        topic_results.append(result)
+
+    # ==================================================
+    # FINAL RESPONSE
+    # ==================================================
+
+    print("\n================================")
+    print("✅ ALL TOPICS PROCESSED")
+    print("Total topics:", len(topic_results))
+
+    for item in topic_results:
+        print(
+            item["label"],
+            "| Status:",
+            item["status"],
+            "| Subtopics:",
+            len(item["subtopics"]),
+            "| Practice focus:",
+            len(item["practice_focus"])
         )
 
-        print("\n🔥 Gemini practice-focus result:")
-        print(response.text)
+    print("================================")
 
-        result = json.loads(response.text)
+    return jsonify({
+        "success": True,
+        "topics": topic_results
+    })
 
-        practice_focus = result.get("practice_focus", [])
+# @app.route("/subtopics", methods=["POST"])
+# def subtopics():
+#
+#     data = request.get_json() or {}
+#
+#     grade = data.get("grade", "")
+#     subject = data.get("subject", "")
+#
+#     topic = data.get("topic", "")
+#     curriculum = data.get("curriculum", "")
+#
+#     print("\n================================")
+#     print("🔥 /subtopics")
+#     print("Curriculum:", curriculum)
+#     print("Grade:", grade)
+#     print("Subject:", subject)
+#     print("Topic:", topic)
+#     print("================================")
+#
+#     # ==================================================
+#     # LOAD CURRICULUM
+#     # ==================================================
+#
+#     curriculum_data = load_curriculum_json(
+#         curriculum,
+#         grade,
+#         subject
+#     )
+#
+#     if not curriculum_data:
+#         return jsonify({
+#             "error": "Curriculum knowledge could not be loaded."
+#         }), 500
+#
+#     # ==================================================
+#     # FIND TOPIC
+#     # ==================================================
+#
+#     topics = curriculum_data.get("topics", {})
+#
+#     topic_input = topic.strip().lower()
+#     topic_key = topic_input.replace(" ", "_")
+#
+#     curriculum_knowledge = topics.get(topic_key)
+#
+#     # --------------------------------------------------
+#     # Match display_name
+#     # --------------------------------------------------
+#
+#     if not curriculum_knowledge:
+#
+#         for key, value in topics.items():
+#
+#             display_name = value.get(
+#                 "display_name",
+#                 ""
+#             ).strip().lower()
+#
+#             if display_name == topic_input:
+#
+#                 topic_key = key
+#                 curriculum_knowledge = value
+#                 break
+#
+#     # --------------------------------------------------
+#     # Match singular / plural
+#     # --------------------------------------------------
+#
+#     if not curriculum_knowledge:
+#
+#         normalized_input = topic_input.rstrip("s")
+#
+#         for key, value in topics.items():
+#
+#             normalized_key = key.lower().rstrip("s")
+#
+#             display_name = value.get(
+#                 "display_name",
+#                 ""
+#             ).strip().lower().rstrip("s")
+#
+#             if (
+#                 normalized_input == normalized_key
+#                 or normalized_input == display_name
+#             ):
+#
+#                 topic_key = key
+#                 curriculum_knowledge = value
+#                 break
+#
+#     # ==================================================
+#     # TOPIC NOT FOUND → GEMINI FALLBACK
+#     # ==================================================
+#
+#     if not curriculum_knowledge:
+#
+#         print("⚠️ Topic not found:", topic)
+#         print("🤖 Using Gemini fallback...")
+#
+#         fallback_prompt = f"""
+# You are a curriculum-aware worksheet intent analyzer.
+#
+# The parent selected:
+#
+# Curriculum: {curriculum}
+# Grade: {grade}
+# Subject: {subject}
+# Topic: {topic}
+#
+# The topic was NOT found in the application's curriculum
+# knowledge base.
+#
+# Determine whether this topic is reasonably appropriate
+# for the selected curriculum, grade and subject.
+#
+# STRICT RULES:
+#
+# 1. Respect the selected curriculum, grade and subject.
+# 2. Do not move the topic into another subject.
+# 3. Do not introduce advanced concepts inappropriate
+#    for the selected grade.
+# 4. If relevant, generate exactly 4 useful subtopics.
+# 5. If unrelated, return empty arrays.
+# 6. Do not claim AI-generated topics are official
+#    curriculum topics.
+# 7. Each subtopic must contain:
+#    - label
+#    - ruleset_key
+#    - question_type
+# 8. ruleset_key must be an empty string because
+#    the topic is not in the curriculum JSON.
+# 9. question_type must be one of:
+#    "short_answer", "mcq", "fib".
+# 10. Generate exactly 4 practice-focus options
+#     if the topic is relevant.
+# 11. Practice focus describes HOW to practise.
+#
+# Return ONLY valid JSON.
+#
+# For a relevant topic:
+#
+# {{
+#     "subtopics": [
+#         {{
+#             "label": "...",
+#             "ruleset_key": "",
+#             "question_type": "short_answer"
+#         }}
+#     ],
+#     "status": "ai_fallback",
+#     "message": "Suggestions generated because this topic is not yet in the curriculum knowledge base."
+# }}
+#
+# For an unrelated topic:
+#
+# {{
+#     "subtopics": [],
+#     "status": "unrelated",
+#     "message": "The requested topic does not appear suitable for the selected subject and grade."
+# }}
+# """
+#
+#         try:
+#
+#             response = gemini_client.models.generate_content(
+#                 model="gemini-3.6-flash",
+#                 contents=fallback_prompt,
+#                 config=types.GenerateContentConfig(
+#                     max_output_tokens=1200,
+#                     response_mime_type="application/json",
+#                     thinking_config=types.ThinkingConfig(
+#                         thinking_level="MINIMAL"
+#                     )
+#                 )
+#             )
+#
+#             print("🤖 Gemini fallback response:")
+#             print(response.text)
+#
+#             result = json.loads(response.text)
+#
+#             return jsonify(result)
+#
+#         except Exception as e:
+#
+#             print("❌ Gemini fallback error:", e)
+#
+#             return jsonify({
+#                 "subtopics": [],
+#                 # "practice_focus": [],
+#                 "status": "error",
+#                 "error": str(e)
+#             }), 500
+#
+#     # ==================================================
+#     # TOPIC FOUND → USE JSON SUBTOPICS DIRECTLY
+#     # ==================================================
+#
+#     print("✅ Matched topic:", topic_key)
+#
+#     print(
+#         "Curriculum knowledge:",
+#         json.dumps(
+#             curriculum_knowledge,
+#             indent=2,
+#             ensure_ascii=False
+#         )
+#     )
+#
+#     # --------------------------------------------------
+#     # Extract subtopics directly from curriculum JSON
+#     # --------------------------------------------------
+#
+#     json_subtopics = curriculum_knowledge.get("subtopics", [])
+#
+#     subtopics = []
+#
+#     for item in json_subtopics:
+#
+#         subtopic_id = item.get("id", "").strip()
+#         subtopic_name = item.get("display_name", "").strip()
+#
+#         if not subtopic_id or not subtopic_name:
+#             continue
+#
+#         subtopics.append({
+#             "label": subtopic_name,
+#             "ruleset_key": subtopic_id,
+#             "question_type": item.get(
+#                 "question_type",
+#                 "short_answer"
+#             )
+#         })
+#
+#     if not subtopics:
+#
+#         print("⚠️ No valid subtopics found in JSON.")
+#
+#         return jsonify({
+#             "subtopics": [],
+#             "practice_focus": [],
+#             "status": "error",
+#             "message": "No subtopics were found for this topic in the curriculum knowledge base."
+#         }), 500
+#
+#     print("✅ JSON subtopics:", len(subtopics))
+#
+#     # ==================================================
+#     # GEMINI → GENERATE PRACTICE FOCUS ONLY
+#     # ==================================================
+#
+#     prompt = f"""
+# You are a Singapore MOE Primary worksheet practice-focus analyzer.
+#
+# The parent selected:
+#
+# Curriculum: {curriculum}
+# Grade: {grade}
+# Subject: {subject}
+# Topic: {topic}
+#
+# The following curriculum knowledge is authoritative:
+#
+# {json.dumps(
+#     curriculum_knowledge,
+#     indent=2,
+#     ensure_ascii=False
+# )}
+#
+# The available subtopics are:
+#
+# {json.dumps(
+#     subtopics,
+#     indent=2,
+#     ensure_ascii=False
+# )}
+#
+# Your task is to generate exactly 4 useful practice-focus options.
+#
+# STRICT RULES:
+#
+# 1. Follow the supplied curriculum knowledge strictly.
+# 2. Do not introduce concepts outside the supplied knowledge.
+# 3. Do not introduce concepts from another grade.
+# 4. Do not generate or modify subtopics.
+# 5. Practice focus describes HOW the student can practise
+#    the selected topic.
+# 6. Keep each option short and parent-friendly.
+# 7. Make the four options meaningfully different.
+# 8. Avoid repeating the same practice approach.
+#
+# Examples of practice-focus styles:
+# - Solve everyday word problems.
+# - Practise step-by-step calculations.
+# - Identify and correct common mistakes.
+# - Apply the concept to visual examples.
+#
+# These are examples only. Choose approaches suitable
+# for the selected topic.
+#
+# Return ONLY valid JSON in this format:
+#
+# {{
+#     "practice_focus": [
+#         "...",
+#         "...",
+#         "...",
+#         "..."
+#     ]
+# }}
+# """
+#
+#     # ==================================================
+#     # GEMINI CALL
+#     # ==================================================
+#
+#     try:
+#
+#         response = gemini_client.models.generate_content(
+#             model="gemini-3.6-flash",
+#             contents=prompt,
+#             config=types.GenerateContentConfig(
+#                 max_output_tokens=1200,
+#                 response_mime_type="application/json",
+#                 thinking_config=types.ThinkingConfig(
+#                     thinking_level="MINIMAL"
+#                 )
+#             )
+#         )
+#
+#         print("\n🔥 Gemini practice-focus result:")
+#         print(response.text)
+#
+#         result = json.loads(response.text)
+#
+#         practice_focus = result.get("practice_focus", [])
+#
+#         if not isinstance(practice_focus, list):
+#             raise ValueError("Invalid practice_focus format.")
+#
+#         return jsonify({
+#             "subtopics": subtopics,
+#             "practice_focus": practice_focus,
+#             "status": "curriculum",
+#             "message": "Subtopics loaded from curriculum JSON and practice focus generated using AI."
+#         })
+#
+#     except Exception as e:
+#
+#         print("❌ Gemini practice-focus error:", e)
+#
+#         return jsonify({
+#             "subtopics": subtopics,
+#             "practice_focus": [],
+#             "status": "error",
+#             "error": str(e)
+#         }), 500
 
-        if not isinstance(practice_focus, list):
-            raise ValueError("Invalid practice_focus format.")
-
-        return jsonify({
-            "subtopics": subtopics,
-            "practice_focus": practice_focus,
-            "status": "curriculum",
-            "message": "Subtopics loaded from curriculum JSON and practice focus generated using AI."
-        })
-
-    except Exception as e:
-
-        print("❌ Gemini practice-focus error:", e)
-
-        return jsonify({
-            "subtopics": subtopics,
-            "practice_focus": [],
-            "status": "error",
-            "error": str(e)
-        }), 500
-
-@app.route("/rephrase_question", methods=["POST"])
-def rephrase_question():
-    data = request.get_json()
-    question_text = data.get("topic")
-    grade = data.get("grade", "")
-    subject = data.get("subject", "")
-    curriculum = data.get("curriculum", "")
-    if not question_text:
-        return jsonify({"success": False, "error": "No question text provided"}), 400
-
-    headers = {
-        "Authorization": f"Bearer {groq_key}",
-        "Content-Type": "application/json"
-    }
-
-    prompt = f"""
-Rephrase the following question for grade {grade} {subject} students in 3 different ways for worksheets:
-
-{question_text}
-
-Rules:
-- Output must ONLY be 3 rephrased questions.
-- Do not add explanations or answers.
-- Each question should be a short, clear sentence.
-- Do not number the questions.
-
-"""
-
-    try:
-        response = requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers=headers,
-            json={
-                "model": "llama-3.1-8b-instant",
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.7
-            },
-            timeout=15
-        )
-
-        print(f"prompt {prompt}")
-
-        response.raise_for_status()
-        result_json = response.json()
-
-        rephrased_list = []
-        for choice in result_json.get("choices", []):
-            content = choice.get("message", {}).get("content", "").strip()
-            if content:
-                lines = [line.strip("-• ").strip() for line in content.split("\n") if line.strip()]
-                rephrased_list.extend(lines)
-
-        # fallback
-        if not rephrased_list:
-            rephrased_list = [
-                f"{question_text} (rephrased 1)",
-                f"{question_text} (rephrased 2)",
-                f"{question_text} (rephrased 3)"
-            ]
-        print(f"prompt {prompt}")
-        print(f"rephrased_list{rephrased_list}")
-        return jsonify({"success": True, "rephrases": rephrased_list[:3]})
-
-    except Exception as e:
-        print("Groq rephrase error:", e)
-        rephrased_list = [
-            f"{question_text} (rephrased 1)",
-            f"{question_text} (rephrased 2)",
-            f"{question_text} (rephrased 3)"
-        ]
-        return jsonify({"success": True, "rephrases": rephrased_list})
-
-@app.route("/ai_search_suggestions", methods=["POST"])
-def ai_search_suggestions():
-    data = request.get_json()
-    query = data.get("query", "")
-    print(f"query {query}")
-    if not query:
-        return jsonify([])
-
-    prompt = f"""
-    You are helping a teacher search for images from Wikimedia, Pixabay, or Openverse.
-
-    Original query: "{query}"
-
-    Task:
-    1. Rewrite this query into 5 **short, image-friendly keywords or phrases**.  
-    2. Each should be suitable for searching in Wikimedia, Pixabay, or Openverse (no long sentences).  
-    3. Focus on simple **educational concepts, diagrams, or objects** likely to exist as images.  
-    4. Do not include words like "worksheet", "exercise", "question" – just the core visual keywords.  
-    5. Return only a JSON array of strings, no explanation.
-
-    Example:
-    Input: "photosynthesis worksheet"
-    Output: ["photosynthesis diagram", "plant leaf cells", "sunlight and plants", "chloroplast", "plant energy cycle"]
-    """
-
-    headers = {
-        "Authorization": f"Bearer {groq_key}",
-        "Content-Type": "application/json"
-    }
-
-    response = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers=headers,
-        json={
-            "model": "llama-3.1-8b-instant",
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.7
-        },
-        timeout=10
-    )
-
-    result = response.json()
-    try:
-        suggestions = eval(result["choices"][0]["message"]["content"])
-    except:
-        suggestions = []
-    print(f"suggestions {suggestions}")
-    return jsonify(suggestions)
 @app.route('/main-dashboard')
 @login_required
 def main_dashboard():

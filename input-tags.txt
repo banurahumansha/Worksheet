@@ -1,0 +1,333 @@
+main
+    worksheet-wrapper
+
+div
+    page-heading
+
+form
+    worksheetForm
+
+div
+    form-section
+
+div
+    section-label
+
+span
+    section-number
+
+span
+    required
+
+div
+    choice-grid
+
+label
+    choice-card curriculum-card
+
+input
+    name="curriculum"
+
+div
+    choice-icon
+
+div
+    choice-title
+
+div
+    choice-description
+
+span
+    selected-check
+
+
+div
+    form-section fade-section
+
+div
+    section-label
+
+span
+    section-number
+
+span
+    required
+
+div
+    choice-grid six
+
+label
+    choice-card grade-card
+
+input
+    name="grade"
+
+div
+    grade-number
+
+div
+    grade-name
+
+span
+    selected-check
+
+
+div
+    form-section fade-section
+
+div
+    section-label
+
+span
+    section-number
+
+span
+    required
+
+div
+    choice-grid subjects
+
+label
+    choice-card
+
+input
+    name="subject"
+
+div
+    choice-icon
+
+div
+    choice-title
+
+span
+    selected-check
+
+
+div
+    form-section
+
+div
+    section-label
+
+span
+    section-number
+
+span
+    required
+
+div
+    topic-box
+
+div
+    topic-input-wrapper
+
+i
+    topic-icon
+
+input
+    textContent
+
+span
+    topic-suggestions-title
+
+div
+    topic-suggestions
+
+div
+    ai-suggestions
+
+div
+    ai-suggestions-heading
+
+span
+    ai-suggestions-title
+
+span
+    ai-suggestions-hint
+
+div
+    suggestion-loading
+
+i
+    fa-solid fa-wand-magic-sparkles
+
+div
+    suggestion-bubbles
+
+div
+    selected-subtopics-wrapper
+
+div
+    selected-subtopics-heading
+
+span
+
+small
+
+div
+    selected-subtopics
+
+div
+    practice-focus-section
+
+div
+    practice-focus-heading
+
+div
+
+span
+    practice-focus-title
+
+span
+    practice-focus-optional
+
+span
+    practice-focus-hint
+
+div
+    practice-focus-options
+
+
+div
+    form-section
+
+div
+    section-label
+
+span
+    section-number
+
+div
+    practice-grid
+
+label
+    practice-card practice-green
+
+input
+    name="practiceMode"
+
+div
+    practice-icon
+
+div
+    practice-title
+
+div
+    practice-description
+
+label
+    practice-card practice-purple
+
+label
+    practice-card practice-orange
+
+
+div
+    form-section
+
+div
+    section-label
+
+span
+    section-number
+
+div
+    settings-tabs
+
+button
+    settings-tab active
+    ai-settings-tab
+
+span
+    settings-tab-icon
+
+span
+    strong
+    small
+
+button
+    settings-tab
+    custom-settings-tab
+
+div
+    ai-settings-info
+
+span
+    ai-info-icon
+
+div
+    advanced-settings
+
+div
+    custom-field
+
+label
+    custom-label
+
+div
+    question-type-grid
+
+label
+    question-type
+
+input
+    name="question_types"
+
+span
+
+
+div
+    custom-two-column
+
+div
+    custom-field
+
+input
+    name="num_questions"
+
+select
+    name="difficulty"
+
+option
+
+div
+    custom-field
+
+select
+    name="format"
+
+option
+
+input
+    name="duration"
+
+input
+    name="total_marks"
+
+div
+    upload-box
+
+input
+    name="reference_material"
+
+div
+    custom-field
+
+textarea
+    name="additional_instructions"
+
+
+div
+    generate-area
+
+div
+    answer-note
+
+i
+    fa-solid fa-circle-check
+
+button
+    generate-button
+
+i
+    fa-solid fa-wand-magic-sparkles

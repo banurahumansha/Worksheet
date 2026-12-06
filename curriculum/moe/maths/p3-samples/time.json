@@ -1,0 +1,31 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "finding_finishing_time_24_hour_clock",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Wai Mun boarded a train in Singapore at 11 40 and reached Malacca 3 h 30 min later. What time did he reach Malacca?",
+      "options": [
+        "13 50",
+        "14 10",
+        "14 50",
+        "15 10"
+      ],
+      "answer": "15 10",
+      "worked_solution": "11 40 + 3 h = 14 40\n14 40 + 30 min = 15 10",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "finding_duration_24_hour_clock",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Mr Tan started baking lemon tarts at 14 35. He finished baking at 16 20. How long did Mr Tan take to bake the lemon tarts?",
+      "options": null,
+      "answer": "1 h 45 min",
+      "worked_solution": "14 35 to 15 35 = 1 h\n15 35 to 16 00 = 25 min\n16 00 to 16 20 = 20 min\nTotal = 1 h 45 min",
+      "verified": true
+    }
+  ]
+}

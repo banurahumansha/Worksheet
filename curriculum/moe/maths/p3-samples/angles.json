@@ -1,0 +1,15 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "identifying_obtuse_and_acute_angles",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: A 5-sided polygon with 5 marked interior angles] How many marked angles in the figure below are obtuse angles?",
+      "options": null,
+      "answer": "2",
+      "worked_solution": "2 marked angles are greater than a right angle (90°) and less than 180°.",
+      "verified": true
+    }
+  ]
+}

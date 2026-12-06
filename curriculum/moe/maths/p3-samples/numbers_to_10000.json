@@ -1,0 +1,199 @@
+
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "place_value_and_digit_value",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "In 4519, the value of the digit 5 is __________.",
+      "options": [
+        "5",
+        "50",
+        "500",
+        "5000"
+      ],
+      "answer": "500",
+      "worked_solution": "The digit 5 is in the hundreds place, so its value is 500.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "number_notation_and_place_values",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Write 9 thousands and 34 ones in numerals.",
+      "options": null,
+      "answer": "9034",
+      "worked_solution": "9000 + 34 = 9034",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "place_value_and_digit_value",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Find the sum of the values of the digit 6 in 6204 and 2761.",
+      "options": null,
+      "answer": "6060",
+      "worked_solution": "6000 + 60 = 6060",
+      "verified": true
+    },
+
+    {
+      "id": "Q001",
+      "subtopic_id": "forming_odd_and_even_numbers",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "Use all the digits 0, 3, 4, 9, find the difference between the greatest possible 4-digit even number and smallest possible 4-digit odd number.",
+      "options": null,
+      "answer": "6381",
+      "worked_solution": "Greatest possible 4-digit even number: 9430\nSmallest possible 4-digit odd number: 3049\n9430 - 3049 = 6381",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "number_patterns",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Pattern 1 has 1 square, Pattern 2 has 3 squares, Pattern 3 has 5 squares, Pattern 4 has 7 squares] The first four patterns are shown below. How many squares are there in Pattern 8?",
+      "options": null,
+      "answer": "15",
+      "worked_solution": "Pattern: +2 squares per pattern OR pattern number × 2 - 1\nPattern 8: 8 × 2 - 1 = 15",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "place_value",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "In 6420, the digit 2 is in the __________ place.",
+      "options": [
+        "ones",
+        "tens",
+        "hundreds",
+        "thousands"
+      ],
+      "answer": "tens",
+      "worked_solution": "In 6420: 6 is in the thousands place, 4 is in the hundreds place, 2 is in the tens place, 0 is in the ones place.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "number_patterns",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Find the missing number in the following pattern.\n6304, 6204, 6104, [ ? ], 5904",
+      "options": [
+        "5804",
+        "5900",
+        "6004",
+        "6204"
+      ],
+      "answer": "6004",
+      "worked_solution": "The pattern decreases by 100 each step: 6104 - 100 = 6004.",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "comparing_and_ordering_numbers",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Arrange the following numbers in order. Begin with the smallest number.\n2623, 2196, 2399, 2163",
+      "options": null,
+      "answer": "2163, 2196, 2399, 2623",
+      "worked_solution": "Comparing the thousands, hundreds, and tens digits: 2163 < 2196 < 2399 < 2623.",
+      "verified": true
+    },
+
+    {
+      "id": "Q001",
+      "subtopic_id": "number_puzzles_odd_and_even",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "A number is between 30 and 60.\nIt is an even number.\nThe sum of its two digits is 12.\nWhat is the number?",
+      "options": null,
+      "answer": "48",
+      "worked_solution": "Even numbers between 30 and 60: 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58.\nChecking the sum of digits = 12: 4 + 8 = 12.\nThe number is 48.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "number_patterns",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: 4 squares divided into 2x2 grids. Grid 1: top-left 6, top-right 7, bottom-left 2, bottom-right 40. Grid 2: top-left 3, top-right 9, bottom-left 4, bottom-right 23. Grid 3: top-left 5, top-right 8, bottom-left 5, bottom-right ?. Grid 4: top-left 10, top-right 3, bottom-left 6, bottom-right 24.] Look at the number pattern below. The numbers in each square are related in a similar way. Find the missing number.",
+      "options": null,
+      "answer": "35",
+      "worked_solution": "Pattern: (Top-left × Top-right) - Bottom-left = Bottom-right\nGrid 1: 6 × 7 = 42; 42 - 2 = 40\nGrid 2: 3 × 9 = 27; 27 - 4 = 23\nGrid 4: 10 × 3 = 30; 30 - 6 = 24\nGrid 3: 5 × 8 = 40; 40 - 5 = 35",
+      "verified": true
+    },
+
+    {
+      "id": "Q001",
+      "subtopic_id": "place_value",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "What is the value of the digit 4 in 9674?",
+      "options": [
+        "4000",
+        "400",
+        "40",
+        "4"
+      ],
+      "answer": "4",
+      "worked_solution": "In 9674, the digit 4 is in the ones place, so its value is 4.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "numbers_in_words_and_numerals",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Which of the following is six thousand, two hundred and twelve in numerals?",
+      "options": [
+        "6012",
+        "6200",
+        "6212",
+        "6220"
+      ],
+      "answer": "6212",
+      "worked_solution": "Six thousand = 6000, two hundred = 200, twelve = 12.\n6000 + 200 + 12 = 6212.",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "comparing_and_ordering_numbers",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Arrange the following numbers in order, beginning with the greatest.\n8909, 989, 9098, 899",
+      "options": [
+        "899, 989, 8909, 9098",
+        "9098, 8909, 989, 899",
+        "8909, 9098, 989, 899",
+        "9098, 8909, 899, 989"
+      ],
+      "answer": "9098, 8909, 989, 899",
+      "worked_solution": "4-digit numbers are greater than 3-digit numbers: 9098 > 8909 > 989 > 899.",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "number_patterns",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "[Diagram: Sequence of stickers repeating every 4 shapes: 1st = Smiley, 2nd = Heart, 3rd = Sun, 4th = 4-point Star, 5th = Smiley, 6th = Heart, 7th = Sun, 8th = 4-point Star, ..., 36th = ?] Chris used stickers of four different shapes to make a pattern. The first 8 stickers are shown below. What was the shape of the 36th sticker?",
+      "options": [
+        "Smiley",
+        "Heart",
+        "Sun",
+        "4-point Star"
+      ],
+      "answer": "4-point Star",
+      "worked_solution": "The pattern repeats in groups of 4 stickers.\n36 ÷ 4 = 9 (exact multiple of 4).\nThe 36th sticker is the 4th shape in the group, which is the 4-point Star.",
+      "verified": true
+    }
+  ]
+}
+
+

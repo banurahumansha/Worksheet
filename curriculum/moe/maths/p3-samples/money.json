@@ -1,0 +1,99 @@
+{
+  "questions": [
+    {
+      "id": "Q006",
+      "subtopic_id": "subtraction_of_money",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "A dress and a T-shirt cost $41 altogether. The dress costs $27.30. How much does the T-shirt cost?",
+      "options": [
+        "$13.70",
+        "$14.70",
+        "$26.30",
+        "$68.30"
+      ],
+      "answer": "$13.70",
+      "worked_solution": "$41.00 - $27.30 = $13.70",
+      "verified": true
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "interpreting_table_and_subtraction_of_money",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "The following table shows a menu at a cafe. (Burger: $6.90, Cupcake: $2.50, Pizza: $7.80, Waffle: $5.50)\nAndy bought a waffle and another item from the menu. He spent $12.40 in all. What was the cost of the other item that he bought?",
+      "options": null,
+      "answer": "$6.90",
+      "worked_solution": "$12.40 - $5.50 = $6.90",
+      "verified": true
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "two_step_comparison_money_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Cindy spent her money on a bag and a pair of shoes. The bag costs $21.90. The pair of shoes costs $18 more than the bag. How much did she spend altogether?",
+      "options": null,
+      "answer": "$61.80",
+      "worked_solution": "$21.90 + $21.90 + $18 = $61.80",
+      "verified": true
+    },
+    {
+      "id": "Q009",
+      "subtopic_id": "two_step_addition_subtraction_money_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Tom saved $49.85. Sam saved $12.50 more than Tom. Paul saved $9.85 less than Sam. How much did Paul save?",
+      "options": null,
+      "answer": "$52.50",
+      "worked_solution": "$49.85 + $12.50 = $62.35\n$62.35 - $9.85 = $52.50",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "sum_and_difference_with_money",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Marie spent a total of $300 on Monday and Tuesday. She spent $44 lesser on Monday than on Tuesday. How much did she spend on Tuesday?",
+      "options": null,
+      "answer": "$172",
+      "worked_solution": "$300 + $44 = $344\n$344 ÷ 2 = $172",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "equal_at_first_before_after_model",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "Tommy and Sue had an equal amount of money at first. Tommy used $403 to buy a handphone and Sue used $152 to buy a bag. Sue had twice as much money left as Tommy.\n(a) How much money did Tommy have left?\n(b) How much money did Sue have at first?",
+      "options": null,
+      "answer": "(a) $251\n(b) $654",
+      "worked_solution": "(a) $403 - $152 = $251\nTommy had $251 left.\n(b) $251 × 2 = $502\n$502 + $152 = $654\nSue had $654 at first.",
+      "verified": true
+    },
+
+    {
+      "id": "Q001",
+      "subtopic_id": "subtraction_with_money",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Sarah has $1048. Mei Ling has $476 less than Sarah. How much money does Mei Ling have?",
+      "options": null,
+      "answer": "$572",
+      "worked_solution": "Mei Ling = $1048 - $476 = $572",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "two_step_subtraction_with_money",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "A sofa costs $3000. The sofa costs $695 more than the cupboard.\n(a) How much does the cupboard cost?\n(b) Mr Ahmad wants to buy a sofa. He only has $2865. How much more money does he need?",
+      "options": null,
+      "answer": "(a) $2305\n(b) $135",
+      "worked_solution": "(a) Cupboard = $3000 - $695 = $2305\n(b) $3000 - $2865 = $135",
+      "verified": true
+    }
+  ]
+}
+

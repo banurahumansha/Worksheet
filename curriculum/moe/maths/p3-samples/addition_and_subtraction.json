@@ -1,0 +1,302 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "sum_and_difference",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "The difference between 2 numbers is 154. The sum of the 2 numbers is 1142. What is the smaller number?",
+      "options": null,
+      "answer": "494",
+      "worked_solution": "1142 ÷ 2 = 571\n154 ÷ 2 = 77\n571 - 77 = 494",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "two_step_comparison_model",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "Raj collected 312 stickers. He collected 107 stickers fewer than Mary. How many stickers did they collect altogether?",
+      "options": [
+        "205",
+        "419",
+        "517",
+        "731"
+      ],
+      "answer": "731",
+      "worked_solution": "Mary = 312 + 107 = 419\nAltogether = 312 + 419 = 731",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "two_step_part_whole_subtraction",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "There were 2560 visitors in Bird Paradise. There were 1756 adults and the rest of the visitors were children. Among the children, there were 358 boys. How many girls were there in Bird Paradise?",
+      "options": null,
+      "answer": "446",
+      "worked_solution": "2560 - 1756 = 804\n804 - 358 = 446",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "multi_step_multiplication_and_addition",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mr Samad bought some bags of flour for his restaurant. He used 16 bags of flour each day from Monday to Friday and 22 bags of flour each day Saturday and Sunday. He had 120 bags of flour left. How many bags of flour did he buy at first?",
+      "options": null,
+      "answer": "244",
+      "worked_solution": "16 × 5 = 80\n22 × 2 = 44\n80 + 44 = 124\n124 + 120 = 244",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "equal_at_first_before_after_model",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "Rosie and Tricia had an equal number of cookies at first. After Rosie bought another 13 cookies and Tricia gave away 5 cookies to her brother, Rosie had three times as many cookies as Tricia. How many cookies did each of them have at first?",
+      "options": null,
+      "answer": "14",
+      "worked_solution": "2u -> 13 + 5 = 18\n1u -> 18 ÷ 2 = 9\n9 + 5 = 14",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "subtraction_within_10000",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Find the difference between 6923 and 8000.",
+      "options": [
+        "1076",
+        "1077",
+        "1123",
+        "1187"
+      ],
+      "answer": "1077",
+      "worked_solution": "8000 - 6923 = 1077",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "addition_within_10000",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Find the sum of 2932 and 6884.",
+      "options": [
+        "3952",
+        "8816",
+        "9716",
+        "9816"
+      ],
+      "answer": "9816",
+      "worked_solution": "2932 + 6884 = 9816",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "missing_digits_in_addition",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "4168 + 28[ ? ]5 = 7033\nThe missing digit in the box is __________.",
+      "options": [
+        "6",
+        "7",
+        "3",
+        "4"
+      ],
+      "answer": "6",
+      "worked_solution": "Ones: 8 + 5 = 13 (regroup 1 ten)\nTens: 1 + 6 + [ ? ] = 13 -> missing digit is 6.",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "part_whole_subtraction",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "The sum of two numbers is 156. The bigger number is 91. What is the smaller number?",
+      "options": [
+        "65",
+        "75",
+        "245",
+        "247"
+      ],
+      "answer": "65",
+      "worked_solution": "156 - 91 = 65",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "two_step_part_whole_subtraction",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "There were 5139 people at the carnival. 924 of them were children, 2308 were women and the rest were men. How many men were there at the carnival?",
+      "options": [
+        "1907",
+        "2831",
+        "3232",
+        "4215"
+      ],
+      "answer": "1907",
+      "worked_solution": "5139 - 924 = 4215\n4215 - 2308 = 1907",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "subtraction_within_10000",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Subtract 1965 from 7201.",
+      "options": null,
+      "answer": "5236",
+      "worked_solution": "7201 - 1965 = 5236",
+      "verified": true
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "addition_within_10000",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Write two numbers that will give a sum of 3450.",
+      "options": null,
+      "answer": "1662 and 1788",
+      "worked_solution": "1662 + 1788 = 3450 (or any two numbers that add up to 3450).",
+      "verified": true
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "two_step_comparison_and_division",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "In the school library, there are 400 English books. There are 520 fewer English books than Chinese books.\n(a) How many Chinese books are there in the school library?\n(b) The number of Chinese books is four times the number of Malay books. How many Malay books are there in the library?",
+      "options": null,
+      "answer": "(a) 920\n(b) 230",
+      "worked_solution": "(a) 400 + 520 = 920\nThere were 920 Chinese books.\n(b) 920 ÷ 4 = 230\nThere were 230 Malay books.",
+      "verified": true
+    },
+    {
+      "id": "Q009",
+      "subtopic_id": "addition_within_10000",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Find the sum of 3253 and 769.",
+      "options": [
+        "3022",
+        "3912",
+        "4012",
+        "4022"
+      ],
+      "answer": "4022",
+      "worked_solution": "3253 + 769 = 4022",
+      "verified": true
+    },
+    {
+      "id": "Q010",
+      "subtopic_id": "subtraction_within_10000",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Solve the following.\n4326 - 3547",
+      "options": null,
+      "answer": "779",
+      "worked_solution": "4326 - 3547 = 779",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "difference_finding_greater_number",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "The difference between two numbers is 158. The smaller number is 376. What is the greater number?",
+      "options": null,
+      "answer": "534",
+      "worked_solution": "376 + 158 = 534",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "two_step_comparison_and_total",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "There are 834 boys and 786 girls at the school.\n(a) How many more boys than girls are there in the school?\n(b) How many children are there altogether?",
+      "options": null,
+      "answer": "(a) 48\n(b) 1620",
+      "worked_solution": "(a) Difference = 834 - 786 = 48\n(b) Total = 834 + 786 = 1620",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "two_step_comparison_and_total",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Uncle Tan sold 568 apples in the morning. He sold 697 more apples in the afternoon than in the morning.\n(a) How many apples did he sell in the afternoon?\n(b) How many apples did Uncle Tan sell altogether in the morning and afternoon?",
+      "options": null,
+      "answer": "(a) 1265\n(b) 1833",
+      "worked_solution": "(a) Afternoon = 697 + 568 = 1265\n(b) Total = 1265 + 568 = 1833",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "subtraction_within_10000",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "What is the value of 2000 - 384?",
+      "options": [
+        "1616",
+        "1384",
+        "1726",
+        "2384"
+      ],
+      "answer": "1616",
+      "worked_solution": "2000 - 384 = 1616",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "addition_and_place_value",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "In the sum of 333 and 999, the digit in the ________ place is an even number.",
+      "options": [
+        "ones",
+        "tens",
+        "hundreds",
+        "thousands"
+      ],
+      "answer": "ones",
+      "worked_solution": "333 + 999 = 1332.\nDigits: 1 (thousands), 3 (hundreds), 3 (tens), 2 (ones).\n2 is an even number, which is in the ones place.",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "comparing_quantities_word_problem",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "Adam, Bobby, Caden and Dennis collected some toy cars.\nAdam collected the least number of toy cars.\nBobby collected more toy cars than Dennis but fewer than Caden.\nWho collected the most number of toy cars?",
+      "options": [
+        "Adam",
+        "Bobby",
+        "Caden",
+        "Dennis"
+      ],
+      "answer": "Caden",
+      "worked_solution": "From fewest to most: Adam < Dennis < Bobby < Caden.\nCaden collected the most number of toy cars.",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "missing_digits_in_subtraction",
+      "difficulty": "Hard",
+      "question_type": "MCQ",
+      "question_text": "[ A ] 3 8 2 - 2 8 [ B ] 9 = 1 5 4 3\nWhat are the missing digits in the boxes?",
+      "options": [
+        "3, 3",
+        "3, 4",
+        "4, 3",
+        "4, 4"
+      ],
+      "answer": "4, 3",
+      "worked_solution": "Ones: 12 - 9 = 3 (regroup from 8 tens -> 7 tens left).\nTens: 7 - [ B ] = 4 -> [ B ] = 3.\nHundreds: 13 - 8 = 5 (regroup from [ A ] thousands).\nThousands: ([ A ] - 1) - 2 = 1 -> [ A ] = 4.",
+      "verified": true
+    }
+  ]
+}
+

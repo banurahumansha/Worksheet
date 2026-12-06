@@ -1,0 +1,143 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "multiplication_tables_6_to_9",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Which of the following has the greatest value?",
+      "options": [
+        "6 × 9",
+        "7 × 6",
+        "8 × 6",
+        "9 × 5"
+      ],
+      "answer": "6 × 9",
+      "worked_solution": "6 × 9 = 54, 7 × 6 = 42, 8 × 6 = 48, 9 × 5 = 45. 54 is the greatest.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "repeated_addition_and_multiplication",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "What is the missing number in the box?\n5 + 5 + 5 + 5 + 5 + 5 + 5 + 5 = 4 × [ ? ]",
+      "options": [
+        "8",
+        "10",
+        "20",
+        "40"
+      ],
+      "answer": "10",
+      "worked_solution": "5 × 8 = 40\n4 × 10 = 40",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "multiplication_tables_6_to_9",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "[Smiley] × [Smiley] = 49.\nWhat is the value of [Smiley]?",
+      "options": null,
+      "answer": "7",
+      "worked_solution": "7 × 7 = 49",
+      "verified": true
+    },
+
+    {
+      "id": "Q003",
+      "subtopic_id": "repeated_addition_and_multiplication",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "4 × 3 = __________",
+      "options": [
+        "3 + 3 + 3 + 3",
+        "3 × 3 × 3 × 3",
+        "4 + 4 + 4 + 4",
+        "4 × 4 × 4 × 4"
+      ],
+      "answer": "3 + 3 + 3 + 3",
+      "worked_solution": "4 × 3 means 4 groups of 3, which is 3 + 3 + 3 + 3.",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "division_facts_6_to_9",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "45 ÷ __________ = 9",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ],
+      "answer": "5",
+      "worked_solution": "45 ÷ 5 = 9 (since 5 × 9 = 45)",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "multiplication_tables_6_to_9",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "A spider has 8 legs. 4 spiders have __________ legs.",
+      "options": [
+        "12",
+        "24",
+        "32",
+        "48"
+      ],
+      "answer": "32",
+      "worked_solution": "4 × 8 = 32",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "pictorial_algebra_multiplication_addition",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Fish + Starfish + Octopus = 20; Fish + Fish = 20; Fish × Octopus = 90; Starfish = ?] Study the diagram carefully. Find the value of the starfish.",
+      "options": null,
+      "answer": "1",
+      "worked_solution": "Fish = 20 ÷ 2 = 10\nOctopus = 90 ÷ 10 = 9\nFish + Octopus = 10 + 9 = 19\nStarfish = 20 - 19 = 1",
+      "verified": true
+    },
+
+    {
+      "id": "Q007",
+      "subtopic_id": "multiplication_tables_6_to_9",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Mei Ling baked some cupcakes. She packed all the cupcakes equally into boxes of 9. She used 3 boxes. How many cupcakes did she bake?",
+      "options": [
+        "6",
+        "12",
+        "27",
+        "36"
+      ],
+      "answer": "27",
+      "worked_solution": "3 × 9 = 27",
+      "verified": true
+    },
+
+    {
+      "id": "Q008",
+      "subtopic_id": "multiplication_tables_6_to_9",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "[Smiley] × [Smiley] = 64\nWhat is the value of [Smiley]?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": "8",
+      "worked_solution": "8 × 8 = 64",
+      "verified": true
+    }
+  ]
+}
+
+

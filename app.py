@@ -655,6 +655,7 @@ def extract_from_image(image_path):
     from pytesseract import image_to_string
     img = Image.open(image_path)
     return image_to_string(img)
+# PDF Read
 def extract_text_from_pdf(path):
     reader = PdfReader(path)
     text = ""
@@ -1349,7 +1350,9 @@ def extract_text_preview():
                 temp_path = temp_pdf.name
                 file.save(temp_path)
             # Step 2: Now it's safe to read
-            input_text = extract_and_clean_text_from_pdf(temp_path)
+            input_text = extract_and_clean_text_
+
+            from_pdf(temp_path)
 
             #Step :3 check if the pdf has screenshort
 
@@ -2757,6 +2760,19 @@ def generate_worksheet_Gemini():
             else "None selected"
         )
 
+        import math
+
+        if grade in ["P1", "P2"]:
+            svg_percentage = 60
+        elif grade in ["P3", "P4"]:
+            svg_percentage = 40
+        else:
+            svg_percentage = 25
+
+        target_svg_count = math.ceil(
+            total_q * svg_percentage / 100
+        )
+
         # ============================================================
         # SUBJECT-SPECIFIC METHODOLOGY GUIDELINES
         # ============================================================
@@ -2897,10 +2913,6 @@ def generate_worksheet_Gemini():
 
         Methodology Guidelines:
         {selected_methodology}
-
-
-
-
         # IMPORTANT:
         # - The methodology determines HOW questions are designed.
         # - The methodology also determines the expected level of
@@ -2912,7 +2924,30 @@ def generate_worksheet_Gemini():
         # - Apply strategies appropriate to the selected subject.
         # - Do not simply increase numbers or use unfamiliar terminology
         #   to make questions more challenging.
+        [SVG GENERATION REQUIREMENT]
 
+You must generate SVG visuals for at least {target_svg_count}
+questions out of {total_q} questions.
+
+Prioritise questions where visuals improve understanding.
+
+For lower primary, actively consider:
+- Number representations and number lines
+- Addition and subtraction models
+- Fractions and fraction bars
+- Clocks and timelines
+- Shapes and geometry
+- Measurement diagrams
+
+For questions selected for visuals:
+- visual must be an SVG object.
+- Include valid SVG markup in the svg field.
+- Do not use null.
+
+For other questions:
+- visual must be null.
+
+Do not generate decorative or irrelevant diagrams.
         ============================================================
         [SETTINGS MODE]
         ============================================================
@@ -3309,17 +3344,31 @@ STRICT QUESTION GENERATION RULES:
         {{
             "header": "{exam_type} Title and Clear Student Instructions",
 
-            "questions": [
-                {{
-                    "id": "Q1",
-                    "text": "The precise question text",
-                    "type": "Short Answer",
-                    "solution_working": "Complete step-by-step solution developed before determining the final answer.",
-                    "options": [],
-                    "distractor_analysis": {{}},
-                    "visual": null
-                }}
-            ],
+                
+"questions": [
+    {{
+        "id": "Q1",
+        "text": "The precise question text",
+        "type": "Short Answer",
+        "solution_working": "Complete step-by-step solution.",
+        "options": [],
+        "distractor_analysis": {{}},
+        "visual": {{
+            "type": "svg",
+            "description": "A labelled diagram illustrating the question",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 120\"><rect x=\"20\" y=\"20\" width=\"100\" height=\"60\" fill=\"#e0e0e0\" stroke=\"black\"/></svg>"
+        }}
+    }},
+    {{
+        "id": "Q2",
+        "text": "Another question without a visual",
+        "type": "Short Answer",
+        "solution_working": "Complete step-by-step solution.",
+        "options": [],
+        "distractor_analysis": {{}},
+        "visual": null
+    }}
+],
 
             "answer_key": [
                 {{
@@ -3391,7 +3440,7 @@ STRICT QUESTION GENERATION RULES:
 
         config = types.GenerateContentConfig(
             temperature=0.7,
-            max_output_tokens=8192,
+            max_output_tokens=16384,
             response_mime_type="application/json"
         )
 
@@ -3609,13 +3658,73 @@ STRICT QUESTION GENERATION RULES:
                     "error": f"{qtype} question {qid} must have an empty options array. Please try again."
                 }), 500
 
+            # ------------------------------------------------------------
+            # NON-BLOCKING SVG VALIDATION
+            #
+            # Invalid visuals must never reject a valid question.
+            # Gemini may return SVG either as a string or as an object.
+            # ------------------------------------------------------------
+
             visual = question.get("visual")
+
             if visual is not None:
-                if not isinstance(visual, dict) or visual.get("type") != "svg" or not visual.get("svg"):
-                    return jsonify({
-                        "success": False,
-                        "error": f"Question {qid} contains an invalid visual. Please try again."
-                    }), 500
+
+                try:
+                    import xml.etree.ElementTree as ET
+
+                    # Support both formats:
+                    # 1. "visual": "<svg>...</svg>"
+                    # 2. "visual": {"type": "svg", "svg": "<svg>...</svg>"}
+
+                    if isinstance(visual, str):
+                        svg_markup = visual.strip()
+                        description = "Question diagram"
+
+                    elif isinstance(visual, dict):
+                        svg_markup = str(
+                            visual.get("svg", "")
+                        ).strip()
+
+                        description = visual.get(
+                            "description",
+                            "Question diagram"
+                        )
+
+                    else:
+                        svg_markup = ""
+                        description = ""
+
+                    # Basic SVG structure validation
+                    if not svg_markup:
+                        raise ValueError("Empty SVG")
+
+                    root = ET.fromstring(svg_markup)
+
+                    # Confirm the root element is SVG
+                    if not root.tag.lower().endswith("svg"):
+                        raise ValueError("Root element is not SVG")
+
+                    # Normalize to the expected MapBuddyAI structure
+                    question["visual"] = {
+                        "type": "svg",
+                        "description": description,
+                        "svg": svg_markup
+                    }
+
+                    print(f"{qid}: SVG retained.")
+
+                except Exception as visual_error:
+
+                    # Remove only the visual.
+                    # Keep the question and its answer.
+                    question["visual"] = None
+
+                    print(
+                        f"{qid}: SVG removed. Reason: {visual_error}"
+                    )
+
+            else:
+                question["visual"] = None
 
             answer_item = answers_by_id[qid]
             if not str(answer_item.get("answer", "")).strip():

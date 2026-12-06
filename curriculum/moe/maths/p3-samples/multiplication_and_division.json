@@ -1,0 +1,200 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "quotient_and_remainder",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Which of the following leaves no remainder when divided by 4?",
+      "options": [
+        "14",
+        "46",
+        "58",
+        "72"
+      ],
+      "answer": "72",
+      "worked_solution": "72 ÷ 4 = 18 with no remainder.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "multiplication_3_digit_by_1_digit",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Multiply 106 by 5.",
+      "options": null,
+      "answer": "530",
+      "worked_solution": "106 × 5 = 530",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "multiplication_2_digit_by_1_digit",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Multiply 78 by 6.",
+      "options": [
+        "426",
+        "428",
+        "468",
+        "476"
+      ],
+      "answer": "468",
+      "worked_solution": "78 × 6 = 468",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "division_with_remainder_finding_dividend",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "When a number is divided by 8, the quotient is 412 and the remainder is 4. What is the number?",
+      "options": [
+        "1640",
+        "1656",
+        "3296",
+        "3300"
+      ],
+      "answer": "3300",
+      "worked_solution": "412 × 8 = 3296\n3296 + 4 = 3300",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "division_comparison_word_problem",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "Justin and Sean have a total of 392 cards. Justin has 7 times as many cards as Sean. How many cards does Sean have?",
+      "options": [
+        "343",
+        "336",
+        "56",
+        "49"
+      ],
+      "answer": "49",
+      "worked_solution": "Total units = 7 + 1 = 8 units\n392 ÷ 8 = 49",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "multiplication_3_digit_by_1_digit",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Find the product of 908 and 6.",
+      "options": null,
+      "answer": "5448",
+      "worked_solution": "908 × 6 = 5448",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "quotient_and_remainder",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "What is the remainder when 496 is divided by 3?",
+      "options": null,
+      "answer": "1",
+      "worked_solution": "496 ÷ 3 = 165 R 1",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "two_step_multiplication_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Alice has 46 marbles. Belle has twice as many marbles as Alice. Carol has four times as many marbles as Belle. How many marbles does Carol have?",
+      "options": null,
+      "answer": "368",
+      "worked_solution": "Alice: 46 marbles\nBelle: 46 × 2 = 92 marbles\nCarol: 92 × 4 = 368 marbles",
+      "verified": true
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "division_with_remainder_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mr Tan has 98 sweets. He wants to give all his sweets to his 8 students. How many more sweets does he need such that each student will receive an equal number of sweets?",
+      "options": null,
+      "answer": "6",
+      "worked_solution": "98 ÷ 8 = 12 R 2\n8 - 2 = 6",
+      "verified": true
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "two_step_multiplication_and_division_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "A baker baked some tarts. The tarts were packed equally into boxes of 8.\n(a) There were 87 boxes of tarts. How many tarts did he bake in total?\n(b) The baker received $161 for some boxes of tarts sold. Each box of tarts cost $7. How many tarts did he sell altogether?",
+      "options": null,
+      "answer": "(a) 696\n(b) 184",
+      "worked_solution": "(a) 87 × 8 = 696\nHe baked 696 tarts in total.\n(b) $161 ÷ $7 = 23\n23 × 8 = 184\nHe sold 184 tarts altogether.",
+      "verified": true
+    },
+
+    {
+      "id": "Q001",
+      "subtopic_id": "multiplication_3_digit_by_1_digit",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Find the product of 4 and 625.",
+      "options": [
+        "2400",
+        "2480",
+        "2489",
+        "2500"
+      ],
+      "answer": "2500",
+      "worked_solution": "625 × 4 = 2500",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "division_3_digit_by_1_digit",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Find the value of 424 ÷ 8.",
+      "options": [
+        "53",
+        "54",
+        "65",
+        "68"
+      ],
+      "answer": "53",
+      "worked_solution": "424 ÷ 8 = 53",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "quotient_and_remainder",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "What is the remainder when 508 is divided by 6?",
+      "options": null,
+      "answer": "4",
+      "worked_solution": "508 ÷ 6 = 84 R 4\nThe remainder is 4.",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "two_step_multiplication_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Darryl bought 321 chocolates. Ryan bought 2 times as many chocolates as Darryl. How many chocolates did both of them buy altogether?",
+      "options": null,
+      "answer": "963",
+      "worked_solution": "321 × 2 = 642\n642 + 321 = 963",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "division_with_remainder_word_problem",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mrs Tan has 509 sweets. She gives 7 sweets to each student. How many students can she give the sweets to?",
+      "options": null,
+      "answer": "72",
+      "worked_solution": "509 ÷ 7 = 72 R 5\nShe can give the sweets to 72 students.",
+      "verified": true
+    }
+  ]
+}

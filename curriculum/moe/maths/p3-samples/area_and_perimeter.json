@@ -1,0 +1,31 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "perimeter_of_composite_figures",
+      "difficulty": "Hard",
+      "question_type": "MCQ",
+      "question_text": "[Diagram: A large rectangle made of 3 vertical rectangles on top of 1 horizontal rectangle of length 15 cm] The figure below is made up of 4 identical rectangles. What is the perimeter of the figure?",
+      "options": [
+        "60 cm",
+        "70 cm",
+        "75 cm",
+        "90 cm"
+      ],
+      "answer": "70 cm",
+      "worked_solution": "Length of 1 rectangle = 15 cm\nBreadth of 1 rectangle = 15 ÷ 3 = 5 cm\nHeight of figure = 15 + 5 = 20 cm\nPerimeter = 20 + 15 + 20 + 15 = 70 cm",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "area_of_squares",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: A square with side length 9 cm] Find the area of the square below.",
+      "options": null,
+      "answer": "81 cm²",
+      "worked_solution": "9 × 9 = 81 cm²",
+      "verified": true
+    }
+  ]
+}

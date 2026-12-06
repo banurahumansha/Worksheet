@@ -1,0 +1,37 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "reading_and_interpreting_bar_graphs",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Bar graph showing Slices of Cakes Sold on Saturday and Sunday - Strawberry: Sat 17, Sun 22; Mango: Sat 30, Sun 28; Chocolate: Sat 18, Sun 35] a) Which cake was the most popular over the two days? b) How many slices of the most popular cake was sold?",
+      "options": null,
+      "answer": "a) Mango\nb) 58",
+      "worked_solution": "a) Mango\nb) 30 + 28 = 58 slices",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "solving_problems_using_bar_graphs",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Bar graph showing Slices of Cakes Sold on Saturday and Sunday - Strawberry: 35 total, Mango: 58 total, Chocolate: 53 total] Each slice of cake costs $6. How much money did the owner collect from the sale of the cakes over the weekend?",
+      "options": null,
+      "answer": "$876",
+      "worked_solution": "35 + 58 + 53 = 146 slices\n146 × 6 = $876",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "reading_and_interpreting_bar_graphs",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Bar Graph: Children who went to an Indoor Playground — Monday: 350, Tuesday: 600, Wednesday: 450, Thursday: 500, Friday: 700] The bar graph below shows the number of children who went to an indoor playground from Monday to Friday.\n(a) On which day had the least number of children going to the indoor playground?\n(b) On which day was there 150 fewer children than on Tuesday?\n(c) On which day was there twice the number of children as on Monday?\n(d) Each child ticket cost $8. How much money did the indoor playground collect on Thursday?",
+      "options": null,
+      "answer": "(a) Monday\n(b) Wednesday\n(c) Friday\n(d) $4000",
+      "worked_solution": "(a) Monday had the shortest bar (350 children).\n(b) Tuesday = 600; 600 - 150 = 450, which corresponds to Wednesday.\n(c) Monday = 350; 350 × 2 = 700, which corresponds to Friday.\n(d) Thursday = 500 children; 500 × $8 = $4000",
+      "verified": true
+    }
+  ]
+}

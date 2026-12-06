@@ -1,0 +1,31 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "identifying_perpendicular_and_parallel_lines",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "[Diagram: Square grid with points A, B, C, D, E, F, G and line segments AB, AC, BC, DE, FG] Which one of the following statements is true?",
+      "options": [
+        "DE ⊥ FG",
+        "AC // FG",
+        "BC ⊥ DE",
+        "AB // DE"
+      ],
+      "answer": "AC // FG",
+      "worked_solution": "Line AC and line FG both move 1 unit right and 1 unit down diagonally, so AC // FG.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "drawing_parallel_lines",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Square grid showing line segment AB and point C] Draw a line parallel to the line AB passing through point C.",
+      "options": null,
+      "answer": "Line drawn through C parallel to AB",
+      "worked_solution": "Line AB goes 4 units down and 2 units right (slope of 2 down, 1 right). Draw a straight line passing through C following 2 units down and 1 unit right.",
+      "verified": true
+    }
+  ]
+}

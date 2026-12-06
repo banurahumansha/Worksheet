@@ -1,0 +1,80 @@
+{
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "reading_scales_and_volume_difference",
+      "difficulty": "Medium",
+      "question_type": "MCQ",
+      "question_text": "[Diagram: Container A shows water at 2 l (2000 ml); Container B shows water at 600 ml] What is the difference in the volume of water between Container A and Container B?",
+      "options": [
+        "480 ml",
+        "1400 ml",
+        "1500 ml",
+        "2900 ml"
+      ],
+      "answer": "1400 ml",
+      "worked_solution": "Container A = 2 l = 2000 ml\nContainer B = 600 ml\n2000 ml - 600 ml = 1400 ml",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "conversion_of_mass_units",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Write 2 kilograms 25 grams in grams.",
+      "options": null,
+      "answer": "2025 g",
+      "worked_solution": "2 kg = 2000 g\n2000 g + 25 g = 2025 g",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "length_word_problems_and_unit_conversion",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Map showing two routes from Siti's house to Market: via Library (780 m + 910 m) and via School (840 m + 820 m)] Study the map and answer the question. Siti walked from her house to the market using the shorter route. What was the shorter distance that she walked? Give your answer in kilometres and metres.",
+      "options": null,
+      "answer": "1 km 660 m",
+      "worked_solution": "Route via Library: 780 + 910 = 1690 m\nRoute via School: 840 + 820 = 1660 m\nShorter distance = 1660 m = 1 km 660 m",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "mass_comparison_model_word_problems",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "Ali, Charles and Sam weigh a total of 140 kg. Ali weighs 3 times as heavy as Charles. Sam is 15 kg lighter than Charles. How much does Charles weigh?",
+      "options": null,
+      "answer": "31 kg",
+      "worked_solution": "140 + 15 = 155\n155 ÷ 5 = 31\nCharles is 31 kg",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "conversion_of_length_units",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "What is 8 m 7 cm in centimetres?",
+      "options": [
+        "87 cm",
+        "807 cm",
+        "870 cm",
+        "8007 cm"
+      ],
+      "answer": "807 cm",
+      "worked_solution": "8 m = 800 cm\n800 cm + 7 cm = 807 cm",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "addition_and_conversion_of_length",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "800 m + 1300 m = ______ km ______ m",
+      "options": null,
+      "answer": "2 km 100 m",
+      "worked_solution": "800 m + 1300 m = 2100 m = 2 km 100 m",
+      "verified": true
+    }
+  ]
+}

@@ -1330,3 +1330,27 @@ color: var(--mb-purple);
       font-size: 25px;
 
 }
+
+/* =========================================
+   SVG diagrams inside worksheet questions
+   ========================================= */
+
+.question-block svg,
+.question-card svg,
+.question-item svg {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 180px;
+    height: auto;
+    margin: 12px auto;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .question-block svg,
+    .question-card svg,
+    .question-item svg {
+        max-height: 140px;
+    }
+}

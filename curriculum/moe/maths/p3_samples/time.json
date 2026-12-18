@@ -26,6 +26,52 @@
       "answer": "1 h 45 min",
       "worked_solution": "14 35 to 15 35 = 1 h\n15 35 to 16 00 = 25 min\n16 00 to 16 20 = 20 min\nTotal = 1 h 45 min",
       "verified": true
+    },
+
+    {
+      "id": "Q001",
+      "subtopic_id": "finding_start_time",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Gwen takes half an hour to travel to school every morning. What time does she leave home if she reaches school at 7.15 a.m?",
+      "options": null,
+      "answer": "6.45 a.m.",
+      "worked_solution": "Half an hour = 30 minutes\n30 minutes before 7.15 a.m. is 6.45 a.m.",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "converting_minutes_to_hours_and_minutes",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Convert the minutes to hours and minutes. 155 min = ____ h ____ min",
+      "options": null,
+      "answer": "2 h 35 min",
+      "worked_solution": "1 hour = 60 minutes\n2 hours = 120 minutes\n155 min - 120 min = 35 min\n155 min = 2 h 35 min",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "telling_time_to_the_minute",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Analogue clock showing the hour hand past 8 and the minute hand at 17 minutes past the hour] The clock below shows the time that Sally started her breakfast. Sally had her breakfast at ________.",
+      "options": null,
+      "answer": "8.17 a.m.",
+      "worked_solution": "The hour hand is between 8 and 9, and the minute hand is 2 ticks past 3 (15 + 2 = 17 minutes).\nTime = 8.17 a.m.",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "duration_word_problems",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "James and Tim started working on their project at 7.50 a.m. James stopped working at 9.30 a.m. Tim stopped working half an hour after James. How long did Tim spend working on the project?",
+      "options": null,
+      "answer": "2 hours 10 minutes",
+      "worked_solution": "Tim stopped working at: 9.30 a.m. + 30 min = 10.00 a.m.\nFrom 7.50 a.m. to 8.00 a.m. = 10 min\nFrom 8.00 a.m. to 10.00 a.m. = 2 h\nTotal time = 2 hours 10 minutes",
+      "verified": true
     }
   ]
 }
+

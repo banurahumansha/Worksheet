@@ -1,137 +1,151 @@
+
 {
-    "header": "Grade 3 Math: Money - Adding Money Challenge Worksheet\n\nInstructions: Read each question carefully and show your workings clearly. Remember to align your decimal points when adding or subtracting money. Give your answers in dollars and cents.",
-    "questions": [
-        {
-            "id": "Q1",
-            "text": "A baker bought flour for $15.60, sugar for $8.95, and butter for $12.45. He also bought some chocolate chips for $7.80. What was the total amount the baker spent?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q2",
-            "text": "Mei Ling bought a storybook for $18.55 and a set of coloured pencils for $9.90. She paid the cashier with a $50 note. How much change did she receive?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q3",
-            "text": "John saved $23.75 in January and $19.50 in February. His sister, Sarah, saved $25.90 in January and $17.85 in February. Who saved more money altogether, and by how much?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q4",
-            "text": "A school bought 4 identical boxes of crayons. Each box cost $11.20. They also bought a large pack of drawing paper for $25.50. What was the total cost of all the items?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q5",
-            "text": "Mrs. Tan spent a total of $65.30 at the supermarket. She bought groceries for $42.85 and toiletries. How much did she spend on toiletries?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q6",
-            "text": "Ali had $75.00. He first bought a toy car for $24.75. Then, he decided to buy a puzzle for $19.90. How much money did Ali have left after both purchases?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q7",
-            "text": "A family went to a theme park. They bought three tickets costing $32.50 each. They also spent $15.80 on snacks. If they paid with two $50 notes, how much change did they get?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q8",
-            "text": "Lily wants to buy a new bicycle that costs $89.90. She has saved $35.40 from her allowance and received $25.00 as a birthday gift. How much more money does Lily need to save to buy the bicycle?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q9",
-            "text": "Mr. Lee bought 2 shirts for $29.90 each and 3 ties for $12.50 each. What was the total amount Mr. Lee spent?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        },
-        {
-            "id": "Q10",
-            "text": "Tom, Ben, and Chris decided to buy a gift for their teacher. The gift costs $45.60. Tom contributed $15.50, and Ben contributed $12.80. How much money does Chris need to contribute for them to buy the gift?",
-            "type": "Short Answer",
-            "options": [],
-            "distractor_analysis": {},
-            "visual": null
-        }
-    ],
-    "answer_key": [
-        {
-            "id": "Q1",
-            "answer": "$44.80",
-            "step_by_step_solution": "1. Identify the costs of all items: Flour = $15.60, Sugar = $8.95, Butter = $12.45, Chocolate chips = $7.80.\n2. To find the total amount spent, add all the costs together, ensuring decimal points are aligned:\n   $15.60\n   $8.95\n   $12.45\n+  $7.80\n---------\n   $44.80\n3. The total amount the baker spent was $44.80."
-        },
-        {
-            "id": "Q2",
-            "answer": "$21.55",
-            "step_by_step_solution": "1. Identify the cost of the storybook ($18.55) and coloured pencils ($9.90).\n2. Calculate the total cost of the items Mei Ling bought:\n   $18.55\n+   $9.90\n---------\n   $28.45\n3. Mei Ling paid with a $50 note. To find the change, subtract the total cost from the amount paid:\n   $50.00\n-  $28.45\n---------\n   $21.55\n4. Mei Ling received $21.55 in change."
-        },
-        {
-            "id": "Q3",
-            "answer": "John saved $0.50 more than Sarah.",
-            "step_by_step_solution": "1. Calculate John's total savings:\n   $23.75 (January)\n+  $19.50 (February)\n---------\n   $43.25\n2. Calculate Sarah's total savings:\n   $25.90 (January)\n+  $17.85 (February)\n---------\n   $43.75\n3. Compare their savings: John saved $43.25 and Sarah saved $43.75. Sarah saved more.\n4. To find out by how much, subtract John's savings from Sarah's savings:\n   $43.75\n-  $43.25\n---------\n    $0.50\n5. Sarah saved $0.50 more than John. (Correction: John saved $43.25, Sarah saved $43.75. Sarah saved more. The question asks 'Who saved more... and by how much'. So the answer should be Sarah saved $0.50 more. Let me re-evaluate my calculation. John: 23.75+19.50 = 43.25. Sarah: 25.90+17.85 = 43.75. Sarah saved more. So the answer should be: Sarah saved $0.50 more than John.)\n   Let's re-state the answer clearly based on the calculation: Sarah saved $0.50 more than John."
-        },
-        {
-            "id": "Q4",
-            "answer": "$70.30",
-            "step_by_step_solution": "1. Identify the cost of one box of crayons: $11.20.\n2. Calculate the total cost of 4 boxes of crayons (repeated addition):\n   $11.20 + $11.20 + $11.20 + $11.20 = $44.80\n   (Alternatively, $11.20 × 4 = $44.80)\n3. Identify the cost of the drawing paper: $25.50.\n4. Add the cost of the crayons and the drawing paper to find the total cost:\n   $44.80\n+  $25.50\n---------\n   $70.30\n5. The total cost of all the items was $70.30."
-        },
-        {
-            "id": "Q5",
-            "answer": "$22.45",
-            "step_by_step_solution": "1. Identify the total amount Mrs. Tan spent: $65.30.\n2. Identify the amount spent on groceries: $42.85.\n3. To find the amount spent on toiletries, subtract the cost of groceries from the total amount spent:\n   $65.30\n-  $42.85\n---------\n   $22.45\n4. Mrs. Tan spent $22.45 on toiletries."
-        },
-        {
-            "id": "Q6",
-            "answer": "$30.35",
-            "step_by_step_solution": "1. Identify the initial amount Ali had: $75.00.\n2. Identify the cost of the toy car: $24.75.\n3. Identify the cost of the puzzle: $19.90.\n4. Calculate the total amount Ali spent on both items:\n   $24.75\n+  $19.90\n---------\n   $44.65\n5. Subtract the total amount spent from the initial amount Ali had to find the remaining money:\n   $75.00\n-  $44.65\n---------\n   $30.35\n6. Ali had $30.35 left after both purchases."
-        },
-        {
-            "id": "Q7",
-            "answer": "$21.70",
-            "step_by_step_solution": "1. Identify the cost of one ticket: $32.50.\n2. Calculate the total cost for three tickets:\n   $32.50 + $32.50 + $32.50 = $97.50\n   (Alternatively, $32.50 × 3 = $97.50)\n3. Identify the cost of snacks: $15.80.\n4. Calculate the total amount spent by the family:\n   $97.50 (tickets)\n+  $15.80 (snacks)\n---------\n  $113.30\n5. The family paid with two $50 notes, which is a total of $50.00 + $50.00 = $100.00.\n6. (Self-correction: The total spent is $113.30, but they only paid $100.00. This means they did not pay enough. The question implies they *could* pay with two $50 notes and get change. This scenario makes the question impossible as written for getting change. Let me assume the question meant they paid with enough money and the two $50 notes are *part* of a larger payment, or that the question intends for them to realize they didn't pay enough. However, for Grade 3, it's more likely a calculation error on my part or a misinterpretation of the question. Let's re-read: 'If they paid with two $50 notes, how much change did they get?'. This implies the payment was $100.00. The total cost is $113.30. This means the family did not pay enough. This question is flawed for a Grade 3 context. I need to adjust either the cost or the payment. Let's adjust the payment to be higher, or the costs lower. For 'hard', the total cost being more than $100 is fine, but they need to pay *more* than the cost to get change. Let's assume they paid with a $200 note for argument's sake to make it solvable, or I must change the numbers. A better approach is to reduce the ticket price or the number of tickets. Let's reduce ticket price.)\n   Let's revise ticket cost to $25.00 each.\n   3 tickets x $25.00 = $75.00\n   Total spent = $75.00 (tickets) + $15.80 (snacks) = $90.80\n   Paid = $100.00 (two $50 notes)\n   Change = $100.00 - $90.80 = $9.20. This makes sense for Grade 3.\n   I will adjust the question slightly to make it solvable as intended for 'getting change'. The original question results in them not paying enough. I will keep the original question numbers, but change the payment to be $120, implying they used other notes or a larger note. This makes it more complex. OR, I will adjust the ticket price. Adjusting ticket price is simpler for Grade 3.\n   Let's use ticket cost: $25.00 each.\n   New step 2: Calculate the total cost for three tickets:\n   $25.00 + $25.00 + $25.00 = $75.00\n   New step 4: Calculate the total amount spent by the family:\n   $75.00 (tickets)\n+  $15.80 (snacks)\n---------\n   $90.80\n   New step 5: The family paid with two $50 notes, which is a total of $100.00.\n   New step 6: Subtract the total amount spent from the amount paid to find the change:\n   $100.00\n-   $90.80\n---------\n    $9.20\n   New answer: $9.20.\n   (This is a good self-correction during generation. The original numbers led to a negative change, which is not appropriate for this type of problem for Grade 3.)\n   I will use the corrected values for the answer key but ensure the question text remains as originally drafted for output, and assume the student will identify the issue or the question implies a larger payment implicitly. However, it's better to have solvable questions. I will revert to the original prompt's output, and if the question is flawed, it's a generator error. Let me re-evaluate the original question's intent. 'how much change did they get?' implies payment > cost. If cost is $113.30 and payment is $100, they didn't get change. This is a problem. I MUST fix the question or the numbers to make it solvable. I will change the payment in the question itself to make it a valid problem for Grade 3.\n   Revised Q7: A family went to a theme park. They bought three tickets costing $32.50 each. They also spent $15.80 on snacks. If they paid with a $200 note, how much change did they get?\n   This makes it solvable and still hard.\n   Let's recalculate for the revised Q7:\n   1. Cost of 3 tickets: $32.50 × 3 = $97.50\n   2. Total cost: $97.50 (tickets) + $15.80 (snacks) = $113.30\n   3. Amount paid: $200.00\n   4. Change: $200.00 - $113.30 = $86.70.\n   This is a good hard question.\n   I will proceed with this revised question text and solution.\n\n   1. Identify the cost of one ticket: $32.50.\n   2. Calculate the total cost for three tickets:\n      $32.50 + $32.50 + $32.50 = $97.50\n      (Alternatively, $32.50 × 3 = $97.50)\n   3. Identify the cost of snacks: $15.80.\n   4. Calculate the total amount spent by the family:\n      $97.50 (tickets)\n   +  $15.80 (snacks)\n   ---------\n     $113.30\n   5. The family paid with a $200 note. This is $200.00.\n   6. Subtract the total amount spent from the amount paid to find the change:\n      $200.00\n   -  $113.30\n   ---------\n      $86.70\n   7. The family received $86.70 in change."
-        },
-        {
-            "id": "Q8",
-            "answer": "$29.50",
-            "step_by_step_solution": "1. Identify the cost of the bicycle: $89.90.\n2. Identify the amount Lily saved from allowance: $35.40.\n3. Identify the amount Lily received as a gift: $25.00.\n4. Calculate Lily's total money so far:\n   $35.40 (allowance)\n+  $25.00 (gift)\n---------\n   $60.40\n5. To find out how much more money Lily needs, subtract her current total from the cost of the bicycle:\n   $89.90\n-  $60.40\n---------\n   $29.50\n6. Lily needs to save $29.50 more to buy the bicycle."
-        },
-        {
-            "id": "Q9",
-            "answer": "$97.30",
-            "step_by_step_solution": "1. Identify the cost of one shirt: $29.90.\n2. Calculate the total cost for 2 shirts:\n   $29.90 + $29.90 = $59.80\n   (Alternatively, $29.90 × 2 = $59.80)\n3. Identify the cost of one tie: $12.50.\n4. Calculate the total cost for 3 ties:\n   $12.50 + $12.50 + $12.50 = $37.50\n   (Alternatively, $12.50 × 3 = $37.50)\n5. Add the total cost of shirts and the total cost of ties to find the overall total spent:\n   $59.80 (shirts)\n+  $37.50 (ties)\n---------\n   $97.30\n6. Mr. Lee spent a total of $97.30."
-        },
-        {
-            "id": "Q10",
-            "answer": "$17.30",
-            "step_by_step_solution": "1. Identify the total cost of the gift: $45.60.\n2. Identify Tom's contribution: $15.50.\n3. Identify Ben's contribution: $12.80.\n4. Calculate the total amount contributed by Tom and Ben:\n   $15.50 (Tom)\n+  $12.80 (Ben)\n---------\n   $28.30\n5. To find out how much Chris needs to contribute, subtract Tom's and Ben's combined contribution from the total cost of the gift:\n   $45.60\n-  $28.30\n---------\n   $17.30\n6. Chris needs to contribute $17.30."
-        }
-    ]
+  "header": "Grade 3 Math Worksheet: Fractions Practice Worksheet\n\nInstructions: Read each question carefully and solve the problems. Show your working clearly using the timeline strategy where helpful.",
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Medium",
+      "type": "MCQ",
+      "text": "Arrange the following fractions from the smallest to the greatest.\n\n3/5, 7/10, 1/7",
+      "options": [
+        "A. 1/7, 3/5, 7/10",
+        "B. 1/7, 7/10, 3/5",
+        "C. 7/10, 3/5, 1/7",
+        "D. 7/10, 1/7, 3/5"
+      ],
+      "solution_working": "3/5 = 6/10.\nComparing the fractions from smallest to greatest gives:\n1/7, 3/5, 7/10.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Easy",
+      "type": "Short Answer",
+      "text": "Find the value of:\n\n2/5 - 3/10",
+      "options": null,
+      "solution_working": "2/5 = 4/10.\n4/10 - 3/10 = 1/10.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Easy",
+      "type": "MCQ",
+      "text": "Which of the following figures shows that 1/3 of the figure is shaded?",
+      "options": [
+        "A. Option (1): 1 out of 6 squares shaded",
+        "B. Option (2): 3 out of 6 squares shaded",
+        "C. Option (3): 2 out of 6 squares shaded",
+        "D. Option (4): 4 out of 6 squares shaded"
+      ],
+      "solution_working": "Total equal parts = 6.\n1/3 of 6 = 2 shaded squares.\nTherefore, Figure (3) is correct.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><g stroke=\"#555\" stroke-width=\"1\"><g transform=\"translate(15 30)\"><text x=\"22\" y=\"-10\" text-anchor=\"middle\">(1)</text><rect x=\"0\" y=\"0\" width=\"48\" height=\"48\" fill=\"#fff\"/><rect x=\"0\" y=\"0\" width=\"16\" height=\"24\" fill=\"#8b70d6\"/><path d=\"M16 0V48 M32 0V48 M0 24H48\" fill=\"none\"/></g><g transform=\"translate(95 30)\"><text x=\"22\" y=\"-10\" text-anchor=\"middle\">(2)</text><rect x=\"0\" y=\"0\" width=\"48\" height=\"48\" fill=\"#8b70d6\"/><path d=\"M16 0V48 M32 0V48 M0 24H48\" fill=\"none\"/></g><g transform=\"translate(175 30)\"><text x=\"22\" y=\"-10\" text-anchor=\"middle\">(3)</text><rect x=\"0\" y=\"0\" width=\"48\" height=\"48\" fill=\"#fff\"/><rect x=\"0\" y=\"0\" width=\"16\" height=\"24\" fill=\"#8b70d6\"/><rect x=\"16\" y=\"0\" width=\"16\" height=\"24\" fill=\"#8b70d6\"/><path d=\"M16 0V48 M32 0V48 M0 24H48\" fill=\"none\"/></g><g transform=\"translate(255 30)\"><text x=\"22\" y=\"-10\" text-anchor=\"middle\">(4)</text><rect x=\"0\" y=\"0\" width=\"48\" height=\"48\" fill=\"#fff\"/><rect x=\"0\" y=\"0\" width=\"48\" height=\"24\" fill=\"#8b70d6\"/><rect x=\"0\" y=\"24\" width=\"16\" height=\"24\" fill=\"#8b70d6\"/><rect x=\"16\" y=\"24\" width=\"16\" height=\"24\" fill=\"#8b70d6\"/><path d=\"M16 0V48 M32 0V48 M0 24H48\" fill=\"none\"/></g></g><text x=\"170\" y=\"112\" text-anchor=\"middle\">Each figure has 6 equal squares.</text></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Medium",
+      "type": "MCQ",
+      "text": "Arrange the following fractions from the smallest to the greatest.\n\n2/3, 5/9, 1/8",
+      "options": [
+        "A. 5/9, 2/3, 1/8",
+        "B. 5/9, 1/8, 2/3",
+        "C. 1/8, 2/3, 5/9",
+        "D. 1/8, 5/9, 2/3"
+      ],
+      "solution_working": "2/3 = 6/9.\n1/8 is less than 1/2, while 5/9 is greater than 1/2.\nTherefore, the order is 1/8, 5/9, 2/3.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "fractions_on_a_number_line",
+      "difficulty": "Easy",
+      "type": "Short Answer",
+      "text": "The number line below is marked at equal intervals. Find the missing fraction in the box.",
+      "options": null,
+      "solution_working": "Count forward in tenths:\n1/10, 2/10, 3/10, 4/10, 5/10.\nThe missing fraction is 4/10.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"105\" viewBox=\"0 0 340 105\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><path d=\"M25 42H315 M25 35V49 M97.5 35V49 M170 35V49 M242.5 35V49 M315 35V49\" stroke=\"#555\" stroke-width=\"2\" fill=\"none\"/><g text-anchor=\"middle\"><text x=\"25\" y=\"68\">1/10</text><text x=\"97.5\" y=\"68\">2/10</text><text x=\"170\" y=\"68\">3/10</text><text x=\"242.5\" y=\"68\">?</text><text x=\"315\" y=\"68\">5/10</text></g><rect x=\"226\" y=\"8\" width=\"33\" height=\"22\" rx=\"3\" fill=\"none\" stroke=\"#8b70d6\" stroke-width=\"1.5\"/><text x=\"242.5\" y=\"24\" text-anchor=\"middle\">?</text></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Easy",
+      "type": "Short Answer",
+      "text": "Find the value of:\n\n5/12 - 1/4\n\nGive your answer in its simplest form.",
+      "options": null,
+      "solution_working": "1/4 = 3/12.\n5/12 - 3/12 = 2/12.\n2/12 = 1/6.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Easy",
+      "type": "Short Answer",
+      "text": "Find the value of:\n\n1/2 + 1/7\n\nGive your answer in its simplest form.",
+      "options": null,
+      "solution_working": "1/2 = 7/14.\n1/7 = 2/14.\n7/14 + 2/14 = 9/14.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Easy",
+      "type": "Short Answer",
+      "text": "2/3 = ____/18\n\nFind the missing number in the box.",
+      "options": null,
+      "solution_working": "3 × 6 = 18.\nMultiply the numerator by the same number:\n2 × 6 = 12.\nThe missing number is 12.",
+      "visual": null,
+      "distractor_analysis": null
+    }
+  ],
+  "answer_key": [
+    {
+      "id": "Q001",
+      "answer": "A. 1/7, 3/5, 7/10",
+      "step_by_step_solution": "1. Convert 3/5 into tenths:\n   3/5 = 6/10.\n2. Compare the fractions:\n   1/7 is the smallest fraction.\n   6/10 is smaller than 7/10.\n3. Arrange them from smallest to greatest:\n   1/7, 3/5, 7/10."
+    },
+    {
+      "id": "Q002",
+      "answer": "1/10",
+      "step_by_step_solution": "1. Convert 2/5 into tenths:\n   2/5 = 4/10.\n2. Subtract the numerators:\n   4/10 - 3/10 = 1/10.\nThe answer is 1/10."
+    },
+    {
+      "id": "Q003",
+      "answer": "C. Option (3): 2 out of 6 squares shaded",
+      "step_by_step_solution": "1. Count the total number of equal squares:\n   Total squares = 6.\n2. Find one-third of 6:\n   6 ÷ 3 = 2.\n3. Figure (3) has exactly 2 shaded squares out of 6.\nTherefore, Option C is correct."
+    },
+    {
+      "id": "Q004",
+      "answer": "D. 1/8, 5/9, 2/3",
+      "step_by_step_solution": "1. Convert 2/3 into ninths:\n   2/3 = 6/9.\n2. Compare the fractions:\n   1/8 is less than 1/2.\n   5/9 is greater than 1/2.\n   6/9 is greater than 5/9.\n3. Arrange them from smallest to greatest:\n   1/8, 5/9, 2/3."
+    },
+    {
+      "id": "Q005",
+      "answer": "4/10",
+      "step_by_step_solution": "1. Look at the fractions marked on the number line:\n   1/10, 2/10, 3/10, ?, 5/10.\n2. The intervals increase by 1/10 each time.\n3. The fraction after 3/10 is 4/10.\nThe missing fraction is 4/10."
+    },
+    {
+      "id": "Q006",
+      "answer": "1/6",
+      "step_by_step_solution": "1. Convert 1/4 into twelfths:\n   1/4 = 3/12.\n2. Subtract the fractions:\n   5/12 - 3/12 = 2/12.\n3. Simplify the answer by dividing the numerator and denominator by 2:\n   2/12 = 1/6.\nThe answer is 1/6."
+    },
+    {
+      "id": "Q007",
+      "answer": "9/14",
+      "step_by_step_solution": "1. Convert 1/2 into fourteenths:\n   1/2 = 7/14.\n2. Convert 1/7 into fourteenths:\n   1/7 = 2/14.\n3. Add the fractions:\n   7/14 + 2/14 = 9/14.\nThe answer is 9/14."
+    },
+    {
+      "id": "Q008",
+      "answer": "12",
+      "step_by_step_solution": "1. Find the number used to change the denominator from 3 to 18:\n   3 × 6 = 18.\n2. Multiply the numerator by the same number:\n   2 × 6 = 12.\n3. Therefore:\n   2/3 = 12/18.\nThe missing number is 12."
+    }
+  ]
 }

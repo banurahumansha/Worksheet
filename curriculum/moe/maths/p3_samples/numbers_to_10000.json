@@ -192,8 +192,81 @@
       "answer": "4-point Star",
       "worked_solution": "The pattern repeats in groups of 4 stickers.\n36 ÷ 4 = 9 (exact multiple of 4).\nThe 36th sticker is the 4th shape in the group, which is the 4-point Star.",
       "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "writing_numbers_in_words",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Write the number 6843 in words.",
+      "options": null,
+      "answer": "Six thousand, eight hundred and forty-three",
+      "worked_solution": "6000 = Six thousand\n800 = eight hundred\n43 = forty-three\nCombined: Six thousand, eight hundred and forty-three",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "comparing_and_ordering_numbers",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Arrange the numbers from the greatest to the smallest: 8080, 8008, 888, 8800",
+      "options": null,
+      "answer": "8800, 8080, 8008, 888",
+      "worked_solution": "Compare place values starting from thousands:\n8800 > 8080 > 8008 > 888",
+      "verified": true
+    },
+
+    {
+      "id": "Q003",
+      "subtopic_id": "place_values_within_10000",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "In 4856, the digit 8 stands for [ ? ]. What is the missing number in the box above?",
+      "options": [
+        "8",
+        "80",
+        "800",
+        "8000"
+      ],
+      "answer": "800",
+      "worked_solution": "In 4856:\n4 is in the thousands place (4000)\n8 is in the hundreds place (800)\n5 is in the tens place (50)\n6 is in the ones place (6)",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "more_than_and_less_than",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "189 is 100 less than [ ? ]. What is the missing number in the box above?",
+      "options": null,
+      "answer": "289",
+      "worked_solution": "189 + 100 = 289",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "comparing_and_ordering_numbers",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Arrange the numbers 4280, 4240 and 4270 in increasing order.",
+      "options": null,
+      "answer": "4240, 4270, 4280",
+      "worked_solution": "Compare the tens place since thousands and hundreds are the same:\n40 < 70 < 80\nIncreasing order (smallest to greatest): 4240, 4270, 4280",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "number_patterns_within_10000",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Study the number pattern below. What is the missing number in the box below?\n8823, 8723, 8713, [ ? ], 8603, 8503, 8493, 8393",
+      "options": null,
+      "answer": "8613",
+      "worked_solution": "The pattern alternates between subtracting 100 and subtracting 10:\n8823 - 100 = 8723\n8723 - 10 = 8713\n8713 - 100 = 8613\n8613 - 10 = 8603",
+      "verified": true
     }
   ]
 }
+
 
 

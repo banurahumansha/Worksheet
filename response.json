@@ -1,139 +1,367 @@
 {
-    "header": "Grade 3 Math Worksheet: Solving Word Problems on Elapsed Time\n\nInstructions: Read each question carefully and solve the problems. Show your working clearly using the timeline strategy where helpful.",
-    "questions": [
-        {
-            "id": "Q1",
-            "text": "A school assembly started at 8:20 AM and lasted for 45 minutes. What time did the assembly end?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q2",
-            "text": "A train arrived at its destination at 4:10 PM. The journey took 1 hour 30 minutes. What time did the train depart?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q3",
-            "text": "Peter started painting his picture at 10:05 AM and finished at 11:35 AM. How long did Peter spend painting?",
-            "type": "MCQ",
-            "options": [
-                "A) 1 hour 20 minutes",
-                "B) 1 hour 30 minutes",
-                "C) 1 hour 35 minutes",
-                "D) 1 hour 40 minutes"
-            ],
-            "distractor_analysis": {
-                "A) 1 hour 20 minutes": "Possible error in calculating the minutes (e.g., 35 - 5 = 30, but then miscalculating the hour portion or making a subtraction error).",
-                "B) 1 hour 30 minutes": "Correct answer.",
-                "C) 1 hour 35 minutes": "Miscalculation of minutes (e.g., thinking 10:05 to 11:00 is 55 minutes, then 35 minutes, adding incorrectly).",
-                "D) 1 hour 40 minutes": "Error in adding or subtracting minutes, possibly counting 11:35 as 40 minutes past the hour from 11:00."
-            }
-        },
-        {
-            "id": "Q4",
-            "text": "Mdm Lim began baking a cake at 9:50 AM. The cake needed to bake for 1 hour 25 minutes. What time should Mdm Lim take the cake out of the oven?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q5",
-            "text": "A football match ended at 6:05 PM. The match had lasted for 1 hour 40 minutes. What time did the football match start?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q6",
-            "text": "A library reading session started at 3:15 PM and finished at 4:50 PM. What was the duration of the reading session?",
-            "type": "MCQ",
-            "options": [
-                "A) 1 hour 25 minutes",
-                "B) 1 hour 30 minutes",
-                "C) 1 hour 35 minutes",
-                "D) 1 hour 45 minutes"
-            ],
-            "distractor_analysis": {
-                "A) 1 hour 25 minutes": "Error in calculating minutes (e.g., 50 - 15 = 35, but might subtract 15 from 50 incorrectly to get 25).",
-                "B) 1 hour 30 minutes": "Common rounding error or miscalculation of minutes.",
-                "C) 1 hour 35 minutes": "Correct answer.",
-                "D) 1 hour 45 minutes": "Error in calculation, perhaps thinking 15 minutes to the hour, then 50 minutes past the hour (45 minutes total)."
-            }
-        },
-        {
-            "id": "Q7",
-            "text": "Jason started his piano practice at 2:40 PM. He practiced for 55 minutes. What time did he finish his piano practice?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q8",
-            "text": "A school concert ended at 9:10 PM. The concert had a duration of 2 hours 20 minutes. What time did the concert begin?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q9",
-            "text": "Mei Ling took 1 hour 10 minutes to complete her mathematics homework. She took 25 minutes less to complete her science homework. How long did Mei Ling take to complete her science homework?",
-            "type": "Short Answer",
-            "options": []
-        },
-        {
-            "id": "Q10",
-            "text": "Mr. Tan started driving from his home at 7:30 AM. He drove for 1 hour 45 minutes to reach a town, then stopped for a 30-minute break. After the break, he drove for another 50 minutes to reach his final destination. What time did Mr. Tan arrive at his final destination?",
-            "type": "Short Answer",
-            "options": []
-        }
-    ],
-    "answer_key": [
-        {
-            "id": "Q1",
-            "answer": "9:05 AM",
-            "step_by_step_solution": "1. Start time: 8:20 AM\n2. Duration: 45 minutes\n3. Use a timeline: \n   8:20 AM -- (+40 minutes) --> 9:00 AM\n   9:00 AM -- (+5 minutes) --> 9:05 AM\n4. The assembly ended at 9:05 AM."
-        },
-        {
-            "id": "Q2",
-            "answer": "2:40 PM",
-            "step_by_step_solution": "1. End time: 4:10 PM\n2. Duration: 1 hour 30 minutes\n3. Use a timeline (counting backward):\n   4:10 PM -- (-1 hour) --> 3:10 PM\n   3:10 PM -- (-10 minutes) --> 3:00 PM\n   3:00 PM -- (-20 minutes) --> 2:40 PM\n4. The train departed at 2:40 PM."
-        },
-        {
-            "id": "Q3",
-            "answer": "B) 1 hour 30 minutes",
-            "step_by_step_solution": "1. Start time: 10:05 AM\n2. End time: 11:35 AM\n3. Use a timeline to find the duration:\n   10:05 AM -- (+1 hour) --> 11:05 AM\n   11:05 AM -- (+30 minutes) --> 11:35 AM\n4. Total duration = 1 hour + 30 minutes = 1 hour 30 minutes."
-        },
-        {
-            "id": "Q4",
-            "answer": "11:15 AM",
-            "step_by_step_solution": "1. Start time: 9:50 AM\n2. Duration: 1 hour 25 minutes\n3. Use a timeline:\n   9:50 AM -- (+1 hour) --> 10:50 AM\n   10:50 AM -- (+10 minutes) --> 11:00 AM\n   11:00 AM -- (+15 minutes) --> 11:15 AM\n4. Mdm Lim should take the cake out at 11:15 AM."
-        },
-        {
-            "id": "Q5",
-            "answer": "4:25 PM",
-            "step_by_step_solution": "1. End time: 6:05 PM\n2. Duration: 1 hour 40 minutes\n3. Use a timeline (counting backward):\n   6:05 PM -- (-1 hour) --> 5:05 PM\n   5:05 PM -- (-5 minutes) --> 5:00 PM\n   5:00 PM -- (-35 minutes) --> 4:25 PM\n4. The football match started at 4:25 PM."
-        },
-        {
-            "id": "Q6",
-            "answer": "C) 1 hour 35 minutes",
-            "step_by_step_solution": "1. Start time: 3:15 PM\n2. End time: 4:50 PM\n3. Use a timeline to find the duration:\n   3:15 PM -- (+1 hour) --> 4:15 PM\n   4:15 PM -- (+35 minutes) --> 4:50 PM\n4. Total duration = 1 hour + 35 minutes = 1 hour 35 minutes."
-        },
-        {
-            "id": "Q7",
-            "answer": "3:35 PM",
-            "step_by_step_solution": "1. Start time: 2:40 PM\n2. Duration: 55 minutes\n3. Use a timeline:\n   2:40 PM -- (+20 minutes) --> 3:00 PM\n   3:00 PM -- (+35 minutes) --> 3:35 PM\n4. Jason finished his piano practice at 3:35 PM."
-        },
-        {
-            "id": "Q8",
-            "answer": "6:50 PM",
-            "step_by_step_solution": "1. End time: 9:10 PM\n2. Duration: 2 hours 20 minutes\n3. Use a timeline (counting backward):\n   9:10 PM -- (-2 hours) --> 7:10 PM\n   7:10 PM -- (-10 minutes) --> 7:00 PM\n   7:00 PM -- (-10 minutes) --> 6:50 PM\n4. The concert began at 6:50 PM."
-        },
-        {
-            "id": "Q9",
-            "answer": "45 minutes",
-            "step_by_step_solution": "1. Time for Math homework: 1 hour 10 minutes.\n2. Convert 1 hour 10 minutes to minutes: 1 hour = 60 minutes. So, 60 + 10 = 70 minutes.\n3. Time for Science homework: 25 minutes less than Math homework.\n4. Calculation: 70 minutes - 25 minutes = 45 minutes.\n5. Mei Ling took 45 minutes to complete her science homework."
-        },
-        {
-            "id": "Q10",
-            "answer": "10:35 AM",
-            "step_by_step_solution": "1. Start driving: 7:30 AM\n2. First drive duration: 1 hour 45 minutes\n   7:30 AM -- (+1 hour) --> 8:30 AM\n   8:30 AM -- (+30 minutes) --> 9:00 AM\n   9:00 AM -- (+15 minutes) --> 9:15 AM (Arrived at town)\n3. Break duration: 30 minutes\n   9:15 AM -- (+30 minutes) --> 9:45 AM (Finished break)\n4. Second drive duration: 50 minutes\n   9:45 AM -- (+15 minutes) --> 10:00 AM\n   10:00 AM -- (+35 minutes) --> 10:35 AM (Arrived at final destination)\n5. Mr. Tan arrived at his final destination at 10:35 AM."
-        }
-    ]
+  "header": "Grade 3 Math Worksheet: Fractions – Hard Level\n\nInstructions: Read each question carefully. Show your working clearly. Pay attention to the information given and use equivalent fractions, comparison strategies and number lines where helpful.",
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Arrange the following fractions from the greatest to the smallest.\n\n5/8, 7/12, 3/4, 2/3",
+      "options": [
+        "A. 3/4, 2/3, 5/8, 7/12",
+        "B. 2/3, 3/4, 7/12, 5/8",
+        "C. 3/4, 5/8, 2/3, 7/12",
+        "D. 7/12, 5/8, 2/3, 3/4"
+      ],
+      "solution_working": "Convert the fractions into twenty-fourths:\n5/8 = 15/24\n7/12 = 14/24\n3/4 = 18/24\n2/3 = 16/24\nArrange from greatest to smallest:\n3/4, 2/3, 5/8, 7/12.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Which fraction is closer to 1: 7/8 or 8/9? Show your working.",
+      "options": null,
+      "solution_working": "Distance of 7/8 from 1 = 1/8.\nDistance of 8/9 from 1 = 1/9.\nSince 1/9 is smaller than 1/8, 8/9 is closer to 1.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Arrange the following fractions from the smallest to the greatest.\n\n3/8, 5/12, 2/3, 3/4",
+      "options": [
+        "A. 3/8, 5/12, 2/3, 3/4",
+        "B. 5/12, 3/8, 3/4, 2/3",
+        "C. 3/8, 2/3, 5/12, 3/4",
+        "D. 3/4, 2/3, 5/12, 3/8"
+      ],
+      "solution_working": "Find a common denominator of 24.\n3/8 = 9/24\n5/12 = 10/24\n2/3 = 16/24\n3/4 = 18/24\nArrange the fractions from smallest to greatest:\n3/8, 5/12, 2/3, 3/4.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A bottle was 7/8 full of water. After some water was used, only 1/3 of the bottle remained full. What fraction of the bottle was used?",
+      "options": null,
+      "solution_working": "Water used = 7/8 - 1/3.\n7/8 = 21/24.\n1/3 = 8/24.\n21/24 - 8/24 = 13/24.\nThe fraction used is 13/24.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A ribbon was 5/6 m long. Sarah cut off 3/8 m. How much ribbon was left?",
+      "options": [
+        "A. 7/24 m",
+        "B. 11/24 m",
+        "C. 13/24 m",
+        "D. 1/2 m"
+      ],
+      "solution_working": "Find a common denominator of 24.\n5/6 = 20/24.\n3/8 = 9/24.\n20/24 - 9/24 = 11/24.\nThe ribbon left is 11/24 m.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A student read 2/5 of a book on Monday and 3/8 of the same book on Tuesday. What fraction of the book did the student read altogether? Give your answer in its simplest form.",
+      "options": null,
+      "solution_working": "Find a common denominator of 40.\n2/5 = 16/40.\n3/8 = 15/40.\n16/40 + 15/40 = 31/40.\nThe student read 31/40 of the book.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A water tank was filled in three stages. In the first stage, 1/4 of the tank was filled. In the second stage, 2/5 was filled. In the third stage, 1/10 was filled. What fraction of the tank was filled altogether?",
+      "options": [
+        "A. 3/4",
+        "B. 7/10",
+        "C. 4/5",
+        "D. 9/10"
+      ],
+      "solution_working": "Find a common denominator of 20.\n1/4 = 5/20.\n2/5 = 8/20.\n1/10 = 2/20.\n5/20 + 8/20 + 2/20 = 15/20.\n15/20 = 3/4.\nThe tank was 3/4 full.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A box contains 36 coloured pencils. One-third of them are red, one-fourth are blue and the rest are green. How many pencils are green?",
+      "options": null,
+      "solution_working": "Red pencils = 1/3 × 36 = 12.\nBlue pencils = 1/4 × 36 = 9.\nTotal red and blue pencils = 12 + 9 = 21.\nGreen pencils = 36 - 21 = 15.\nThere are 15 green pencils.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q009",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A class has 40 pupils. Three-fifths of the pupils are girls. One-fourth of the girls wear glasses. How many girls wear glasses?",
+      "options": [
+        "A. 6",
+        "B. 8",
+        "C. 12",
+        "D. 15"
+      ],
+      "solution_working": "Number of girls = 3/5 × 40 = 24.\nNumber of girls wearing glasses = 1/4 × 24 = 6.\nTherefore, 6 girls wear glasses.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q010",
+      "subtopic_id": "fractions_on_a_number_line",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "The number line from 0 to 1 is divided into 12 equal intervals. Point A is at the ninth interval from 0. Write the fraction represented by Point A in its simplest form.",
+      "options": null,
+      "solution_working": "There are 12 equal intervals between 0 and 1.\nPoint A is at the ninth interval.\nThe fraction is 9/12.\nDivide the numerator and denominator by 3:\n9/12 = 3/4.\nThe fraction is 3/4.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"115\" viewBox=\"0 0 360 115\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><path d=\"M25 48 H325\" stroke=\"#555\" stroke-width=\"2\"/><path d=\"M25 40V56 M50 40V56 M75 40V56 M100 40V56 M125 40V56 M150 40V56 M175 40V56 M200 40V56 M225 40V56 M250 40V56 M275 40V56 M300 40V56 M325 40V56\" stroke=\"#555\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"48\" r=\"5\" fill=\"#8b70d6\"/><g text-anchor=\"middle\"><text x=\"25\" y=\"75\">0</text><text x=\"325\" y=\"75\">1</text><text x=\"250\" y=\"25\" fill=\"#7047eb\">A</text><text x=\"175\" y=\"100\">Each interval represents 1/12.</text></g></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q011",
+      "subtopic_id": "fractions_on_a_number_line",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A number line from 0 to 1 is divided into 8 equal intervals. Point A is at 3/8 and Point B is at 3/4. How many intervals are there between A and B?",
+      "options": [
+        "A. 2",
+        "B. 3",
+        "C. 4",
+        "D. 5"
+      ],
+      "solution_working": "Convert 3/4 into eighths:\n3/4 = 6/8.\nDifference = 6/8 - 3/8 = 3/8.\nEach interval represents 1/8.\nTherefore, there are 3 intervals between A and B.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q012",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Complete the following equivalent fractions:\n\n5/8 = ____/40 = 35/____\n\nFind both missing numbers.",
+      "options": null,
+      "solution_working": "First, change the denominator from 8 to 40:\n8 × 5 = 40.\nMultiply the numerator by 5:\n5 × 5 = 25.\nTherefore, 5/8 = 25/40.\nNext, change the numerator from 5 to 35:\n5 × 7 = 35.\nMultiply the denominator by 7:\n8 × 7 = 56.\nTherefore, 5/8 = 35/56.\nThe missing numbers are 25 and 56.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q013",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Which of the following fractions is NOT equivalent to 3/4?",
+      "options": [
+        "A. 6/8",
+        "B. 9/12",
+        "C. 15/20",
+        "D. 18/20"
+      ],
+      "solution_working": "Check each fraction:\n6/8 = 3/4.\n9/12 = 3/4.\n15/20 = 3/4.\n18/20 = 9/10.\nTherefore, 18/20 is not equivalent to 3/4.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q014",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A cake was cut into equal pieces. Tom ate 1/3 of the cake and his sister ate 1/4 of the cake. What fraction of the cake was left?",
+      "options": null,
+      "solution_working": "Find a common denominator of 12.\n1/3 = 4/12.\n1/4 = 3/12.\nTotal eaten = 4/12 + 3/12 = 7/12.\nWhole cake = 12/12.\nCake left = 12/12 - 7/12 = 5/12.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q015",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A water container was 2/7 full. Another 3/14 of the container was filled with water. What fraction of the container was still empty?",
+      "options": null,
+      "solution_working": "Convert 2/7 into fourteenths:\n2/7 = 4/14.\nTotal filled = 4/14 + 3/14 = 7/14.\n7/14 = 1/2.\nEmpty portion = 1 - 1/2 = 1/2.\nThe container was 1/2 empty.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q016",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Find the greatest fraction with a denominator of 20 that is greater than 1/2 but smaller than 3/4.",
+      "options": null,
+      "solution_working": "Convert both fractions into twentieths:\n1/2 = 10/20.\n3/4 = 15/20.\nThe fractions between them are 11/20, 12/20, 13/20 and 14/20.\nThe greatest fraction is 14/20.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q017",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A farmer had 48 mangoes. He sold 3/8 of them in the morning and 1/4 of the original number in the afternoon. How many mangoes did he have left?",
+      "options": null,
+      "solution_working": "Morning sales = 3/8 × 48 = 18 mangoes.\nAfternoon sales = 1/4 × 48 = 12 mangoes.\nTotal sold = 18 + 12 = 30 mangoes.\nMangoes left = 48 - 30 = 18.\nThe farmer had 18 mangoes left.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q018",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Which pair of fractions has a sum equal to 1?",
+      "options": [
+        "A. 3/8 and 5/12",
+        "B. 2/5 and 3/5",
+        "C. 1/3 and 1/4",
+        "D. 3/7 and 2/7"
+      ],
+      "solution_working": "Check each pair:\nA: 3/8 + 5/12 = 9/24 + 10/24 = 19/24.\nB: 2/5 + 3/5 = 5/5 = 1.\nC: 1/3 + 1/4 = 4/12 + 3/12 = 7/12.\nD: 3/7 + 2/7 = 5/7.\nOnly Option B has a sum equal to 1.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q019",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A fraction is equivalent to 4/7. Its numerator is 28. Find its denominator.",
+      "options": null,
+      "solution_working": "Compare the numerators:\n4 × 7 = 28.\nMultiply the denominator by the same number:\n7 × 7 = 49.\nTherefore, the equivalent fraction is 28/49.\nThe missing denominator is 49.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q020",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A piece of cloth was 3/4 m long. A tailor used 2/5 m for one project and 1/10 m for another project. How much cloth was left?",
+      "options": null,
+      "solution_working": "Find a common denominator of 20.\n3/4 = 15/20.\n2/5 = 8/20.\n1/10 = 2/20.\nTotal cloth used = 8/20 + 2/20 = 10/20.\nCloth left = 15/20 - 10/20 = 5/20.\n5/20 = 1/4.\nThe cloth left is 1/4 m.",
+      "visual": null,
+      "distractor_analysis": null
+    }
+  ],
+  "answer_key": [
+    {
+      "id": "Q001",
+      "answer": "A. 3/4, 2/3, 5/8, 7/12",
+      "step_by_step_solution": "1. We need to arrange the fractions from greatest to smallest.\n2. Find a common denominator of 24.\n   5/8 = 15/24.\n   7/12 = 14/24.\n   3/4 = 18/24.\n   2/3 = 16/24.\n3. Compare the numerators:\n   18 > 16 > 15 > 14.\n4. Write the fractions in descending order:\n   3/4, 2/3, 5/8, 7/12.\nThe correct answer is Option A."
+    },
+    {
+      "id": "Q002",
+      "answer": "8/9",
+      "step_by_step_solution": "1. To find which fraction is closer to 1, calculate how much each fraction is less than 1.\n2. Find the difference for 7/8:\n   1 - 7/8 = 1/8.\n3. Find the difference for 8/9:\n   1 - 8/9 = 1/9.\n4. Compare the differences:\n   1/9 is smaller than 1/8.\n5. The smaller difference means the fraction is closer to 1.\nTherefore, 8/9 is closer to 1."
+    },
+    {
+      "id": "Q003",
+      "answer": "A. 3/8, 5/12, 2/3, 3/4",
+      "step_by_step_solution": "1. We need to arrange the fractions from smallest to greatest.\n2. Find a common denominator of 24.\n   3/8 = 9/24.\n   5/12 = 10/24.\n   2/3 = 16/24.\n   3/4 = 18/24.\n3. Compare the numerators:\n   9 < 10 < 16 < 18.\n4. Arrange the original fractions in the same order:\n   3/8, 5/12, 2/3, 3/4.\nThe correct answer is Option A."
+    },
+    {
+      "id": "Q004",
+      "answer": "13/24",
+      "step_by_step_solution": "1. Identify the information given:\n   Initial amount = 7/8.\n   Remaining amount = 1/3.\n2. To find the amount used, subtract the remaining amount from the initial amount.\n3. Find a common denominator of 24:\n   7/8 = 21/24.\n   1/3 = 8/24.\n4. Subtract the fractions:\n   21/24 - 8/24 = 13/24.\nTherefore, 13/24 of the bottle was used."
+    },
+    {
+      "id": "Q005",
+      "answer": "B. 11/24 m",
+      "step_by_step_solution": "1. Identify the information:\n   Original ribbon = 5/6 m.\n   Ribbon cut off = 3/8 m.\n2. To find the remaining ribbon, subtract the length cut off.\n3. Find a common denominator of 24:\n   5/6 = 20/24.\n   3/8 = 9/24.\n4. Subtract:\n   20/24 - 9/24 = 11/24.\nTherefore, 11/24 m of ribbon was left.\nThe correct answer is Option B."
+    },
+    {
+      "id": "Q006",
+      "answer": "31/40",
+      "step_by_step_solution": "1. Identify the fractions read:\n   Monday = 2/5.\n   Tuesday = 3/8.\n2. Since we need the total amount read, add the fractions.\n3. Find a common denominator of 40:\n   2/5 = 16/40.\n   3/8 = 15/40.\n4. Add the numerators:\n   16/40 + 15/40 = 31/40.\n5. The fraction is already in its simplest form.\nTherefore, the student read 31/40 of the book."
+    },
+    {
+      "id": "Q007",
+      "answer": "A. 3/4",
+      "step_by_step_solution": "1. Identify the three amounts filled:\n   First stage = 1/4.\n   Second stage = 2/5.\n   Third stage = 1/10.\n2. Find a common denominator of 20.\n   1/4 = 5/20.\n   2/5 = 8/20.\n   1/10 = 2/20.\n3. Add all three fractions:\n   5/20 + 8/20 + 2/20 = 15/20.\n4. Simplify the fraction:\n   15/20 = 3/4.\nTherefore, 3/4 of the tank was filled.\nThe correct answer is Option A."
+    },
+    {
+      "id": "Q008",
+      "answer": "15 pencils",
+      "step_by_step_solution": "1. Total number of pencils = 36.\n2. Find the number of red pencils:\n   36 ÷ 3 = 12.\n3. Find the number of blue pencils:\n   36 ÷ 4 = 9.\n4. Find the total number of red and blue pencils:\n   12 + 9 = 21.\n5. Subtract this from the total number of pencils:\n   36 - 21 = 15.\nTherefore, there are 15 green pencils."
+    },
+    {
+      "id": "Q009",
+      "answer": "A. 6",
+      "step_by_step_solution": "1. Total number of pupils = 40.\n2. Find the number of girls:\n   40 ÷ 5 = 8.\n   8 × 3 = 24 girls.\n3. One-fourth of the girls wear glasses.\n   24 ÷ 4 = 6.\nTherefore, 6 girls wear glasses.\nThe correct answer is Option A."
+    },
+    {
+      "id": "Q010",
+      "answer": "3/4",
+      "step_by_step_solution": "1. The number line is divided into 12 equal intervals.\n2. Point A is at the ninth interval from 0.\n3. Therefore, the fraction represented is 9/12.\n4. Simplify the fraction by dividing the numerator and denominator by 3:\n   9 ÷ 3 = 3.\n   12 ÷ 3 = 4.\n   9/12 = 3/4.\nTherefore, Point A represents 3/4."
+    },
+    {
+      "id": "Q011",
+      "answer": "B. 3 intervals",
+      "step_by_step_solution": "1. Point A = 3/8.\n   Point B = 3/4.\n2. Convert 3/4 into eighths:\n   3/4 = 6/8.\n3. Find the distance between the two points:\n   6/8 - 3/8 = 3/8.\n4. Each interval represents 1/8.\n5. Therefore, a distance of 3/8 represents 3 intervals.\nThe correct answer is Option B."
+    },
+    {
+      "id": "Q012",
+      "answer": "25 and 56",
+      "step_by_step_solution": "1. Start with the fraction 5/8.\n2. Find the first missing numerator:\n   8 × 5 = 40.\n   Multiply the numerator by 5 as well:\n   5 × 5 = 25.\n   Therefore, 5/8 = 25/40.\n3. Find the second missing denominator:\n   5 × 7 = 35.\n   Multiply the denominator by 7:\n   8 × 7 = 56.\n   Therefore, 5/8 = 35/56.\nThe missing numbers are 25 and 56."
+    },
+    {
+      "id": "Q013",
+      "answer": "D. 18/20",
+      "step_by_step_solution": "1. The original fraction is 3/4.\n2. Check each option by simplifying it:\n   A. 6/8 = 3/4.\n   B. 9/12 = 3/4.\n   C. 15/20 = 3/4.\n3. Simplify Option D:\n   18/20 = 9/10.\n4. Since 9/10 is not equal to 3/4, it is not an equivalent fraction.\nThe correct answer is Option D."
+    },
+    {
+      "id": "Q014",
+      "answer": "5/12",
+      "step_by_step_solution": "1. Identify the fractions eaten:\n   Tom ate 1/3.\n   His sister ate 1/4.\n2. Find a common denominator of 12:\n   1/3 = 4/12.\n   1/4 = 3/12.\n3. Find the total fraction eaten:\n   4/12 + 3/12 = 7/12.\n4. The whole cake represents 12/12.\n5. Subtract the amount eaten:\n   12/12 - 7/12 = 5/12.\nTherefore, 5/12 of the cake was left."
+    },
+    {
+      "id": "Q015",
+      "answer": "1/2",
+      "step_by_step_solution": "1. Initially, the container was 2/7 full.\n2. Another 3/14 was added.\n3. Convert 2/7 into fourteenths:\n   2/7 = 4/14.\n4. Find the total amount filled:\n   4/14 + 3/14 = 7/14.\n5. Simplify:\n   7/14 = 1/2.\n6. A full container represents 1.\n   Empty portion = 1 - 1/2 = 1/2.\nTherefore, 1/2 of the container was empty."
+    },
+    {
+      "id": "Q016",
+      "answer": "14/20",
+      "step_by_step_solution": "1. We need a fraction with denominator 20 that is greater than 1/2 but smaller than 3/4.\n2. Convert 1/2 into twentieths:\n   1/2 = 10/20.\n3. Convert 3/4 into twentieths:\n   3/4 = 15/20.\n4. The fractions between 10/20 and 15/20 are:\n   11/20, 12/20, 13/20 and 14/20.\n5. The greatest of these fractions is 14/20.\nTherefore, the answer is 14/20."
+    },
+    {
+      "id": "Q017",
+      "answer": "18 mangoes",
+      "step_by_step_solution": "1. Total mangoes = 48.\n2. Find the number sold in the morning:\n   48 ÷ 8 = 6.\n   6 × 3 = 18 mangoes.\n3. Find the number sold in the afternoon:\n   48 ÷ 4 = 12 mangoes.\n4. Find the total number sold:\n   18 + 12 = 30 mangoes.\n5. Find the number remaining:\n   48 - 30 = 18 mangoes.\nTherefore, the farmer had 18 mangoes left."
+    },
+    {
+      "id": "Q018",
+      "answer": "B. 2/5 and 3/5",
+      "step_by_step_solution": "1. We need to find the pair of fractions whose sum is 1.\n2. Check Option A:\n   3/8 = 9/24.\n   5/12 = 10/24.\n   Sum = 19/24.\n3. Check Option B:\n   2/5 + 3/5 = 5/5 = 1.\n4. Check Option C:\n   1/3 + 1/4 = 4/12 + 3/12 = 7/12.\n5. Check Option D:\n   3/7 + 2/7 = 5/7.\nOnly Option B gives a sum of 1.\nThe correct answer is Option B."
+    },
+    {
+      "id": "Q019",
+      "answer": "49",
+      "step_by_step_solution": "1. The original fraction is 4/7.\n2. The numerator changes from 4 to 28.\n3. Find the multiplication factor:\n   28 ÷ 4 = 7.\n4. Multiply the denominator by the same factor:\n   7 × 7 = 49.\n5. The equivalent fraction is 28/49.\nTherefore, the missing denominator is 49."
+    },
+    {
+      "id": "Q020",
+      "answer": "1/4 m",
+      "step_by_step_solution": "1. Identify the information:\n   Original cloth = 3/4 m.\n   First project = 2/5 m.\n   Second project = 1/10 m.\n2. Find a common denominator of 20:\n   3/4 = 15/20.\n   2/5 = 8/20.\n   1/10 = 2/20.\n3. Find the total cloth used:\n   8/20 + 2/20 = 10/20.\n4. Subtract the cloth used from the original length:\n   15/20 - 10/20 = 5/20.\n5. Simplify:\n   5/20 = 1/4.\nTherefore, 1/4 m of cloth was left."
+    }
+  ]
 }

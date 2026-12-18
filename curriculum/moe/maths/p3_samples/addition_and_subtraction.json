@@ -282,21 +282,116 @@
       "verified": true
     },
     {
-      "id": "Q004",
-      "subtopic_id": "missing_digits_in_subtraction",
+      "id": "Q001",
+      "subtopic_id": "subtraction_within_10000",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Find the difference between 3455 and 9050.",
+      "options": null,
+      "answer": "5595",
+      "worked_solution": "9050 - 3455 = 5595",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "sum_and_difference_word_problems",
       "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "The difference between two numbers is 380. The sum of the two numbers is 1280. What is the smaller number?",
+      "options": null,
+      "answer": "450",
+      "worked_solution": "2 units = 1280 - 380 = 900\n1 unit (smaller number) = 900 ÷ 2 = 450",
+      "verified": true
+    },
+
+    {
+      "id": "Q003",
+      "subtopic_id": "subtraction_within_1000",
+      "difficulty": "Easy",
       "question_type": "MCQ",
-      "question_text": "[ A ] 3 8 2 - 2 8 [ B ] 9 = 1 5 4 3\nWhat are the missing digits in the boxes?",
+      "question_text": "832 - 45 = [ ? ]. What is the missing number in the box above?",
       "options": [
-        "3, 3",
-        "3, 4",
-        "4, 3",
-        "4, 4"
+        "382",
+        "422",
+        "787",
+        "813"
       ],
-      "answer": "4, 3",
-      "worked_solution": "Ones: 12 - 9 = 3 (regroup from 8 tens -> 7 tens left).\nTens: 7 - [ B ] = 4 -> [ B ] = 3.\nHundreds: 13 - 8 = 5 (regroup from [ A ] thousands).\nThousands: ([ A ] - 1) - 2 = 1 -> [ A ] = 4.",
+      "answer": "787",
+      "worked_solution": "832 - 45 = 787",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "addition_within_10000",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "What is the sum of 4382 and 300?",
+      "options": [
+        "1382",
+        "4082",
+        "4682",
+        "7382"
+      ],
+      "answer": "4682",
+      "worked_solution": "4382 + 300 = 4682",
+      "verified": true
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "subtraction_within_10000",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Find the difference between 2342 and 785.",
+      "options": null,
+      "answer": "1557",
+      "worked_solution": "2342 - 785 = 1557",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "comparison_word_problems_addition_subtraction",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "There are 1056 boys at a carnival. There are 378 fewer boys than girls. How many girls are there at the carnival?",
+      "options": null,
+      "answer": "1434",
+      "worked_solution": "Girls = 1056 + 378 = 1434",
+      "verified": true
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "sum_and_difference_number_sense",
+      "difficulty": "Hard",
+      "question_type": "Open-Ended",
+      "question_text": "Read the problem. Look at the numbers in the boxes. Put the numbers in the blanks where you think they fit best. Each number can be used only once.\nJames has (a) _____ local and foreign stamps in his stamp collection.\nThe number of local stamps is (b) _____ more than the number of foreign stamps.\nHe has (c) _____ local stamps and (d) _____ foreign stamps.",
+      "options": null,
+      "answer": "(a) 384, (b) 34, (c) 209, (d) 175",
+      "worked_solution": "Total stamps (a) must be the largest number = 384.\nLocal stamps (c) + Foreign stamps (d) = 384 -> 209 + 175 = 384.\nSince local stamps > foreign stamps, local = 209 and foreign = 175.\nDifference (b) = 209 - 175 = 34.",
+      "verified": true
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "subtraction_word_problems",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mrs Ong ordered 2678 tins of pineapple tarts for sale at a carnival. She sold 1380 tins of pineapple tarts on Saturday. (a) How many tins of pineapple tarts did Mrs Ong have left?",
+      "options": null,
+      "answer": "1298",
+      "worked_solution": "2678 - 1380 = 1298 tins",
+      "verified": true
+    },
+    {
+      "id": "Q009",
+      "subtopic_id": "comparison_word_problems_addition_subtraction",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mrs Ong ordered 2678 tins of pineapple tarts for sale at a carnival. She sold 1380 tins of pineapple tarts on Saturday. (b) On Sunday, Mrs Ong sold 120 fewer tins of pineapple tarts than on Saturday. How many tins of pineapple tarts did she sell on Sunday?",
+      "options": null,
+      "answer": "1260",
+      "worked_solution": "1380 - 120 = 1260 tins",
       "verified": true
     }
   ]
 }
+
 

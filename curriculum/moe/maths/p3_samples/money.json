@@ -93,7 +93,173 @@
       "answer": "(a) $2305\n(b) $135",
       "worked_solution": "(a) Cupboard = $3000 - $695 = $2305\n(b) $3000 - $2865 = $135",
       "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "making_100_dollars",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: One $50 note, one $10 note, one $2 note, two $1 coins, one 50¢ coin, one 20¢ coin, and two 10¢ coins + ? = $100] Write the missing amount to make $100.",
+      "options": null,
+      "answer": "$35.10",
+      "worked_solution": "Total shown = $50 + $10 + $2 + $2 + $0.50 + $0.20 + $0.20 = $64.90\nMissing amount = $100.00 - $64.90 = $35.10",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "money_subtraction_change",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Dave gave the cashier a $50 note to pay for a book that cost $34.65. How much change will he get?",
+      "options": null,
+      "answer": "$15.35",
+      "worked_solution": "$50.00 - $34.65 = $15.35",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "money_addition_and_budgeting",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Sports shop items showing Football at $69.99, Table Tennis Set at $12.90, and Baseball Set at $98.50] Jack has $110 to spend. What are the 2 different items he can buy?",
+      "options": null,
+      "answer": "Football and Table Tennis Set",
+      "worked_solution": "Football + Table Tennis Set = $69.99 + $12.90 = $82.89 (within $110)\nFootball + Baseball Set = $69.99 + $98.50 = $168.49 (exceeds $110)\nTable Tennis Set + Baseball Set = $12.90 + $98.50 = $111.40 (exceeds $110)",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "two_step_money_word_problems",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Michael bought a pencil case and a backpack. He paid $10.50 for the pencil case. The backpack cost $28.40 more than the pencil case. How much did he pay altogether?",
+      "options": null,
+      "answer": "$49.40",
+      "worked_solution": "Backpack = $10.50 + $28.40 = $38.90\nAltogether = $38.90 + $10.50 = $49.40",
+      "verified": true
+    },
+    {
+      "id": "Q001",
+      "subtopic_id": "making_100_dollars",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: One $50 note, one $10 note, one $2 note, two $1 coins, one 50¢ coin, one 20¢ coin, and two 10¢ coins + ? = $100] Write the missing amount to make $100.",
+      "options": null,
+      "answer": "$35.10",
+      "worked_solution": "Total shown = $50 + $10 + $2 + $2 + $0.50 + $0.20 + $0.20 = $64.90\nMissing amount = $100.00 - $64.90 = $35.10",
+      "verified": true
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "money_subtraction_change",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Dave gave the cashier a $50 note to pay for a book that cost $34.65. How much change will he get?",
+      "options": null,
+      "answer": "$15.35",
+      "worked_solution": "$50.00 - $34.65 = $15.35",
+      "verified": true
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "money_addition_and_budgeting",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "[Diagram: Sports shop items showing Football at $69.99, Table Tennis Set at $12.90, and Baseball Set at $98.50] Jack has $110 to spend. What are the 2 different items he can buy?",
+      "options": null,
+      "answer": "Football and Table Tennis Set",
+      "worked_solution": "Football + Table Tennis Set = $69.99 + $12.90 = $82.89 (within $110)\nFootball + Baseball Set = $69.99 + $98.50 = $168.49 (exceeds $110)\nTable Tennis Set + Baseball Set = $12.90 + $98.50 = $111.40 (exceeds $110)",
+      "verified": true
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "two_step_money_word_problems",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Michael bought a pencil case and a backpack. He paid $10.50 for the pencil case. The backpack cost $28.40 more than the pencil case. How much did he pay altogether?",
+      "options": null,
+      "answer": "$49.40",
+      "worked_solution": "Backpack = $10.50 + $28.40 = $38.90\nAltogether = $38.90 + $10.50 = $49.40",
+      "verified": true
+    },
+
+    {
+      "id": "Q005",
+      "subtopic_id": "converting_cents_to_dollars",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "Which one of the following is equal to 1075¢?",
+      "options": [
+        "$0.75",
+        "$1.75",
+        "$10.75",
+        "$107.50"
+      ],
+      "answer": "$10.75",
+      "worked_solution": "100¢ = $1\n1075¢ = 1000¢ + 75¢ = $10.75",
+      "verified": true
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "making_1_dollar",
+      "difficulty": "Easy",
+      "question_type": "MCQ",
+      "question_text": "55¢ + [ ? ]¢ = $1. What is the missing number in the box above?",
+      "options": [
+        "45",
+        "54",
+        "56",
+        "155"
+      ],
+      "answer": "45",
+      "worked_solution": "$1 = 100¢\n100¢ - 55¢ = 45¢",
+      "verified": true
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "making_100_dollars",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "[ ? ] and $91.30 add up to $100. What is the missing amount in the box above?",
+      "options": null,
+      "answer": "$8.70",
+      "worked_solution": "$100.00 - $91.30 = $8.70",
+      "verified": true
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "money_word_problems_reasoning",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mr Tan has a sum of money. He wants to buy a chair and a table from a furniture shop. The table costs $1875. The chair costs $267 less than the table.\nEach statement below is either true, false or not possible to tell from the information given:\n1. The difference between the cost of a chair and a table is $267.\n2. The total cost of a chair and a table is $2142.\n3. The sum of money Mr Tan has is $5000.",
+      "options": null,
+      "answer": "1: True, 2: False, 3: Not possible to tell",
+      "worked_solution": "1. True: The chair costs $267 less than the table, so the difference is $267.\n2. False: Chair = $1875 - $267 = $1608. Total = $1875 + $1608 = $3483 (not $2142).\n3. Not possible to tell: The problem only states Mr Tan has 'a sum of money' without giving the exact amount.",
+      "verified": true
+    },
+    {
+      "id": "Q009",
+      "subtopic_id": "money_subtraction_comparison",
+      "difficulty": "Medium",
+      "question_type": "Open-Ended",
+      "question_text": "Mrs Lee bought a cake and a loaf of bread from a bakery. The cake cost $20.50. The loaf of bread cost $6.80. (a) How much more did the cake cost than the loaf of bread?",
+      "options": null,
+      "answer": "$13.70",
+      "worked_solution": "$20.50 - $6.80 = $13.70",
+      "verified": true
+    },
+    {
+      "id": "Q010",
+      "subtopic_id": "money_addition",
+      "difficulty": "Easy",
+      "question_type": "Open-Ended",
+      "question_text": "Mrs Lee bought a cake and a loaf of bread from a bakery. The cake cost $20.50. The loaf of bread cost $6.80. (b) How much did Mrs Lee spend altogether at the bakery?",
+      "options": null,
+      "answer": "$27.30",
+      "worked_solution": "$20.50 + $6.80 = $27.30",
+      "verified": true
     }
   ]
 }
+
 

@@ -1,0 +1,372 @@
+{
+  "header": "Grade 3 Math Worksheet: Fractions – Hard Level (Practice Set 2)\n\nInstructions: Read each question carefully. Show your working clearly. Use equivalent fractions, fraction strips and number lines where helpful.",
+  "questions": [
+    {
+      "id": "Q001",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Arrange the following fractions from the smallest to the greatest.\n\n4/5, 7/10, 5/6",
+      "options": [
+        "A. 7/10, 4/5, 5/6",
+        "B. 4/5, 7/10, 5/6",
+        "C. 5/6, 4/5, 7/10",
+        "D. 7/10, 5/6, 4/5"
+      ],
+      "solution_working": "Convert the fractions into thirtieths:\n4/5 = 24/30.\n7/10 = 21/30.\n5/6 = 25/30.\nArrange from smallest to greatest:\n7/10, 4/5, 5/6.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q002",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A jug was 9/10 full of juice. After some juice was poured out, 2/5 of the jug remained full. What fraction of the jug was poured out?",
+      "options": null,
+      "solution_working": "9/10 - 2/5.\n2/5 = 4/10.\n9/10 - 4/10 = 5/10.\n5/10 = 1/2.\nThe fraction poured out was 1/2.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q003",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "The rectangle below is divided into 8 equal parts. What fraction of the rectangle is shaded?",
+      "options": [
+        "A. 3/8",
+        "B. 5/8",
+        "C. 3/5",
+        "D. 1/2"
+      ],
+      "solution_working": "Count the total equal parts = 8.\nCount the shaded parts = 3.\nFraction shaded = 3/8.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"105\" viewBox=\"0 0 340 105\"><style>text{font-family:Arial;font-size:13px;fill:#333}</style><text x=\"170\" y=\"18\" text-anchor=\"middle\">Shaded parts</text><g transform=\"translate(58 32)\" stroke=\"#555\" stroke-width=\"1.5\"><rect x=\"0\" y=\"0\" width=\"28\" height=\"38\" fill=\"#8b70d6\"/><rect x=\"28\" y=\"0\" width=\"28\" height=\"38\" fill=\"#8b70d6\"/><rect x=\"56\" y=\"0\" width=\"28\" height=\"38\" fill=\"#8b70d6\"/><rect x=\"84\" y=\"0\" width=\"28\" height=\"38\" fill=\"#fff\"/><rect x=\"112\" y=\"0\" width=\"28\" height=\"38\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"28\" height=\"38\" fill=\"#fff\"/><rect x=\"168\" y=\"0\" width=\"28\" height=\"38\" fill=\"#fff\"/><rect x=\"196\" y=\"0\" width=\"28\" height=\"38\" fill=\"#fff\"/></g><text x=\"170\" y=\"91\" text-anchor=\"middle\">8 equal parts</text></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q004",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A student completed 3/8 of a puzzle in the morning and 1/4 of the puzzle in the afternoon. What fraction of the puzzle did the student complete altogether? Give your answer in its simplest form.",
+      "options": null,
+      "solution_working": "3/8 + 1/4.\n1/4 = 2/8.\n3/8 + 2/8 = 5/8.\nThe student completed 5/8 of the puzzle.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q005",
+      "subtopic_id": "fractions_on_a_number_line",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "The number line below is divided into 8 equal intervals. Find the missing fraction marked by the question mark.",
+      "options": null,
+      "solution_working": "The intervals increase by 1/8 each time.\nThe missing position is the sixth interval from 0.\nThe missing fraction is 6/8.\n6/8 = 3/4.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"350\" height=\"115\" viewBox=\"0 0 350 115\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><path d=\"M25 48H325\" stroke=\"#555\" stroke-width=\"2\"/><g stroke=\"#555\" stroke-width=\"1.5\"><path d=\"M25 39V57 M62.5 39V57 M100 39V57 M137.5 39V57 M175 39V57 M212.5 39V57 M250 39V57 M287.5 39V57 M325 39V57\"/></g><g text-anchor=\"middle\"><text x=\"25\" y=\"76\">0</text><text x=\"62.5\" y=\"76\">1/8</text><text x=\"100\" y=\"76\">2/8</text><text x=\"137.5\" y=\"76\">3/8</text><text x=\"175\" y=\"76\">4/8</text><text x=\"212.5\" y=\"76\">5/8</text><text x=\"250\" y=\"76\">?</text><text x=\"287.5\" y=\"76\">7/8</text><text x=\"325\" y=\"76\">1</text></g><circle cx=\"250\" cy=\"48\" r=\"4\" fill=\"#8b70d6\"/><rect x=\"233\" y=\"12\" width=\"34\" height=\"20\" rx=\"3\" fill=\"none\" stroke=\"#8b70d6\"/><text x=\"250\" y=\"26\" text-anchor=\"middle\">?</text></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q006",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Complete the equivalent fractions.\n\n3/4 = ____/16 = 9/____\n\nFind both missing numbers.",
+      "options": null,
+      "solution_working": "3 × 4 = 12.\n4 × 4 = 16.\nTherefore, 3/4 = 12/16.\nNext, 3 × 3 = 9.\n4 × 3 = 12.\nTherefore, 3/4 = 9/12.\nThe missing numbers are 12 and 12.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q007",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Which fraction is greater: 5/6 or 7/9?",
+      "options": [
+        "A. 5/6",
+        "B. 7/9",
+        "C. Both are equal",
+        "D. Cannot be determined"
+      ],
+      "solution_working": "Find a common denominator of 18.\n5/6 = 15/18.\n7/9 = 14/18.\n15/18 is greater than 14/18.\nTherefore, 5/6 is greater.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q008",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A shop received 35 balloons. Two-fifths of the balloons were red and one-fifth were blue. The rest were yellow. How many yellow balloons were there?",
+      "options": null,
+      "solution_working": "Red balloons = 2/5 × 35 = 14.\nBlue balloons = 1/5 × 35 = 7.\nTotal red and blue = 14 + 7 = 21.\nYellow balloons = 35 - 21 = 14.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q009",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "The strip below represents one whole. What fraction of the strip is shaded? Give your answer in its simplest form.",
+      "options": [
+        "A. 1/3",
+        "B. 1/2",
+        "C. 2/3",
+        "D. 3/4"
+      ],
+      "solution_working": "Total equal parts = 6.\nShaded parts = 3.\nFraction shaded = 3/6.\n3/6 = 1/2.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"105\" viewBox=\"0 0 340 105\"><style>text{font-family:Arial;font-size:13px;fill:#333}</style><text x=\"170\" y=\"20\" text-anchor=\"middle\">One whole</text><g transform=\"translate(65 35)\" stroke=\"#555\" stroke-width=\"1.5\"><rect x=\"0\" y=\"0\" width=\"35\" height=\"34\" fill=\"#8b70d6\"/><rect x=\"35\" y=\"0\" width=\"35\" height=\"34\" fill=\"#8b70d6\"/><rect x=\"70\" y=\"0\" width=\"35\" height=\"34\" fill=\"#8b70d6\"/><rect x=\"105\" y=\"0\" width=\"35\" height=\"34\" fill=\"#fff\"/><rect x=\"140\" y=\"0\" width=\"35\" height=\"34\" fill=\"#fff\"/><rect x=\"175\" y=\"0\" width=\"35\" height=\"34\" fill=\"#fff\"/></g><text x=\"170\" y=\"88\" text-anchor=\"middle\">3 shaded parts out of 6</text></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q010",
+      "subtopic_id": "fractions_on_a_number_line",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A number line from 0 to 1 is divided into 10 equal intervals. Point P is at the seventh interval from 0. Which fraction represents Point P?",
+      "options": [
+        "A. 3/10",
+        "B. 7/10",
+        "C. 7/9",
+        "D. 10/7"
+      ],
+      "solution_working": "There are 10 equal intervals between 0 and 1.\nPoint P is at the seventh interval.\nTherefore, Point P represents 7/10.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"350\" height=\"105\" viewBox=\"0 0 350 105\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><path d=\"M25 48H325\" stroke=\"#555\" stroke-width=\"2\"/><g stroke=\"#555\" stroke-width=\"1.5\"><path d=\"M25 39V57 M55 39V57 M85 39V57 M115 39V57 M145 39V57 M175 39V57 M205 39V57 M235 39V57 M265 39V57 M295 39V57 M325 39V57\"/></g><circle cx=\"235\" cy=\"48\" r=\"5\" fill=\"#8b70d6\"/><g text-anchor=\"middle\"><text x=\"25\" y=\"77\">0</text><text x=\"325\" y=\"77\">1</text><text x=\"235\" y=\"24\">P</text><text x=\"175\" y=\"98\">10 equal intervals</text></g></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q011",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Find the value of:\n\n5/6 - 1/3\n\nGive your answer in its simplest form.",
+      "options": null,
+      "solution_working": "1/3 = 2/6.\n5/6 - 2/6 = 3/6.\n3/6 = 1/2.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q012",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A basket contains fruits. 2/3 of the fruits are apples and another 1/6 are oranges. What fraction of the fruits are apples or oranges altogether?",
+      "options": [
+        "A. 3/9",
+        "B. 4/6",
+        "C. 5/6",
+        "D. 1/2"
+      ],
+      "solution_working": "Convert 2/3 into sixths:\n2/3 = 4/6.\nAdd the fractions:\n4/6 + 1/6 = 5/6.\nThe fraction is 5/6.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q013",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Find the missing numerator.\n\n4/5 = ____/25\n\nExplain how you found your answer.",
+      "options": null,
+      "solution_working": "5 × 5 = 25.\nMultiply the numerator by the same number:\n4 × 5 = 20.\nTherefore, 4/5 = 20/25.\nThe missing numerator is 20.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q014",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "The rectangle below is divided into 12 equal squares. What fraction of the rectangle is shaded? Give your answer in its simplest form.",
+      "options": [
+        "A. 1/4",
+        "B. 1/3",
+        "C. 1/2",
+        "D. 2/3"
+      ],
+      "solution_working": "Total squares = 12.\nShaded squares = 4.\nFraction shaded = 4/12.\n4/12 = 1/3.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"145\" viewBox=\"0 0 340 145\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><text x=\"170\" y=\"17\" text-anchor=\"middle\">12 equal squares</text><g transform=\"translate(98 30)\" stroke=\"#555\" stroke-width=\"1.3\"><rect x=\"0\" y=\"0\" width=\"36\" height=\"30\" fill=\"#8b70d6\"/><rect x=\"36\" y=\"0\" width=\"36\" height=\"30\" fill=\"#8b70d6\"/><rect x=\"72\" y=\"0\" width=\"36\" height=\"30\" fill=\"#8b70d6\"/><rect x=\"108\" y=\"0\" width=\"36\" height=\"30\" fill=\"#8b70d6\"/><rect x=\"0\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"36\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"72\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"108\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"0\" y=\"60\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"36\" y=\"60\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"72\" y=\"60\" width=\"36\" height=\"30\" fill=\"#fff\"/><rect x=\"108\" y=\"60\" width=\"36\" height=\"30\" fill=\"#fff\"/></g><text x=\"170\" y=\"137\" text-anchor=\"middle\">Count the shaded squares.</text></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q015",
+      "subtopic_id": "comparing_and_ordering_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "Arrange the following fractions from the smallest to the greatest.\n\n1/4, 3/8, 1/2, 5/8",
+      "options": null,
+      "solution_working": "Convert the fractions into eighths:\n1/4 = 2/8.\n3/8 = 3/8.\n1/2 = 4/8.\n5/8 = 5/8.\nAscending order:\n1/4, 3/8, 1/2, 5/8.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q016",
+      "subtopic_id": "fraction_of_a_whole",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A box contains 42 sweets. One-third of the sweets are strawberry-flavoured and one-sixth are orange-flavoured. The remaining sweets are lemon-flavoured. How many lemon-flavoured sweets are there?",
+      "options": null,
+      "solution_working": "Strawberry sweets = 42 ÷ 3 = 14.\nOrange sweets = 42 ÷ 6 = 7.\nTotal strawberry and orange sweets = 14 + 7 = 21.\nLemon sweets = 42 - 21 = 21.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q017",
+      "subtopic_id": "fractions_on_a_number_line",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A number line from 0 to 1 is divided into 10 equal intervals. Point A is at 2/10 and Point B is at 8/10. How many equal intervals are there between the two points?",
+      "options": null,
+      "solution_working": "Point A = 2/10.\nPoint B = 8/10.\nDifference = 8/10 - 2/10 = 6/10.\nEach interval represents 1/10.\nThere are 6 intervals between the points.",
+      "visual": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"350\" height=\"110\" viewBox=\"0 0 350 110\"><style>text{font-family:Arial;font-size:12px;fill:#333}</style><path d=\"M25 48H325\" stroke=\"#555\" stroke-width=\"2\"/><g stroke=\"#555\" stroke-width=\"1.4\"><path d=\"M25 39V57 M55 39V57 M85 39V57 M115 39V57 M145 39V57 M175 39V57 M205 39V57 M235 39V57 M265 39V57 M295 39V57 M325 39V57\"/></g><circle cx=\"85\" cy=\"48\" r=\"5\" fill=\"#8b70d6\"/><circle cx=\"265\" cy=\"48\" r=\"5\" fill=\"#8b70d6\"/><g text-anchor=\"middle\"><text x=\"85\" y=\"25\">A</text><text x=\"265\" y=\"25\">B</text><text x=\"25\" y=\"77\">0</text><text x=\"325\" y=\"77\">1</text><text x=\"175\" y=\"100\">10 equal intervals</text></g></svg>",
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q018",
+      "subtopic_id": "subtraction_of_related_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "A piece of ribbon was 3/4 m long. A tailor used 2/8 m. How much ribbon was left?",
+      "options": [
+        "A. 1/4 m",
+        "B. 1/2 m",
+        "C. 5/8 m",
+        "D. 7/8 m"
+      ],
+      "solution_working": "Convert 3/4 into eighths:\n3/4 = 6/8.\nSubtract:\n6/8 - 2/8 = 4/8.\n4/8 = 1/2.\nThe ribbon left is 1/2 m.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q019",
+      "subtopic_id": "equivalent_fractions",
+      "difficulty": "Hard",
+      "type": "MCQ",
+      "text": "Which of the following fractions is NOT equivalent to 2/3?",
+      "options": [
+        "A. 4/6",
+        "B. 6/9",
+        "C. 8/12",
+        "D. 10/12"
+      ],
+      "solution_working": "4/6 = 2/3.\n6/9 = 2/3.\n8/12 = 2/3.\n10/12 = 5/6.\nTherefore, 10/12 is not equivalent to 2/3.",
+      "visual": null,
+      "distractor_analysis": null
+    },
+    {
+      "id": "Q020",
+      "subtopic_id": "addition_of_unlike_fractions",
+      "difficulty": "Hard",
+      "type": "Short Answer",
+      "text": "A container was filled with water in three stages. In the first stage, 1/3 of the container was filled. In the second stage, 1/4 was filled. In the third stage, 1/6 was filled. What fraction of the container was filled altogether? Give your answer in its simplest form.",
+      "options": null,
+      "solution_working": "Find a common denominator of 12.\n1/3 = 4/12.\n1/4 = 3/12.\n1/6 = 2/12.\n4/12 + 3/12 + 2/12 = 9/12.\n9/12 = 3/4.\nThe container was 3/4 full.",
+      "visual": null,
+      "distractor_analysis": null
+    }
+  ],
+  "answer_key": [
+    {
+      "id": "Q001",
+      "answer": "A. 7/10, 4/5, 5/6",
+      "step_by_step_solution": "1. We need to arrange the fractions from smallest to greatest.\n2. Find a common denominator of 30.\n   4/5 = 24/30.\n   7/10 = 21/30.\n   5/6 = 25/30.\n3. Compare the numerators:\n   21 < 24 < 25.\n4. Write the fractions in ascending order:\n   7/10, 4/5, 5/6.\nThe correct answer is Option A."
+    },
+    {
+      "id": "Q002",
+      "answer": "1/2",
+      "step_by_step_solution": "1. Identify the initial amount and the remaining amount.\n   Initial amount = 9/10.\n   Remaining amount = 2/5.\n2. To find the amount poured out, subtract the remaining amount from the initial amount.\n3. Convert 2/5 into tenths:\n   2/5 = 4/10.\n4. Subtract:\n   9/10 - 4/10 = 5/10.\n5. Simplify:\n   5/10 = 1/2.\nTherefore, 1/2 of the jug was poured out."
+    },
+    {
+      "id": "Q003",
+      "answer": "A. 3/8",
+      "step_by_step_solution": "1. Count the total number of equal parts in the rectangle.\n   Total parts = 8.\n2. Count the shaded parts.\n   Shaded parts = 3.\n3. Write the fraction:\n   Shaded parts / Total parts = 3/8.\nTherefore, the correct answer is Option A."
+    },
+    {
+      "id": "Q004",
+      "answer": "5/8",
+      "step_by_step_solution": "1. Identify the fractions completed:\n   Morning = 3/8.\n   Afternoon = 1/4.\n2. Since we need the total completed, add the fractions.\n3. Convert 1/4 into eighths:\n   1/4 = 2/8.\n4. Add:\n   3/8 + 2/8 = 5/8.\nTherefore, the student completed 5/8 of the puzzle."
+    },
+    {
+      "id": "Q005",
+      "answer": "6/8 or 3/4",
+      "step_by_step_solution": "1. Count the equal intervals from 0 to 1.\n   There are 8 equal intervals.\n2. Each interval represents 1/8.\n3. Count the intervals from 0 to the missing point.\n   The missing point is at the sixth interval.\n4. Write the fraction:\n   6/8.\n5. Simplify by dividing the numerator and denominator by 2:\n   6/8 = 3/4.\nTherefore, the missing fraction is 6/8 or 3/4."
+    },
+    {
+      "id": "Q006",
+      "answer": "12 and 12",
+      "step_by_step_solution": "1. Start with the fraction 3/4.\n2. Find the missing numerator when the denominator is 16.\n   4 × 4 = 16.\n   Multiply the numerator by 4:\n   3 × 4 = 12.\n3. Therefore, 3/4 = 12/16.\n4. Find the missing denominator when the numerator is 9.\n   3 × 3 = 9.\n   Multiply the denominator by 3:\n   4 × 3 = 12.\n5. Therefore, 3/4 = 9/12.\nThe missing numbers are 12 and 12."
+    },
+    {
+      "id": "Q007",
+      "answer": "A. 5/6",
+      "step_by_step_solution": "1. We need to compare 5/6 and 7/9.\n2. Find a common denominator of 18.\n   5/6 = 15/18.\n   7/9 = 14/18.\n3. Compare the numerators:\n   15 is greater than 14.\n4. Therefore:\n   5/6 is greater than 7/9.\nThe correct answer is Option A."
+    },
+    {
+      "id": "Q008",
+      "answer": "14 yellow balloons",
+      "step_by_step_solution": "1. Total balloons = 35.\n2. Find the red balloons:\n   35 ÷ 5 = 7.\n   7 × 2 = 14.\n3. Find the blue balloons:\n   35 ÷ 5 = 7.\n4. Add the red and blue balloons:\n   14 + 7 = 21.\n5. Subtract from the total:\n   35 - 21 = 14.\nTherefore, there are 14 yellow balloons."
+    },
+    {
+      "id": "Q009",
+      "answer": "B. 1/2",
+      "step_by_step_solution": "1. Count the total equal parts in the strip.\n   Total parts = 6.\n2. Count the shaded parts.\n   Shaded parts = 3.\n3. Write the fraction:\n   3/6.\n4. Simplify by dividing the numerator and denominator by 3:\n   3/6 = 1/2.\nTherefore, the correct answer is Option B."
+    },
+    {
+      "id": "Q010",
+      "answer": "B. 7/10",
+      "step_by_step_solution": "1. Count the total equal intervals on the number line.\n   Total intervals = 10.\n2. Count the intervals from 0 to Point P.\n   Point P is at the seventh interval.\n3. Write the fraction:\n   7/10.\nTherefore, Point P represents 7/10.\nThe correct answer is Option B."
+    },
+    {
+      "id": "Q011",
+      "answer": "1/2",
+      "step_by_step_solution": "1. Write the subtraction:\n   5/6 - 1/3.\n2. Convert 1/3 into sixths:\n   1/3 = 2/6.\n3. Subtract the fractions:\n   5/6 - 2/6 = 3/6.\n4. Simplify by dividing both numbers by 3:\n   3/6 = 1/2.\nTherefore, the answer is 1/2."
+    },
+    {
+      "id": "Q012",
+      "answer": "C. 5/6",
+      "step_by_step_solution": "1. Identify the fractions:\n   Apples = 2/3.\n   Oranges = 1/6.\n2. Convert 2/3 into sixths:\n   2/3 = 4/6.\n3. Add the fractions:\n   4/6 + 1/6 = 5/6.\nTherefore, 5/6 of the fruits are apples or oranges.\nThe correct answer is Option C."
+    },
+    {
+      "id": "Q013",
+      "answer": "20",
+      "step_by_step_solution": "1. Start with the equivalent fraction:\n   4/5 = ?/25.\n2. Find the number used to change the denominator:\n   5 × 5 = 25.\n3. Multiply the numerator by the same number:\n   4 × 5 = 20.\n4. Therefore:\n   4/5 = 20/25.\nThe missing numerator is 20."
+    },
+    {
+      "id": "Q014",
+      "answer": "B. 1/3",
+      "step_by_step_solution": "1. Count all the equal squares.\n   Total squares = 12.\n2. Count the shaded squares.\n   Shaded squares = 4.\n3. Write the fraction:\n   4/12.\n4. Simplify by dividing the numerator and denominator by 4:\n   4/12 = 1/3.\nTherefore, the correct answer is Option B."
+    },
+    {
+      "id": "Q015",
+      "answer": "1/4, 3/8, 1/2, 5/8",
+      "step_by_step_solution": "1. We need to arrange the fractions from smallest to greatest.\n2. Convert all the fractions into eighths:\n   1/4 = 2/8.\n   3/8 = 3/8.\n   1/2 = 4/8.\n   5/8 = 5/8.\n3. Compare the numerators:\n   2 < 3 < 4 < 5.\n4. Write the fractions in ascending order:\n   1/4, 3/8, 1/2, 5/8."
+    },
+    {
+      "id": "Q016",
+      "answer": "21 lemon-flavoured sweets",
+      "step_by_step_solution": "1. Total sweets = 42.\n2. Find the strawberry-flavoured sweets:\n   42 ÷ 3 = 14.\n3. Find the orange-flavoured sweets:\n   42 ÷ 6 = 7.\n4. Find the total strawberry and orange sweets:\n   14 + 7 = 21.\n5. Find the remaining sweets:\n   42 - 21 = 21.\nTherefore, there are 21 lemon-flavoured sweets."
+    },
+    {
+      "id": "Q017",
+      "answer": "6 intervals",
+      "step_by_step_solution": "1. Identify the positions:\n   Point A = 2/10.\n   Point B = 8/10.\n2. Subtract the smaller fraction from the greater fraction:\n   8/10 - 2/10 = 6/10.\n3. Each interval represents 1/10.\n4. A distance of 6/10 represents 6 equal intervals.\nTherefore, there are 6 intervals between the two points."
+    },
+    {
+      "id": "Q018",
+      "answer": "B. 1/2 m",
+      "step_by_step_solution": "1. Identify the information:\n   Original ribbon = 3/4 m.\n   Ribbon used = 2/8 m.\n2. Convert 3/4 into eighths:\n   3/4 = 6/8.\n3. Subtract the length used:\n   6/8 - 2/8 = 4/8.\n4. Simplify:\n   4/8 = 1/2.\nTherefore, 1/2 m of ribbon was left.\nThe correct answer is Option B."
+    },
+    {
+      "id": "Q019",
+      "answer": "D. 10/12",
+      "step_by_step_solution": "1. The original fraction is 2/3.\n2. Check the equivalent fractions:\n   4/6 = 2/3.\n   6/9 = 2/3.\n   8/12 = 2/3.\n3. Simplify Option D:\n   10/12 = 5/6.\n4. Since 5/6 is not equal to 2/3, it is not equivalent.\nThe correct answer is Option D."
+    },
+    {
+      "id": "Q020",
+      "answer": "3/4",
+      "step_by_step_solution": "1. Identify the three fractions:\n   First stage = 1/3.\n   Second stage = 1/4.\n   Third stage = 1/6.\n2. Find a common denominator of 12.\n   1/3 = 4/12.\n   1/4 = 3/12.\n   1/6 = 2/12.\n3. Add the fractions:\n   4/12 + 3/12 + 2/12 = 9/12.\n4. Simplify by dividing the numerator and denominator by 3:\n   9/12 = 3/4.\nTherefore, the container was 3/4 full."
+    }
+  ]
+}
